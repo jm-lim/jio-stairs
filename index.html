@@ -1406,6 +1406,75 @@
       }
 
       let activeUser = null;
+      let initialCloudSyncDone = true;
+
+      function saveLocalActiveUserOnly() {
+        if (!activeUser) return;
+        if (!activeUser.isGuest) {
+          const accounts = loadAccounts();
+          const k = userKey(activeUser.name);
+          accounts[k] = activeUser;
+          saveAccounts(accounts);
+          try { localStorage.setItem(STORAGE_ACTIVE_USER, k); } catch {}
+        }
+        updateAccountUi();
+      }
+
+      function applyCloudUserData(cloudUser, fallbackName, rawPin, isJioVip, existingLocal) {
+        const localBase = existingLocal || {};
+        const merged = {
+          name: String(cloudUser.name || (isJioVip ? '지오' : fallbackName)),
+          pin: String(rawPin || localBase.pin || '0000'),
+          gold: Number(cloudUser.gold) || 0,
+          ownedChars: Array.isArray(cloudUser.ownedChars) && cloudUser.ownedChars.length ? cloudUser.ownedChars : ['mom'],
+          ownedItems: Array.isArray(cloudUser.ownedItems) ? cloudUser.ownedItems : [],
+          equippedItem: cloudUser.equippedItem || null,
+          charEnh: cloudUser.charEnh && typeof cloudUser.charEnh === 'object' ? cloudUser.charEnh : {},
+          itemEnh: cloudUser.itemEnh && typeof cloudUser.itemEnh === 'object' ? cloudUser.itemEnh : {},
+          // Preserve local skins & pets when the Sheet schema doesn't store them yet
+          ownedStairs: Array.isArray(cloudUser.ownedStairs) ? cloudUser.ownedStairs : (Array.isArray(localBase.ownedStairs) ? localBase.ownedStairs : ['basic']),
+          eqStair: cloudUser.eqStair || localBase.eqStair || 'basic',
+          ownedBtns: Array.isArray(cloudUser.ownedBtns) ? cloudUser.ownedBtns : (Array.isArray(localBase.ownedBtns) ? localBase.ownedBtns : ['basic']),
+          eqBtn: cloudUser.eqBtn || localBase.eqBtn || 'basic',
+          ownedCostumes: Array.isArray(cloudUser.ownedCostumes) ? cloudUser.ownedCostumes : (Array.isArray(localBase.ownedCostumes) ? localBase.ownedCostumes : ['none']),
+          eqCostume: cloudUser.eqCostume || localBase.eqCostume || 'none',
+          ownedPets: Array.isArray(cloudUser.ownedPets) ? cloudUser.ownedPets : (Array.isArray(localBase.ownedPets) ? localBase.ownedPets : ['corgi']),
+          eqPet: cloudUser.eqPet || localBase.eqPet || 'corgi',
+          best: Number(cloudUser.best) || 0,
+          isGuest: false,
+        };
+        if (isJioVip && !merged.ownedChars.includes('jio')) {
+          merged.ownedChars.push('jio');
+        }
+        return merged;
+      }
+
+      async function syncActiveUserFromCloud() {
+        if (!activeUser || activeUser.isGuest || !isSheetConnected()) {
+          initialCloudSyncDone = true;
+          return;
+        }
+        initialCloudSyncDone = false;
+        const targetKey = userKey(activeUser.name);
+        const targetPin = String(activeUser.pin || '');
+        const isJioVip = (targetKey === 'jio' || targetKey === '지오') && targetPin === '1122';
+        try {
+          const url = `${SHEET_API_URL.trim()}?action=loadUser&name=${encodeURIComponent(isJioVip ? '지오' : activeUser.name)}&pin=${encodeURIComponent(targetPin)}`;
+          const res = await fetch(url, { method: 'GET', cache: 'no-store' });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.user && activeUser && !activeUser.isGuest && userKey(activeUser.name) === targetKey) {
+              activeUser = applyCloudUserData(data.user, activeUser.name, targetPin, isJioVip, activeUser);
+              if (!activeUser.ownedChars.includes(selectedChar)) {
+                selectedChar = activeUser.ownedChars[0] || 'mom';
+                saveChar(selectedChar);
+              }
+              saveLocalActiveUserOnly();
+            }
+          }
+        } catch {}
+        initialCloudSyncDone = true;
+      }
 
       function loadInitialUser() {
         const accounts = loadAccounts();
@@ -1427,16 +1496,9 @@
 
       function persistActiveUser() {
         if (!activeUser) return;
-        if (!activeUser.isGuest) {
-          const accounts = loadAccounts();
-          const k = userKey(activeUser.name);
-          accounts[k] = activeUser;
-          saveAccounts(accounts);
-          try { localStorage.setItem(STORAGE_ACTIVE_USER, k); } catch {}
-        }
-        updateAccountUi();
-        // Best-effort sync to Google Sheets if user upgraded Apps Script
-        if (isSheetConnected()) {
+        saveLocalActiveUserOnly();
+        // Best-effort sync to Google Sheets (skip until initial cloud pull finishes so stale local never overwrites Sheet)
+        if (!activeUser.isGuest && isSheetConnected() && initialCloudSyncDone) {
           fetch(SHEET_API_URL.trim(), {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -2808,7 +2870,7 @@
           loginMsg.textContent = '구글 시트에서 계정 확인 중...';
           try {
             const url = `${SHEET_API_URL.trim()}?action=loadUser&name=${encodeURIComponent(isJioVip ? '지오' : rawName)}&pin=${encodeURIComponent(rawPin)}`;
-            const res = await fetch(url, { method: 'GET' });
+            const res = await fetch(url, { method: 'GET', cache: 'no-store' });
             if (res.ok) {
               const data = await res.json();
               if (data && data.wrongPin) {
@@ -2820,22 +2882,11 @@
           } catch {}
         }
 
+        let needPushToSheet = false;
         if (cloudUser) {
-          activeUser = {
-            name: String(cloudUser.name || (isJioVip ? '지오' : rawName)),
-            pin: rawPin,
-            gold: Number(cloudUser.gold) || 0,
-            ownedChars: Array.isArray(cloudUser.ownedChars) && cloudUser.ownedChars.length ? cloudUser.ownedChars : ['mom'],
-            ownedItems: Array.isArray(cloudUser.ownedItems) ? cloudUser.ownedItems : [],
-            equippedItem: cloudUser.equippedItem || null,
-            charEnh: cloudUser.charEnh && typeof cloudUser.charEnh === 'object' ? cloudUser.charEnh : {},
-            itemEnh: cloudUser.itemEnh && typeof cloudUser.itemEnh === 'object' ? cloudUser.itemEnh : {},
-            best: Number(cloudUser.best) || 0,
-            isGuest: false,
-          };
-          if (isJioVip && !activeUser.ownedChars.includes('jio')) {
-            activeUser.ownedChars.push('jio');
-          }
+          const hadJio = Array.isArray(cloudUser.ownedChars) && cloudUser.ownedChars.includes('jio');
+          activeUser = applyCloudUserData(cloudUser, rawName, rawPin, isJioVip, accounts[k]);
+          if (isJioVip && !hadJio) needPushToSheet = true;
         } else if (accounts[k]) {
           if (accounts[k].pin !== rawPin) {
             loginMsg.textContent = 'PIN 번호가 달라요! 다시 확인해 주세요.';
@@ -2845,9 +2896,11 @@
           if (isJioVip && !activeUser.ownedChars.includes('jio')) {
             activeUser.ownedChars.push('jio');
           }
+          needPushToSheet = true;
         } else {
           activeUser = createDefaultAccount(rawName, rawPin);
           accounts[k] = activeUser;
+          needPushToSheet = true;
         }
         if (isJioVip) {
           selectedChar = 'jio';
@@ -2857,7 +2910,12 @@
           saveChar(selectedChar);
         }
         activeUser.isGuest = false;
-        persistActiveUser();
+        initialCloudSyncDone = true;
+        if (needPushToSheet) {
+          persistActiveUser();
+        } else {
+          saveLocalActiveUserOnly();
+        }
         playMilestoneSound();
         loginMsg.textContent = '';
         loginOverlay.classList.add('hidden');
@@ -2865,6 +2923,8 @@
 
       loadInitialUser();
       updateAccountUi();
+      // Always pull latest Google Sheets data on page load so Sheet edits override localStorage
+      syncActiveUserFromCloud();
       openRankBtn.addEventListener('click', openRankModal);
       rankHudBtn.addEventListener('click', openRankModal);
       goRankBtn.addEventListener('click', openRankModal);
