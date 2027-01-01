@@ -1109,9 +1109,10 @@
             <div class="gacha-box">
               <div style="font-size:14px; font-weight:900; color:#4f2f21;">👨‍👩‍👧‍👦 온 가족 캐릭터 뽑기</div>
               <div style="font-size:11.5px; font-weight:700; color:#8c5f44; margin-top:4px; line-height:1.5;">
+                <span class="rarity-tag r-CELESTIAL">천상 2%</span> 큰아빠 (초거대·계단 파괴/먹방)<br/>
                 <span class="rarity-tag r-SSR">SSR 5%</span> 지오 (필살기5·부활3)<br/>
                 <span class="rarity-tag r-SR">SR 18%</span> 냥냥이들 · 브라운 (벽타기)<br/>
-                <span class="rarity-tag r-R">R 35%</span> 효재·도균·준우 (필살기2·골드+15%)<br/>
+                <span class="rarity-tag r-R">R 33%</span> 효재·도균·준우 (필살기2·골드+15%)<br/>
                 <span class="rarity-tag r-N">N 42%</span> 엄마 · 아빠 (필살기1)
               </div>
               <div style="font-size:11px; color:#a37459; margin-top:5px;">중복 캐릭터는 <strong>+1 강화!</strong> (최대 +5 · 레벨당 부활+1 & 골드+10%)</div>
@@ -1154,10 +1155,12 @@
             <div class="gacha-box">
               <div style="font-size:14px; font-weight:900; color:#4f2f21;">✏️ 지오가 그린 아이템 뽑기</div>
               <div style="font-size:11.5px; font-weight:700; color:#8c5f44; margin-top:4px; line-height:1.5;">
+                <span class="rarity-tag r-CELESTIAL">천상 2%</span> 천상 냥냥젤리 (부활+2·100층 출발!)<br/>
                 <span class="rarity-tag r-CELESTIAL">천상 2%</span> 인광의 쌍검 (부활+2·50층 출발!)<br/>
+                <span class="rarity-tag r-SSR">전설 8%</span> 전설 전기날개 (20층 출발!)<br/>
                 <span class="rarity-tag r-SSR">전설 8%</span> 고양이 머리카락 (부활+2·골드+25%)<br/>
-                <span class="rarity-tag r-R">희귀 27%</span> 고양이 눈 (부활+1)<br/>
-                <span class="rarity-tag r-R">희귀 27%</span> 고양이 장식 (시간 15% 완화)<br/>
+                <span class="rarity-tag r-R">희귀 22%</span> 고양이 눈 (부활+1)<br/>
+                <span class="rarity-tag r-R">희귀 22%</span> 고양이 장식 (시간 15% 완화)<br/>
                 <span class="rarity-tag r-N">기본 36%</span> 여자 입 기본 (골드+10%)
               </div>
               <div style="font-size:11px; color:#a37459; margin-top:5px;">중복 아이템은 <strong>+1 강화!</strong> (최대 +5 · 골드+8%·완화+4%·+2/+4 부활+1)</div>
@@ -1303,7 +1306,9 @@
 
       // Jio's hand-drawn item cards!
       const ITEM_META = {
+        nyang_jelly:     { name: '천상 냥냥젤리', emoji: '🐾', rarity: 'CELESTIAL', revives: 2, goldBonus: 0, timerSlow: 0, startFloor: 100, desc: '부활 +2회 · 냥냥 점프 100층부터 시작!' },
         luminous_blades: { name: '인광의 쌍검', emoji: '⚔️', rarity: 'CELESTIAL', revives: 2, goldBonus: 0, timerSlow: 0, startFloor: 50, desc: '부활 +2회 · 50층부터 시작!' },
+        electric_wings:  { name: '전설 전기날개', emoji: '⚡', rarity: 'SSR', revives: 0, goldBonus: 0, timerSlow: 0, startFloor: 20, desc: '20층부터 시작!' },
         cat_hair:        { name: '고양이 머리카락', emoji: '🎀', rarity: 'SSR', revives: 2, goldBonus: 0.25, timerSlow: 0, startFloor: 0, desc: '부활 +2회 · 골드 +25%' },
         cat_eyes:  { name: '고양이 눈',       emoji: '👀', rarity: 'R',   revives: 1, goldBonus: 0,    timerSlow: 0,    desc: '부활 +1회' },
         cat_deco:  { name: '고양이 장식',     emoji: '🐱', rarity: 'R',   revives: 0, goldBonus: 0,    timerSlow: 0.15, desc: '시간 게이지 15% 느리게' },
@@ -1619,10 +1624,12 @@
 
       function rollItemId() {
         const r = Math.random();
-        if (r < 0.02) return 'luminous_blades'; // CELESTIAL 2%
-        if (r < 0.10) return 'cat_hair'; // SSR 8%
-        if (r < 0.37) return 'cat_eyes'; // R 27%
-        if (r < 0.64) return 'cat_deco'; // R 27%
+        if (r < 0.02) return 'nyang_jelly'; // CELESTIAL 2% (확률: 2!)
+        if (r < 0.04) return 'luminous_blades'; // CELESTIAL 2%
+        if (r < 0.12) return 'electric_wings'; // SSR 8% (확률: 8!)
+        if (r < 0.20) return 'cat_hair'; // SSR 8%
+        if (r < 0.42) return 'cat_eyes'; // R 22%
+        if (r < 0.64) return 'cat_deco'; // R 22%
         return 'girl_lips'; // N 36%
       }
 
@@ -2492,7 +2499,7 @@
           x,
           y: y - 40,
           dir,
-          color: (activeUser && activeUser.equippedItem === 'luminous_blades') ? '#4df3ff' : (isTurn ? '#ffe07d' : '#a66a42'),
+          color: (activeUser && activeUser.equippedItem === 'nyang_jelly') ? '#ff70b8' : ((activeUser && activeUser.equippedItem === 'electric_wings') ? '#ffb703' : ((activeUser && activeUser.equippedItem === 'luminous_blades') ? '#4df3ff' : (isTurn ? '#ffe07d' : '#a66a42'))),
           life: 0.16,
           age: 0,
         });
@@ -2777,6 +2784,14 @@
         playStepSound(isTurn, score);
         spawnStepParticles(nextStair.x, nextStair.y, isTurn);
         spawnSlashArc(nextStair.x, nextStair.y, desiredDir, isTurn);
+        if (activeUser && activeUser.equippedItem === 'nyang_jelly' && (isTurn || climbedSteps % 3 === 0)) {
+          const nyangs = ['냥냥!', '🐾 냥!', '말랑냥!', '냥~♡'];
+          spawnFloatText(landedStair.x, landedStair.y - 64, nyangs[climbedSteps % nyangs.length], '#ff70b8');
+        }
+        if (activeUser && activeUser.equippedItem === 'electric_wings' && (isTurn || climbedSteps % 4 === 0)) {
+          const zaps = ['찌릿!', '⚡ 번쩍!', '파지직!'];
+          spawnFloatText(landedStair.x, landedStair.y - 64, zaps[climbedSteps % zaps.length], '#ffd166');
+        }
 
         if (score === 50) {
           playMilestoneSound();
@@ -2998,7 +3013,17 @@
         gameOverOverlay.classList.add('hidden');
         const ibStart = getEquippedItemBonus();
         if (ibStart.startFloor > 0) {
-          jumpForwardStairs(ibStart.startFloor, `⚔️ 인광의 쌍검! ${ibStart.startFloor}층 출발!`, '#6bf2ff');
+          const eqId = activeUser ? activeUser.equippedItem : '';
+          let banner = `⚔️ 인광의 쌍검! ${ibStart.startFloor}층 출발!`;
+          let bColor = '#6bf2ff';
+          if (eqId === 'nyang_jelly') {
+            banner = `🐾 냥냥! ${ibStart.startFloor}층 출발!`;
+            bColor = '#ff85c2';
+          } else if (eqId === 'electric_wings') {
+            banner = `⚡ 전설 전기날개! ${ibStart.startFloor}층 출발!`;
+            bColor = '#ffd166';
+          }
+          jumpForwardStairs(ibStart.startFloor, banner, bColor);
           startedMoving = false; // don't start draining timer until player's first tap!
         }
         updateHud();
@@ -5534,6 +5559,118 @@
         ctx.restore();
       }
 
+      function drawElectricWings(nowSec) {
+        if (!activeUser || activeUser.equippedItem !== 'electric_wings') return;
+        const hopOffset = player.hopT < 1 ? Math.sin(player.hopT * Math.PI) * 20 : 0;
+        const flap = Math.sin(nowSec * 9.5) * 0.22 + (player.hopT < 1 ? -0.25 : 0);
+
+        ctx.save();
+        ctx.translate(player.x, player.y - hopOffset - 36);
+
+        // Draw left & right crackling golden-orange electric wings!
+        [-1, 1].forEach((side) => {
+          ctx.save();
+          ctx.scale(side, 1);
+          ctx.rotate(flap);
+
+          // Soft amber electric glow
+          ctx.fillStyle = 'rgba(255, 183, 3, 0.25)';
+          ctx.beginPath();
+          ctx.moveTo(4, 2);
+          ctx.quadraticCurveTo(22, -16, 40, -24);
+          ctx.quadraticCurveTo(36, 0, 26, 12);
+          ctx.quadraticCurveTo(14, 10, 4, 4);
+          ctx.closePath();
+          ctx.fill();
+
+          // Wing silhouette (golden-orange feathery lightning wing)
+          ctx.fillStyle = 'rgba(255, 224, 102, 0.85)';
+          ctx.strokeStyle = '#d97706';
+          ctx.lineWidth = 2.0;
+          ctx.beginPath();
+          ctx.moveTo(4, 0);
+          ctx.lineTo(18, -14);
+          ctx.lineTo(36, -22);
+          ctx.lineTo(31, -9);
+          ctx.lineTo(35, -3);
+          ctx.lineTo(26, 4);
+          ctx.lineTo(24, 11);
+          ctx.lineTo(14, 7);
+          ctx.lineTo(6, 5);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          // Crackling zig-zag lightning bolts inside the wing (matching Jio's drawing!)
+          ctx.strokeStyle = (Math.floor(nowSec * 14) % 2 === 0) ? '#ffffff' : '#ff9f1c';
+          ctx.lineWidth = 1.8;
+          ctx.lineJoin = 'round';
+          ctx.beginPath();
+          ctx.moveTo(8, -2);
+          ctx.lineTo(19, -9);
+          ctx.lineTo(15, 0);
+          ctx.lineTo(28, -11);
+          ctx.lineTo(23, 2);
+          ctx.stroke();
+
+          ctx.restore();
+        });
+
+        ctx.restore();
+      }
+
+      function drawNyangJellyAura(nowSec) {
+        if (!activeUser || activeUser.equippedItem !== 'nyang_jelly') return;
+        const hopOffset = player.hopT < 1 ? Math.sin(player.hopT * Math.PI) * 20 : 0;
+        const bob = Math.sin(nowSec * 5.2) * 4.5;
+        const pulse = 0.85 + Math.sin(nowSec * 6.5) * 0.15;
+
+        ctx.save();
+        ctx.translate(player.x - player.dir * 32, player.y - hopOffset - 48 + bob);
+        ctx.rotate(Math.sin(nowSec * 3.8) * 0.12 - player.dir * 0.1);
+
+        // Soft glowing celestial pink halo
+        const grad = ctx.createRadialGradient(0, 0, 2, 0, 0, 24);
+        grad.addColorStop(0, 'rgba(255, 112, 184, 0.55)');
+        grad.addColorStop(0.6, 'rgba(255, 178, 218, 0.25)');
+        grad.addColorStop(1, 'rgba(255, 178, 218, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath(); ctx.arc(0, 0, 24 * pulse, 0, Math.PI * 2); ctx.fill();
+
+        // Outer translucent jelly paw silhouette (matching Jio's drawing!)
+        ctx.fillStyle = 'rgba(255, 240, 248, 0.92)';
+        ctx.strokeStyle = '#ff63a5';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(-12, 4);
+        ctx.quadraticCurveTo(-17, -6, -11, -9);
+        ctx.quadraticCurveTo(-7, -11, -6, -6);
+        ctx.quadraticCurveTo(-4, -14, 0, -14);
+        ctx.quadraticCurveTo(4, -14, 6, -6);
+        ctx.quadraticCurveTo(7, -11, 11, -9);
+        ctx.quadraticCurveTo(17, -6, 12, 4);
+        ctx.quadraticCurveTo(10, 12, 0, 12);
+        ctx.quadraticCurveTo(-10, 12, -12, 4);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // 4 pink toe beans!
+        ctx.fillStyle = '#ff4d94';
+        ctx.beginPath(); ctx.arc(-9.5, -5.5, 2.5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(-3.5, -9.0, 2.6, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(3.5, -9.0, 2.6, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(9.5, -5.5, 2.5, 0, Math.PI * 2); ctx.fill();
+
+        // Big round hot-pink center pad!
+        ctx.beginPath(); ctx.ellipse(0, 3.2, 6.2, 5.2, 0, 0, Math.PI * 2); ctx.fill();
+        // Glossy jelly highlight
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+        ctx.beginPath(); ctx.ellipse(-2.2, 1.4, 2.1, 1.2, -0.4, 0, Math.PI * 2); ctx.fill();
+
+        ctx.restore();
+      }
+
       function drawLuminousTwinBlades(nowSec) {
         if (!activeUser || activeUser.equippedItem !== 'luminous_blades') return;
         const hopOffset = player.hopT < 1 ? Math.sin(player.hopT * Math.PI) * 20 : 0;
@@ -6035,6 +6172,8 @@
         // Equipped Costume Overlay (Swimsuit / Hero Cape / Cat Ears / Sunglasses / Pajama!)
         drawCostumeOverlay(nowSec);
         drawLuminousTwinBlades(nowSec);
+        drawNyangJellyAura(nowSec);
+        drawElectricWings(nowSec);
 
         // Effects on top
         drawEffects();
