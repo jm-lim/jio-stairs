@@ -701,6 +701,12 @@
     .r-R { background: #ccebff; color: #195f8f; }
     .r-SR { background: #e9d1ff; color: #6723a8; }
     .r-SSR { background: #ffe066; color: #8c4d00; border: 1px solid #c98600; }
+    .r-CELESTIAL { background: linear-gradient(90deg, #5efce8 0%, #736efe 50%, #ff85d0 100%); color: #fff; border: 1px solid #2b4c9e; text-shadow: 0 1px 2px rgba(0,0,0,0.35); }
+    .pull-card.CELESTIAL {
+      background: linear-gradient(180deg, #e0ffff 0%, #b8e4ff 50%, #dfd0ff 100%);
+      border-color: #2575fc;
+      box-shadow: 0 0 14px rgba(56, 200, 255, 0.72);
+    }
 
     .shop-tabs {
       display: grid;
@@ -842,6 +848,60 @@
       font-weight: 900;
       color: #6b4300;
       margin-bottom: 8px;
+    }
+
+    /* Button Skins */
+    .arcade-btn.bskin-cat_btn {
+      background: linear-gradient(180deg, #ffeef5 0%, #ffc4dd 100%);
+      border-color: #a8406f;
+      box-shadow: 0 8px 0 #d982ab, 0 10px 0 #a8406f, 0 14px 22px rgba(168, 64, 111, 0.25);
+    }
+    .arcade-btn.bskin-gecko_btn {
+      background: linear-gradient(180deg, #f3f7e1 0%, #cddcb0 100%);
+      border-color: #4c6334;
+      box-shadow: 0 8px 0 #95ab74, 0 10px 0 #4c6334, 0 14px 22px rgba(76, 99, 52, 0.25);
+    }
+    .arcade-btn.bskin-pink_heart {
+      background: linear-gradient(180deg, #ffdee9 0%, #ff9fc2 100%);
+      border-color: #9e2654;
+      box-shadow: 0 8px 0 #d66793, 0 10px 0 #9e2654, 0 14px 22px rgba(158, 38, 84, 0.25);
+    }
+    .arcade-btn.bskin-mint_soda {
+      background: linear-gradient(180deg, #e0fff8 0%, #96f0dc 100%);
+      border-color: #1c7864;
+      box-shadow: 0 8px 0 #5bc4ad, 0 10px 0 #1c7864, 0 14px 22px rgba(28, 120, 100, 0.25);
+    }
+    .arcade-btn.bskin-sunset_pop {
+      background: linear-gradient(180deg, #fff1cf 0%, #ffb06b 100%);
+      border-color: #9e4512;
+      box-shadow: 0 8px 0 #db7d3b, 0 10px 0 #9e4512, 0 14px 22px rgba(158, 69, 18, 0.25);
+    }
+    .arcade-btn.bskin-neon_space {
+      background: linear-gradient(180deg, #2d2666 0%, #151238 100%);
+      border-color: #6df2ff;
+      box-shadow: 0 8px 0 #4a2a8f, 0 10px 0 #6df2ff, 0 14px 22px rgba(60, 200, 255, 0.35);
+    }
+    .arcade-btn.bskin-gold_vip {
+      background: linear-gradient(180deg, #fff6b8 0%, #ffca28 100%);
+      border-color: #8a5600;
+      box-shadow: 0 8px 0 #cc8e00, 0 10px 0 #8a5600, 0 14px 22px rgba(180, 120, 0, 0.38);
+    }
+
+    .shop-tabs.four {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+    .shop-tabs.four .shop-tab {
+      font-size: 11px;
+      padding: 6px 2px;
+    }
+    .bag-sec-title {
+      font-size: 11.5px;
+      font-weight: 900;
+      color: #5c361e;
+      margin: 10px 0 5px;
+      border-bottom: 1.5px dashed rgba(110, 68, 44, 0.25);
+      padding-bottom: 2px;
     }
   </style>
 </head>
@@ -1034,10 +1094,11 @@
             <h2 class="title-logo" style="font-size:26px; margin:0;">🎰 뽑기 상점</h2>
             <span class="pill-badge gold-badge" id="shopGoldBadge" style="font-size:13px;">🪙 0G</span>
           </div>
-          <div class="shop-tabs">
-            <button class="shop-tab active" data-tab="char" type="button">캐릭터 뽑기</button>
-            <button class="shop-tab" data-tab="item" type="button">지오 아이템</button>
-            <button class="shop-tab" data-tab="bag" type="button">🎒 내 가방</button>
+          <div class="shop-tabs four">
+            <button class="shop-tab active" data-tab="char" type="button">캐릭터</button>
+            <button class="shop-tab" data-tab="skin" type="button">🎨 스킨</button>
+            <button class="shop-tab" data-tab="item" type="button">펫·템</button>
+            <button class="shop-tab" data-tab="bag" type="button">🎒 가방</button>
           </div>
 
           <div class="shop-panel" id="tabChar">
@@ -1057,13 +1118,42 @@
             </div>
           </div>
 
+          <div class="shop-panel hidden" id="tabSkin">
+            <div class="gacha-box">
+              <div style="font-size:13.5px; font-weight:900; color:#4f2f21;">🎨 스킨 뽑기 (계단 13종 · 버튼 7종 · 코스튬 5종)</div>
+              <div style="font-size:11px; font-weight:700; color:#8c5f44; margin-top:4px; line-height:1.5;">
+                🐾 고양이·도마뱀 특화 계단, 무지개·금괴 계단!<br/>
+                🎮 고양이젤리·네온우주·황금 좌/우 버튼!<br/>
+                🏊 수영복 코스튬(임준우!) · 히어로 망토 · 잠옷
+              </div>
+              <div style="font-size:10.5px; color:#a37459; margin-top:4px;">중복 스킨은 <strong>+35G</strong>로 돌려드려요!</div>
+              <div class="gacha-btns">
+                <button class="gacha-pull-btn" id="pullSkin1Btn" type="button">1회 뽑기<br/>🪙 70G</button>
+                <button class="gacha-pull-btn ten" id="pullSkin10Btn" type="button">10회 뽑기<br/>🪙 630G</button>
+              </div>
+            </div>
+          </div>
+
           <div class="shop-panel hidden" id="tabItem">
+            <div class="gacha-box" style="margin-bottom:8px;">
+              <div style="font-size:13.5px; font-weight:900; color:#4f2f21;">🐾 가족 펫 뽑기 (골드 버프!)</div>
+              <div style="font-size:11px; font-weight:700; color:#8c5f44; margin-top:4px; line-height:1.5;">
+                <span class="rarity-tag r-SSR">SSR</span> 아리 (골드+30% · 시간-10%)<br/>
+                <span class="rarity-tag r-SR">SR</span> 블루 (골드+25%) · 모모 (골드+20%·시간-5%)<br/>
+                <span class="rarity-tag r-R">R</span> 미니 브라운 (골드+15%)
+              </div>
+              <div class="gacha-btns">
+                <button class="gacha-pull-btn" id="pullPet1Btn" type="button">1회 뽑기<br/>🪙 90G</button>
+                <button class="gacha-pull-btn ten" id="pullPet10Btn" type="button">5회 뽑기<br/>🪙 400G</button>
+              </div>
+            </div>
             <div class="gacha-box">
               <div style="font-size:14px; font-weight:900; color:#4f2f21;">✏️ 지오가 그린 아이템 뽑기</div>
               <div style="font-size:11.5px; font-weight:700; color:#8c5f44; margin-top:4px; line-height:1.5;">
+                <span class="rarity-tag r-CELESTIAL">천상 2%</span> 인광의 쌍검 (부활+2·50층 출발!)<br/>
                 <span class="rarity-tag r-SSR">전설 8%</span> 고양이 머리카락 (부활+2·골드+25%)<br/>
-                <span class="rarity-tag r-R">희귀 28%</span> 고양이 눈 (부활+1)<br/>
-                <span class="rarity-tag r-R">희귀 28%</span> 고양이 장식 (시간 15% 완화)<br/>
+                <span class="rarity-tag r-R">희귀 27%</span> 고양이 눈 (부활+1)<br/>
+                <span class="rarity-tag r-R">희귀 27%</span> 고양이 장식 (시간 15% 완화)<br/>
                 <span class="rarity-tag r-N">기본 36%</span> 여자 입 기본 (골드+10%)
               </div>
               <div style="font-size:11px; color:#a37459; margin-top:5px;">중복 아이템은 <strong>+1 강화!</strong> (최대 +5 · 골드+8%·완화+4%·+2/+4 부활+1)</div>
@@ -1169,7 +1259,12 @@
       const shopTabs = Array.from(document.querySelectorAll('.shop-tab'));
       const tabChar = document.getElementById('tabChar');
       const tabItem = document.getElementById('tabItem');
+      const tabSkin = document.getElementById('tabSkin');
       const tabBag = document.getElementById('tabBag');
+      const pullSkin1Btn = document.getElementById('pullSkin1Btn');
+      const pullSkin10Btn = document.getElementById('pullSkin10Btn');
+      const pullPet1Btn = document.getElementById('pullPet1Btn');
+      const pullPet10Btn = document.getElementById('pullPet10Btn');
       const bagContents = document.getElementById('bagContents');
       const pullChar1Btn = document.getElementById('pullChar1Btn');
       const pullChar10Btn = document.getElementById('pullChar10Btn');
@@ -1201,11 +1296,77 @@
 
       // Jio's hand-drawn item cards!
       const ITEM_META = {
-        cat_hair:  { name: '고양이 머리카락', emoji: '🎀', rarity: 'SSR', revives: 2, goldBonus: 0.25, timerSlow: 0,    desc: '부활 +2회 · 골드 +25%' },
+        luminous_blades: { name: '인광의 쌍검', emoji: '⚔️', rarity: 'CELESTIAL', revives: 2, goldBonus: 0, timerSlow: 0, startFloor: 50, desc: '부활 +2회 · 50층부터 시작!' },
+        cat_hair:        { name: '고양이 머리카락', emoji: '🎀', rarity: 'SSR', revives: 2, goldBonus: 0.25, timerSlow: 0, startFloor: 0, desc: '부활 +2회 · 골드 +25%' },
         cat_eyes:  { name: '고양이 눈',       emoji: '👀', rarity: 'R',   revives: 1, goldBonus: 0,    timerSlow: 0,    desc: '부활 +1회' },
         cat_deco:  { name: '고양이 장식',     emoji: '🐱', rarity: 'R',   revives: 0, goldBonus: 0,    timerSlow: 0.15, desc: '시간 게이지 15% 느리게' },
         girl_lips: { name: '여자 입 기본',    emoji: '😊', rarity: 'N',   revives: 0, goldBonus: 0.10, timerSlow: 0,    desc: '골드 +10%' },
       };
+
+      const STAIR_SKINS = {
+        basic:       { name: '기본 돌계단',        emoji: '🪨', rarity: 'N' },
+        cat_paw:     { name: '고양이 젤리 계단',   emoji: '🐾', rarity: 'SR' },
+        ari_cream:   { name: '아리 크림 줄무늬',   emoji: '🐱', rarity: 'SSR' },
+        blue_bengal: { name: '블루 뱅갈 호피',     emoji: '🐆', rarity: 'SR' },
+        momo_velvet: { name: '모모 러시안블루',    emoji: '🩶', rarity: 'SR' },
+        gecko_leaf:  { name: '브라운 나뭇잎',      emoji: '🦎', rarity: 'SSR' },
+        gecko_scale: { name: '도마뱀 크림 등껍질', emoji: '🌿', rarity: 'R' },
+        pink_cake:   { name: '딸기 케이크 계단',   emoji: '🍰', rarity: 'R' },
+        cloud_candy: { name: '솜사탕 구름 계단',   emoji: '☁️', rarity: 'R' },
+        lego_block:  { name: '레고 블록 계단',     emoji: '🧱', rarity: 'R' },
+        wooden_deck: { name: '나무 데크 계단',     emoji: '🪵', rarity: 'N' },
+        mint_tile:   { name: '민트 초코 타일',     emoji: '🍬', rarity: 'N' },
+        rainbow:     { name: '무지개 네온 계단',   emoji: '🌈', rarity: 'SSR' },
+        gold_bar:    { name: '황금 금괴 계단',     emoji: '🥇', rarity: 'SSR' },
+      };
+
+      const BTN_SKINS = {
+        basic:       { name: '기본 크림 버튼',   emoji: '🔘', rarity: 'N' },
+        cat_btn:     { name: '고양이 젤리 버튼', emoji: '🐾', rarity: 'SR' },
+        gecko_btn:   { name: '게코 숲속 버튼',   emoji: '🦎', rarity: 'R' },
+        pink_heart:  { name: '핑크 하트 버튼',   emoji: '💗', rarity: 'R' },
+        mint_soda:   { name: '민트 소다 버튼',   emoji: '🥤', rarity: 'N' },
+        sunset_pop:  { name: '노을 오렌지 버튼', emoji: '🌅', rarity: 'R' },
+        neon_space:  { name: '네온 우주 버튼',   emoji: '🚀', rarity: 'SR' },
+        gold_vip:    { name: '황금 VIP 버튼',    emoji: '👑', rarity: 'SSR' },
+      };
+
+      const COSTUME_SKINS = {
+        none:       { name: '기본 복장',        emoji: '👕', rarity: 'N' },
+        swimsuit:   { name: '수영복 (바캉스!)', emoji: '🏊', rarity: 'SR' },
+        pajama:     { name: '별빛 잠옷',        emoji: '🌙', rarity: 'R' },
+        hero_cape:  { name: '슈퍼 히어로 망토', emoji: '🦸', rarity: 'SSR' },
+        cat_hoodie: { name: '고양이 귀 후드',   emoji: '🐱', rarity: 'SR' },
+        sunglasses: { name: '썬글라스 휴가룩',  emoji: '😎', rarity: 'N' },
+      };
+
+      const PET_META = {
+        corgi: { name: '웰시코기',    emoji: '🐶', rarity: 'N',   goldBonus: 0,    timerSlow: 0,    desc: '기본 강아지 친구' },
+        ari:   { name: '아리',        emoji: '🐱', rarity: 'SSR', goldBonus: 0.30, timerSlow: 0.10, desc: '골드 +30% · 시간 -10%' },
+        blue:  { name: '블루 (뱅갈)', emoji: '🐆', rarity: 'SR',  goldBonus: 0.25, timerSlow: 0,    desc: '골드 +25%' },
+        momo:  { name: '모모 (러블)', emoji: '🩶', rarity: 'SR',  goldBonus: 0.20, timerSlow: 0.05, desc: '골드 +20% · 시간 -5%' },
+        brown: { name: '미니 브라운', emoji: '🦎', rarity: 'R',   goldBonus: 0.15, timerSlow: 0,    desc: '골드 +15%' },
+      };
+
+      function ensureUserSkinFields(u) {
+        if (!u) return;
+        if (!Array.isArray(u.ownedStairs)) u.ownedStairs = ['basic'];
+        if (!u.eqStair) u.eqStair = 'basic';
+        if (!Array.isArray(u.ownedBtns)) u.ownedBtns = ['basic'];
+        if (!u.eqBtn) u.eqBtn = 'basic';
+        if (!Array.isArray(u.ownedCostumes)) u.ownedCostumes = ['none'];
+        if (!u.eqCostume) u.eqCostume = 'none';
+        if (!Array.isArray(u.ownedPets)) u.ownedPets = ['corgi'];
+        if (!u.eqPet) u.eqPet = 'corgi';
+      }
+
+      function applyButtonSkin() {
+        const skin = (activeUser && activeUser.eqBtn) ? activeUser.eqBtn : 'basic';
+        [turnBtn, climbBtn].forEach((b) => {
+          Object.keys(BTN_SKINS).forEach((k) => b.classList.remove(`bskin-${k}`));
+          if (skin !== 'basic') b.classList.add(`bskin-${skin}`);
+        });
+      }
 
       function loadAccounts() {
         try {
@@ -1231,6 +1392,14 @@
           equippedItem: isJioVip ? 'girl_lips' : null,
           charEnh: {},
           itemEnh: {},
+          ownedStairs: ['basic'],
+          eqStair: 'basic',
+          ownedBtns: ['basic'],
+          eqBtn: 'basic',
+          ownedCostumes: ['none'],
+          eqCostume: 'none',
+          ownedPets: ['corgi'],
+          eqPet: 'corgi',
           best: 0,
           isGuest: false,
         };
@@ -1313,6 +1482,7 @@
           revives: (m.revives || 0) + Math.floor(enh / 2), // +1 revive at +2 and +4!
           goldBonus: (m.goldBonus || 0) + enh * 0.08,
           timerSlow: Math.min(0.45, (m.timerSlow || 0) + (m.timerSlow > 0 ? enh * 0.04 : 0)),
+          startFloor: (m.startFloor || 0) + (m.startFloor > 0 ? enh * 10 : 0),
           enh,
           meta: m,
         };
@@ -1322,11 +1492,13 @@
         const cm = CHAR_META[selectedChar] || CHAR_META.mom;
         const ib = getEquippedItemBonus();
         const enh = getCharEnh(selectedChar);
-        return 1 + (cm.goldBonus || 0) + ib.goldBonus + enh * 0.10;
+        const pm = (activeUser && activeUser.eqPet && PET_META[activeUser.eqPet]) ? PET_META[activeUser.eqPet] : PET_META.corgi;
+        return 1 + (cm.goldBonus || 0) + ib.goldBonus + enh * 0.10 + (pm.goldBonus || 0);
       }
 
       function getActiveTimerSlow() {
-        return getEquippedItemBonus().timerSlow;
+        const pm = (activeUser && activeUser.eqPet && PET_META[activeUser.eqPet]) ? PET_META[activeUser.eqPet] : PET_META.corgi;
+        return Math.min(0.55, getEquippedItemBonus().timerSlow + (pm.timerSlow || 0));
       }
 
       function getActiveMaxRevives() {
@@ -1338,6 +1510,8 @@
 
       function updateAccountUi() {
         if (!activeUser) return;
+        ensureUserSkinFields(activeUser);
+        applyButtonSkin();
         const g = Math.floor(activeUser.gold || 0);
         const loggedIn = activeUser && !activeUser.isGuest;
         accountLabel.textContent = loggedIn
@@ -1350,6 +1524,7 @@
         const ib = getEquippedItemBonus();
         if (ib.meta) {
           const parts = [];
+          if (ib.startFloor > 0) parts.push(`${ib.startFloor}층 출발`);
           if (ib.revives > 0) parts.push(`부활+${ib.revives}`);
           if (ib.goldBonus > 0) parts.push(`골드+${Math.round(ib.goldBonus * 100)}%`);
           if (ib.timerSlow > 0) parts.push(`시간-${Math.round(ib.timerSlow * 100)}%`);
@@ -1374,9 +1549,10 @@
 
       function rollItemId() {
         const r = Math.random();
-        if (r < 0.08) return 'cat_hair'; // SSR 8%
-        if (r < 0.36) return 'cat_eyes'; // R 28%
-        if (r < 0.64) return 'cat_deco'; // R 28%
+        if (r < 0.02) return 'luminous_blades'; // CELESTIAL 2%
+        if (r < 0.10) return 'cat_hair'; // SSR 8%
+        if (r < 0.37) return 'cat_eyes'; // R 27%
+        if (r < 0.64) return 'cat_deco'; // R 27%
         return 'girl_lips'; // N 36%
       }
 
@@ -1453,6 +1629,109 @@
         renderBag();
       }
 
+      function pickFromPool(poolObj, skipKey) {
+        const keys = Object.keys(poolObj).filter((k) => k !== skipKey);
+        const r = Math.random();
+        let targetRarity = 'N';
+        if (r < 0.10) targetRarity = 'SSR';
+        else if (r < 0.34) targetRarity = 'SR';
+        else if (r < 0.68) targetRarity = 'R';
+        let cands = keys.filter((k) => poolObj[k].rarity === targetRarity);
+        if (!cands.length) cands = keys;
+        return cands[Math.floor(Math.random() * cands.length)];
+      }
+
+      function doSkinGacha(count) {
+        const cost = count === 10 ? 630 : 70;
+        if (!activeUser || activeUser.gold < cost) {
+          pullRefundNote.textContent = `골드가 부족해요! (필요: ${cost}G)`;
+          pullGrid.innerHTML = '';
+          pullResultOverlay.classList.remove('hidden');
+          return;
+        }
+        ensureUserSkinFields(activeUser);
+        ensureAudio();
+        activeUser.gold -= cost;
+        let refund = 0;
+        const results = [];
+
+        for (let i = 0; i < count; i++) {
+          const catRoll = Math.random();
+          let pool, ownedKey, eqKey, skip, kindLabel;
+          if (catRoll < 0.56) {
+            pool = STAIR_SKINS; ownedKey = 'ownedStairs'; eqKey = 'eqStair'; skip = 'basic'; kindLabel = '계단';
+          } else if (catRoll < 0.80) {
+            pool = BTN_SKINS; ownedKey = 'ownedBtns'; eqKey = 'eqBtn'; skip = 'basic'; kindLabel = '버튼';
+          } else {
+            pool = COSTUME_SKINS; ownedKey = 'ownedCostumes'; eqKey = 'eqCostume'; skip = 'none'; kindLabel = '코스튬';
+          }
+          const id = pickFromPool(pool, skip);
+          const m = pool[id];
+          const isDup = activeUser[ownedKey].includes(id);
+          if (!isDup) {
+            activeUser[ownedKey].push(id);
+            if (activeUser[eqKey] === skip) activeUser[eqKey] = id;
+          } else {
+            refund += 35;
+          }
+          results.push({ emoji: m.emoji, name: `[${kindLabel}] ${m.name}`, rarity: m.rarity, isDup, refundAmt: isDup ? 35 : 0, enhTag: '' });
+        }
+        activeUser.gold += refund;
+        persistActiveUser();
+        playMilestoneSound();
+        pullRefundNote.textContent = refund > 0 ? `중복 스킨 보상 +${refund}G 지급!` : '새 스킨을 획득했어요! 가방에서 장착해 보세요!';
+        pullGrid.innerHTML = results.map((r) => `
+          <div class="pull-card ${r.rarity}">
+            <div style="font-size:22px;">${r.emoji}</div>
+            <div style="font-size:11px;">${r.name}</div>
+            <div><span class="rarity-tag r-${r.rarity}">${r.rarity}</span> ${r.isDup ? `<span style="color:#a86b00; font-size:10px;">+${r.refundAmt}G</span>` : '<span style="color:#e24360; font-size:10px;">NEW!</span>'}</div>
+          </div>
+        `).join('');
+        pullResultOverlay.classList.remove('hidden');
+        renderBag();
+      }
+
+      function doPetGacha(count) {
+        const cost = count === 5 ? 400 : 90;
+        if (!activeUser || activeUser.gold < cost) {
+          pullRefundNote.textContent = `골드가 부족해요! (필요: ${cost}G)`;
+          pullGrid.innerHTML = '';
+          pullResultOverlay.classList.remove('hidden');
+          return;
+        }
+        ensureUserSkinFields(activeUser);
+        ensureAudio();
+        activeUser.gold -= cost;
+        let refund = 0;
+        const results = [];
+
+        for (let i = 0; i < count; i++) {
+          const id = pickFromPool(PET_META, 'corgi');
+          const m = PET_META[id];
+          const isDup = activeUser.ownedPets.includes(id);
+          if (!isDup) {
+            activeUser.ownedPets.push(id);
+            if (activeUser.eqPet === 'corgi') activeUser.eqPet = id;
+          } else {
+            refund += 55;
+          }
+          results.push({ emoji: m.emoji, name: m.name, rarity: m.rarity, isDup, refundAmt: isDup ? 55 : 0, enhTag: '' });
+        }
+        activeUser.gold += refund;
+        persistActiveUser();
+        playMilestoneSound();
+        pullRefundNote.textContent = refund > 0 ? `중복 펫 보상 +${refund}G 지급!` : '새 가족 펫을 만났어요!';
+        pullGrid.innerHTML = results.map((r) => `
+          <div class="pull-card ${r.rarity}">
+            <div style="font-size:24px;">${r.emoji}</div>
+            <div>${r.name}</div>
+            <div><span class="rarity-tag r-${r.rarity}">${r.rarity}</span> ${r.isDup ? `<span style="color:#a86b00; font-size:10px;">+${r.refundAmt}G</span>` : '<span style="color:#e24360; font-size:10px;">NEW!</span>'}</div>
+          </div>
+        `).join('');
+        pullResultOverlay.classList.remove('hidden');
+        renderBag();
+      }
+
       function renderBag() {
         if (!activeUser) return;
         let html = '<div style="font-size:12px; font-weight:900; color:#5c361e; margin:2px 0 6px;">내 아이템 (터치해서 장착/해제)</div>';
@@ -1493,6 +1772,55 @@
           </div>`;
         }).join('');
 
+        ensureUserSkinFields(activeUser);
+        // Pets
+        html += '<div class="bag-sec-title">🐾 보유 펫 (골드·시간 버프)</div>';
+        html += activeUser.ownedPets.map((id) => {
+          const m = PET_META[id]; if (!m) return '';
+          const eq = activeUser.eqPet === id;
+          return `<div class="bag-item${eq ? ' equipped' : ''}">
+            <span style="font-size:19px;">${m.emoji}</span>
+            <div class="bag-item-info"><div>${m.name} <span class="rarity-tag r-${m.rarity}">${m.rarity}</span></div><div class="bag-item-desc">${m.desc}</div></div>
+            <button class="equip-btn${eq ? ' on' : ''}" data-eqpet="${id}" type="button">${eq ? '동행중' : '선택'}</button>
+          </div>`;
+        }).join('');
+
+        // Stair skins
+        html += '<div class="bag-sec-title">🪜 계단 스킨</div>';
+        html += activeUser.ownedStairs.map((id) => {
+          const m = STAIR_SKINS[id]; if (!m) return '';
+          const eq = activeUser.eqStair === id;
+          return `<div class="bag-item${eq ? ' equipped' : ''}">
+            <span style="font-size:18px;">${m.emoji}</span>
+            <div class="bag-item-info"><div>${m.name} <span class="rarity-tag r-${m.rarity}">${m.rarity}</span></div></div>
+            <button class="equip-btn${eq ? ' on' : ''}" data-eqstair="${id}" type="button">${eq ? '사용중' : '장착'}</button>
+          </div>`;
+        }).join('');
+
+        // Button skins
+        html += '<div class="bag-sec-title">🎮 버튼 스킨</div>';
+        html += activeUser.ownedBtns.map((id) => {
+          const m = BTN_SKINS[id]; if (!m) return '';
+          const eq = activeUser.eqBtn === id;
+          return `<div class="bag-item${eq ? ' equipped' : ''}">
+            <span style="font-size:18px;">${m.emoji}</span>
+            <div class="bag-item-info"><div>${m.name} <span class="rarity-tag r-${m.rarity}">${m.rarity}</span></div></div>
+            <button class="equip-btn${eq ? ' on' : ''}" data-eqbtn="${id}" type="button">${eq ? '사용중' : '장착'}</button>
+          </div>`;
+        }).join('');
+
+        // Costumes
+        html += '<div class="bag-sec-title">👕 사람 코스튬 스킨</div>';
+        html += activeUser.ownedCostumes.map((id) => {
+          const m = COSTUME_SKINS[id]; if (!m) return '';
+          const eq = activeUser.eqCostume === id;
+          return `<div class="bag-item${eq ? ' equipped' : ''}">
+            <span style="font-size:18px;">${m.emoji}</span>
+            <div class="bag-item-info"><div>${m.name} <span class="rarity-tag r-${m.rarity}">${m.rarity}</span></div></div>
+            <button class="equip-btn${eq ? ' on' : ''}" data-eqcos="${id}" type="button">${eq ? '착용중' : '입기'}</button>
+          </div>`;
+        }).join('');
+
         bagContents.innerHTML = html;
         bagContents.querySelectorAll('[data-equip]').forEach((btn) => {
           btn.addEventListener('click', () => {
@@ -1502,6 +1830,10 @@
             renderBag();
           });
         });
+        bagContents.querySelectorAll('[data-eqpet]').forEach((b) => b.addEventListener('click', () => { activeUser.eqPet = b.dataset.eqpet; persistActiveUser(); renderBag(); }));
+        bagContents.querySelectorAll('[data-eqstair]').forEach((b) => b.addEventListener('click', () => { activeUser.eqStair = b.dataset.eqstair; persistActiveUser(); renderBag(); }));
+        bagContents.querySelectorAll('[data-eqbtn]').forEach((b) => b.addEventListener('click', () => { activeUser.eqBtn = b.dataset.eqbtn; applyButtonSkin(); persistActiveUser(); renderBag(); }));
+        bagContents.querySelectorAll('[data-eqcos]').forEach((b) => b.addEventListener('click', () => { activeUser.eqCostume = b.dataset.eqcos; persistActiveUser(); renderBag(); }));
         bagContents.querySelectorAll('[data-selchar]').forEach((btn) => {
           btn.addEventListener('click', () => {
             const id = btn.dataset.selchar;
@@ -2069,7 +2401,7 @@
           x,
           y: y - 40,
           dir,
-          color: isTurn ? '#ffe07d' : '#a66a42',
+          color: (activeUser && activeUser.equippedItem === 'luminous_blades') ? '#4df3ff' : (isTurn ? '#ffe07d' : '#a66a42'),
           life: 0.16,
           age: 0,
         });
@@ -2421,6 +2753,7 @@
       function switchShopTab(tab) {
         shopTabs.forEach((t) => t.classList.toggle('active', t.dataset.tab === tab));
         tabChar.classList.toggle('hidden', tab !== 'char');
+        tabSkin.classList.toggle('hidden', tab !== 'skin');
         tabItem.classList.toggle('hidden', tab !== 'item');
         tabBag.classList.toggle('hidden', tab !== 'bag');
         if (tab === 'bag') renderBag();
@@ -2433,6 +2766,10 @@
       pullChar10Btn.addEventListener('click', () => doGacha('char', 10));
       pullItem1Btn.addEventListener('click', () => doGacha('item', 1));
       pullItem10Btn.addEventListener('click', () => doGacha('item', 10));
+      pullSkin1Btn.addEventListener('click', () => doSkinGacha(1));
+      pullSkin10Btn.addEventListener('click', () => doSkinGacha(10));
+      pullPet1Btn.addEventListener('click', () => doPetGacha(1));
+      pullPet10Btn.addEventListener('click', () => doPetGacha(5));
       closePullBtn.addEventListener('click', () => pullResultOverlay.classList.add('hidden'));
 
       openLoginBtn.addEventListener('click', () => {
@@ -2455,7 +2792,7 @@
         loginPinInput.value = '';
         loginOverlay.classList.remove('hidden');
       });
-      loginSubmitBtn.addEventListener('click', () => {
+      loginSubmitBtn.addEventListener('click', async () => {
         const rawName = (loginNameInput.value || '').trim();
         const rawPin = (loginPinInput.value || '').trim();
         if (!rawName || !rawPin) {
@@ -2465,14 +2802,46 @@
         const k = userKey(rawName);
         const accounts = loadAccounts();
         const isJioVip = (k === 'jio' || k === '지오') && rawPin === '1122';
+        let cloudUser = null;
 
-        if (accounts[k]) {
+        if (isSheetConnected()) {
+          loginMsg.textContent = '구글 시트에서 계정 확인 중...';
+          try {
+            const url = `${SHEET_API_URL.trim()}?action=loadUser&name=${encodeURIComponent(isJioVip ? '지오' : rawName)}&pin=${encodeURIComponent(rawPin)}`;
+            const res = await fetch(url, { method: 'GET' });
+            if (res.ok) {
+              const data = await res.json();
+              if (data && data.wrongPin) {
+                loginMsg.textContent = 'PIN 번호가 달라요! 다시 확인해 주세요.';
+                return;
+              }
+              if (data && data.user) cloudUser = data.user;
+            }
+          } catch {}
+        }
+
+        if (cloudUser) {
+          activeUser = {
+            name: String(cloudUser.name || (isJioVip ? '지오' : rawName)),
+            pin: rawPin,
+            gold: Number(cloudUser.gold) || 0,
+            ownedChars: Array.isArray(cloudUser.ownedChars) && cloudUser.ownedChars.length ? cloudUser.ownedChars : ['mom'],
+            ownedItems: Array.isArray(cloudUser.ownedItems) ? cloudUser.ownedItems : [],
+            equippedItem: cloudUser.equippedItem || null,
+            charEnh: cloudUser.charEnh && typeof cloudUser.charEnh === 'object' ? cloudUser.charEnh : {},
+            itemEnh: cloudUser.itemEnh && typeof cloudUser.itemEnh === 'object' ? cloudUser.itemEnh : {},
+            best: Number(cloudUser.best) || 0,
+            isGuest: false,
+          };
+          if (isJioVip && !activeUser.ownedChars.includes('jio')) {
+            activeUser.ownedChars.push('jio');
+          }
+        } else if (accounts[k]) {
           if (accounts[k].pin !== rawPin) {
             loginMsg.textContent = 'PIN 번호가 달라요! 다시 확인해 주세요.';
             return;
           }
           activeUser = accounts[k];
-          // Guarantee Jio VIP perk even if account already existed!
           if (isJioVip && !activeUser.ownedChars.includes('jio')) {
             activeUser.ownedChars.push('jio');
           }
@@ -2490,6 +2859,7 @@
         activeUser.isGuest = false;
         persistActiveUser();
         playMilestoneSound();
+        loginMsg.textContent = '';
         loginOverlay.classList.add('hidden');
       });
 
@@ -2509,6 +2879,11 @@
         startOverlay.classList.add('hidden');
         pauseOverlay.classList.add('hidden');
         gameOverOverlay.classList.add('hidden');
+        const ibStart = getEquippedItemBonus();
+        if (ibStart.startFloor > 0) {
+          jumpForwardStairs(ibStart.startFloor, `⚔️ 인광의 쌍검! ${ibStart.startFloor}층 출발!`, '#6bf2ff');
+          startedMoving = false; // don't start draining timer until player's first tap!
+        }
         updateHud();
       }
 
@@ -2863,18 +3238,81 @@
           ctx.stroke();
         }
 
-        // Stone side body
-        ctx.fillStyle = isCurrent ? '#d7dbe8' : '#c9d0df';
-        ctx.strokeStyle = '#5c4b68';
-        ctx.lineWidth = 2.4;
-        drawRoundedRect(x, y, STAIR_W, STAIR_H, 5);
+        // Dynamic Stair Skin palettes!
+        const sk = (activeUser && activeUser.eqStair) ? activeUser.eqStair : 'basic';
+        let bodyCol = isCurrent ? '#d7dbe8' : '#c9d0df';
+        let topCol = isCurrent ? '#ffffff' : '#eef1f8';
+        let strokeCol = '#5c4b68';
+        if (sk === 'cat_paw') { bodyCol = '#ffd6e6'; topCol = '#fff5f9'; strokeCol = '#b5527c'; }
+        else if (sk === 'ari_cream') { bodyCol = '#e6d8c5'; topCol = '#fffaf2'; strokeCol = '#755c47'; }
+        else if (sk === 'blue_bengal') { bodyCol = '#c98e54'; topCol = '#ebd0a9'; strokeCol = '#4d2d16'; }
+        else if (sk === 'momo_velvet') { bodyCol = '#8a94a6'; topCol = '#c7d0de'; strokeCol = '#343b47'; }
+        else if (sk === 'gecko_leaf') { bodyCol = '#85bd68'; topCol = '#d2ed9e'; strokeCol = '#376128'; }
+        else if (sk === 'gecko_scale') { bodyCol = '#a89f8e'; topCol = '#f2ebb8'; strokeCol = '#52493b'; }
+        else if (sk === 'pink_cake') { bodyCol = '#f7a6b8'; topCol = '#fff4eb'; strokeCol = '#a34057'; }
+        else if (sk === 'cloud_candy') { bodyCol = '#d4e8ff'; topCol = '#ffffff'; strokeCol = '#6688b5'; }
+        else if (sk === 'lego_block') { bodyCol = '#ef4f4f'; topCol = '#ff8585'; strokeCol = '#7d1b1b'; }
+        else if (sk === 'wooden_deck') { bodyCol = '#b87d4b'; topCol = '#deb080'; strokeCol = '#57351b'; }
+        else if (sk === 'mint_tile') { bodyCol = '#73d4be'; topCol = '#d1fff4'; strokeCol = '#236b5b'; }
+        else if (sk === 'rainbow') {
+          const hues = ['#ff6b9d', '#ff9f43', '#ffe047', '#48dbfb', '#a55eea'];
+          const h = Math.abs(Math.round(s.y / STEP_Y)) % hues.length;
+          bodyCol = hues[h]; topCol = '#fffdf0'; strokeCol = '#4b2c5e';
+        } else if (sk === 'gold_bar') { bodyCol = '#f2b705'; topCol = '#fff08a'; strokeCol = '#7d5400'; }
+
+        // Crisp 3D beveled block thickness (extra edge & arcade pop!)
+        ctx.fillStyle = strokeCol;
+        ctx.globalAlpha = 0.28;
+        drawRoundedRect(x + 2, y + 5, STAIR_W, STAIR_H + 3, 4);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+
+        // Main stair block with sharper chamfered corners
+        ctx.fillStyle = bodyCol;
+        ctx.strokeStyle = strokeCol;
+        ctx.lineWidth = 2.5;
+        drawRoundedRect(x, y, STAIR_W, STAIR_H, 3.5);
         ctx.fill();
         ctx.stroke();
 
-        // Stone top slab highlight
-        ctx.fillStyle = isCurrent ? '#ffffff' : '#eef1f8';
-        drawRoundedRect(x + 2, y + 2, STAIR_W - 4, 7, 3);
+        // Dark bottom bevel lip for crisp 3D depth
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.16)';
+        drawRoundedRect(x + 1.5, y + STAIR_H - 5.5, STAIR_W - 3, 4, 1.5);
         ctx.fill();
+
+        // Crisp top platform face + bright specular edge line
+        ctx.fillStyle = topCol;
+        drawRoundedRect(x + 1.5, y + 1.5, STAIR_W - 3, 7.5, 2);
+        ctx.fill();
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+        ctx.fillRect(x + 4, y + 2.2, STAIR_W - 8, 2);
+
+        // Glowing rim when standing on current stair
+        if (isCurrent) {
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+          ctx.lineWidth = 1.6;
+          drawRoundedRect(x - 1, y - 1, STAIR_W + 2, STAIR_H + 2, 4);
+          ctx.stroke();
+        }
+
+        // Special cute pattern motifs on themed stairs!
+        if (sk === 'cat_paw') {
+          ctx.fillStyle = '#ff7eb3';
+          ctx.beginPath(); ctx.arc(s.x, y + 12, 3.2, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(s.x - 5, y + 9, 1.5, 0, Math.PI * 2); ctx.arc(s.x + 5, y + 9, 1.5, 0, Math.PI * 2); ctx.fill();
+        } else if (sk === 'blue_bengal') {
+          ctx.fillStyle = '#472a15';
+          ctx.beginPath(); ctx.arc(s.x - 12, y + 12, 2.6, 0, Math.PI * 2); ctx.arc(s.x + 4, y + 13, 2.4, 0, Math.PI * 2); ctx.arc(s.x + 15, y + 11, 2.1, 0, Math.PI * 2); ctx.fill();
+        } else if (sk === 'ari_cream') {
+          ctx.fillStyle = '#8c725a';
+          ctx.fillRect(s.x - 16, y + 9, 4, 8); ctx.fillRect(s.x - 2, y + 9, 4, 8); ctx.fillRect(s.x + 12, y + 9, 4, 8);
+        } else if (sk === 'gecko_leaf') {
+          ctx.strokeStyle = '#3d702b'; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(s.x - 18, y + 12); ctx.lineTo(s.x + 18, y + 12); ctx.stroke();
+        } else if (sk === 'lego_block') {
+          ctx.fillStyle = '#ffb3b3';
+          for (let lx = -16; lx <= 16; lx += 16) { ctx.fillRect(s.x + lx - 4, y - 3, 8, 4); }
+        }
 
         // Subtle stone brick seam
         ctx.strokeStyle = 'rgba(92, 75, 104, 0.25)';
@@ -4634,6 +5072,130 @@
         ctx.restore();
       }
 
+      function drawAriPetBadge(nowSec) {
+        const wag = Math.sin(nowSec * 12) * 4;
+        ctx.strokeStyle = '#8d7a69'; ctx.lineWidth = 6.5; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(-10, -14); ctx.quadraticCurveTo(-24, -24 + wag, -19, -35); ctx.stroke();
+        ctx.fillStyle = '#e8dccd'; ctx.strokeStyle = '#5e4e42'; ctx.lineWidth = 2.2;
+        drawRoundedRect(-14, -30, 28, 22, 10); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#efe5d8'; ctx.beginPath(); ctx.arc(2, -42, 15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#dfd0be';
+        ctx.beginPath(); ctx.moveTo(-9, -51); ctx.lineTo(-14, -67); ctx.lineTo(-1, -56); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(5, -56); ctx.lineTo(13, -67); ctx.lineTo(14, -50); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#7cb9e8';
+        ctx.beginPath(); ctx.arc(0, -43, 3.6, 0, Math.PI * 2); ctx.arc(10, -43, 3.6, 0, Math.PI * 2); ctx.fill();
+      }
+
+      function drawMiniBrownPet(nowSec) {
+        const wag = Math.sin(nowSec * 11) * 4;
+        ctx.strokeStyle = '#999284'; ctx.lineWidth = 7; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(-10, -14); ctx.quadraticCurveTo(-26, -20 + wag, -29, -32); ctx.stroke();
+        ctx.fillStyle = '#a69d8f'; ctx.strokeStyle = '#4f483e'; ctx.lineWidth = 2.2;
+        drawRoundedRect(-14, -28, 28, 20, 9); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#f2ebb8'; drawRoundedRect(-10, -28, 18, 5, 2.5); ctx.fill();
+        ctx.fillStyle = '#b5ab9a'; ctx.beginPath(); ctx.ellipse(5, -38, 15, 11, 0.08, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#e0c088'; ctx.beginPath(); ctx.arc(7, -40, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#241b11'; ctx.beginPath(); ctx.ellipse(8, -40, 1.1, 3.2, 0, 0, Math.PI * 2); ctx.fill();
+      }
+
+      function drawCostumeOverlay(nowSec) {
+        const cos = (activeUser && activeUser.eqCostume) ? activeUser.eqCostume : 'none';
+        if (cos === 'none' || isWallClimber(selectedChar)) return;
+        const hopOffset = player.hopT < 1 ? Math.sin(player.hopT * Math.PI) * 20 : 0;
+        ctx.save();
+        ctx.translate(player.x, player.y - hopOffset);
+        if (state === 'falling') ctx.rotate(player.fallRot);
+        ctx.scale(player.dir, 1);
+
+        if (cos === 'swimsuit') {
+          // Cute beach swim tube ring + blue snorkel goggles!
+          ctx.fillStyle = '#38b6ff'; ctx.strokeStyle = '#0f5c8a'; ctx.lineWidth = 2.2;
+          drawRoundedRect(-19, -28, 38, 12, 6); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#ffffff'; ctx.fillRect(-10, -27, 6, 10); ctx.fillRect(6, -27, 6, 10);
+          // Swim goggles on forehead
+          ctx.fillStyle = '#4adede'; ctx.strokeStyle = '#1b263b'; ctx.lineWidth = 2;
+          drawRoundedRect(-8, -77, 22, 8, 4); ctx.fill(); ctx.stroke();
+        } else if (cos === 'hero_cape') {
+          // Flowing red superhero cape!
+          const flutter = Math.sin(nowSec * 12) * 6;
+          ctx.fillStyle = '#e63946'; ctx.strokeStyle = '#7a121b'; ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(-10, -49);
+          ctx.quadraticCurveTo(-30, -34 + flutter, -34, -14 + flutter);
+          ctx.lineTo(-14, -22);
+          ctx.closePath(); ctx.fill(); ctx.stroke();
+        } else if (cos === 'cat_hoodie') {
+          // Cute pink cat ears headband!
+          ctx.fillStyle = '#ff9ec4'; ctx.strokeStyle = '#7a2c4a'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(-11, -76); ctx.lineTo(-15, -92); ctx.lineTo(-2, -79); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(4, -77); ctx.lineTo(13, -92); ctx.lineTo(15, -75); ctx.closePath(); ctx.fill(); ctx.stroke();
+        } else if (cos === 'sunglasses') {
+          // Cool dark beach sunglasses!
+          ctx.fillStyle = '#1a1a22'; ctx.strokeStyle = '#000'; ctx.lineWidth = 1.6;
+          drawRoundedRect(-6, -65, 11, 7, 2.5); ctx.fill(); ctx.stroke();
+          drawRoundedRect(6, -65, 11, 7, 2.5); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(5, -62); ctx.lineTo(6, -62); ctx.stroke();
+        } else if (cos === 'pajama') {
+          // Cute nightcap with golden star pom-pom!
+          ctx.fillStyle = '#5f6caf'; ctx.strokeStyle = '#2d3561'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(-14, -74); ctx.quadraticCurveTo(-4, -95, -22, -88); ctx.lineTo(12, -75); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#ffe047'; ctx.beginPath(); ctx.arc(-22, -88, 4.5, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function drawLuminousTwinBlades(nowSec) {
+        if (!activeUser || activeUser.equippedItem !== 'luminous_blades') return;
+        const hopOffset = player.hopT < 1 ? Math.sin(player.hopT * Math.PI) * 20 : 0;
+        const glowPulse = 0.72 + Math.sin(nowSec * 9) * 0.25;
+        const swing = player.swingT > 0 ? (1 - player.swingT) * 1.4 : Math.sin(nowSec * 5) * 0.1;
+
+        ctx.save();
+        ctx.translate(player.x, player.y - hopOffset - 32);
+        if (state === 'falling') ctx.rotate(player.fallRot);
+        ctx.scale(player.dir, 1);
+
+        // Two glowing blue luminous twin winged swords (inspired by Jio's drawing!)
+        [-1, 1].forEach((side) => {
+          ctx.save();
+          ctx.translate(side * 16, -2);
+          ctx.rotate(side * (0.45 + swing * 0.55));
+          ctx.shadowColor = '#38d9ff';
+          ctx.shadowBlur = 12 * glowPulse;
+
+          // Winged hilt guard (matches Jio's drawing!)
+          ctx.strokeStyle = '#2979ff';
+          ctx.fillStyle = '#e0f7ff';
+          ctx.lineWidth = 2.0;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(-12, 11);
+          ctx.lineTo(-4, 4);
+          ctx.lineTo(4, 4);
+          ctx.lineTo(12, 11);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          // Sleek glowing luminous blade
+          ctx.beginPath();
+          ctx.moveTo(-2.5, 0);
+          ctx.lineTo(0, -34);
+          ctx.lineTo(2.5, 0);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          // Twin energy dots at guard
+          ctx.fillStyle = '#1d4ed8';
+          ctx.beginPath(); ctx.arc(-3.5, 0, 1.8, 0, Math.PI * 2); ctx.arc(3.5, 0, 1.8, 0, Math.PI * 2); ctx.fill();
+
+          ctx.shadowBlur = 0;
+          ctx.restore();
+        });
+        ctx.restore();
+      }
+
       function drawWoodCharacter(nowSec) {
         const hopOffset = player.hopT < 1 ? Math.sin(player.hopT * Math.PI) * 20 : 0;
         const squashX = 1 + player.squash * 0.14;
@@ -5054,7 +5616,22 @@
           drawBengalBlueCat(catBlue.x, catBlue.y, catBlue.dir, catBlue.hopT, nowSec);
           drawAriCharacter(nowSec);
         } else {
-          drawPet(pet, nowSec);
+          const eqPet = (activeUser && activeUser.eqPet) ? activeUser.eqPet : 'corgi';
+          if (eqPet === 'ari') {
+            ctx.save(); ctx.translate(pet.x, pet.y); ctx.scale(pet.dir * 0.78, 0.78);
+            drawAriPetBadge(nowSec);
+            ctx.restore();
+          } else if (eqPet === 'blue') {
+            drawBengalBlueCat(pet.x, pet.y, pet.dir, pet.hopT, nowSec);
+          } else if (eqPet === 'momo') {
+            drawRussianBlueMomoCat(pet.x, pet.y, pet.dir, pet.hopT, nowSec);
+          } else if (eqPet === 'brown') {
+            ctx.save(); ctx.translate(pet.x, pet.y); ctx.scale(pet.dir * 0.76, 0.76);
+            drawMiniBrownPet(nowSec);
+            ctx.restore();
+          } else {
+            drawPet(pet, nowSec);
+          }
           if (selectedChar === 'mom') drawMomCharacter(nowSec);
           else if (selectedChar === 'dad') drawDadCharacter(nowSec);
           else if (selectedChar === 'hyojae') drawHyojaeCharacter(nowSec);
@@ -5063,6 +5640,10 @@
           else if (selectedChar === 'brown') drawBrownGeckoCharacter(nowSec);
           else drawJioCharacter(nowSec);
         }
+
+        // Equipped Costume Overlay (Swimsuit / Hero Cape / Cat Ears / Sunglasses / Pajama!)
+        drawCostumeOverlay(nowSec);
+        drawLuminousTwinBlades(nowSec);
 
         // Effects on top
         drawEffects();
