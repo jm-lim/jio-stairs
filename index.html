@@ -707,6 +707,16 @@
       border-color: #2575fc;
       box-shadow: 0 0 14px rgba(56, 200, 255, 0.72);
     }
+    .r-SUNSET { background: linear-gradient(90deg, #ff512f 0%, #f09819 100%); color: #fff; border: 1px solid #9a2a0b; }
+    .r-GLORY { background: linear-gradient(90deg, #ffd700 0%, #ff8c00 50%, #fff0a6 100%); color: #5c2800; border: 1px solid #b56500; }
+    .r-FORBIDDEN { background: linear-gradient(90deg, #2b0a18 0%, #9b111e 100%); color: #ffccd5; border: 1px solid #ff4d6d; }
+    .r-TOPSECRET { background: linear-gradient(90deg, #0f172a 0%, #1e3a5f 60%, #10b981 100%); color: #6ee7b7; border: 1px solid #34d399; }
+    .r-VANISHED { background: linear-gradient(90deg, #090414 0%, #4c1d95 50%, #000000 100%); color: #f5d0fe; border: 1.5px solid #e879f9; text-shadow: 0 0 6px #e879f9; }
+    .pull-card.SUNSET { background: linear-gradient(180deg, #ffe5d9 0%, #ffb38a 100%); border-color: #d9480f; box-shadow: 0 0 12px rgba(255, 94, 58, 0.55); }
+    .pull-card.GLORY { background: linear-gradient(180deg, #fff9d6 0%, #ffd43b 100%); border-color: #d97706; box-shadow: 0 0 14px rgba(255, 215, 0, 0.72); }
+    .pull-card.FORBIDDEN { background: linear-gradient(180deg, #3b0d1b 0%, #1f0710 100%); border-color: #ff4d6d; color: #ffe3e8; box-shadow: 0 0 14px rgba(255, 45, 85, 0.65); }
+    .pull-card.TOPSECRET { background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%); border-color: #34d399; color: #d1fae5; box-shadow: 0 0 14px rgba(16, 185, 129, 0.65); }
+    .pull-card.VANISHED { background: linear-gradient(180deg, #1a0b2e 0%, #07030f 100%); border-color: #e879f9; color: #fae8ff; box-shadow: 0 0 18px rgba(232, 121, 249, 0.85); }
 
     .shop-tabs {
       display: grid;
@@ -1302,12 +1312,12 @@
             <div class="gacha-box">
               <div style="font-size:14px; font-weight:900; color:#4f2f21;">👨‍👩‍👧‍👦 온 가족 캐릭터 뽑기</div>
               <div style="font-size:11.5px; font-weight:700; color:#8c5f44; margin-top:4px; line-height:1.5;">
-                <span class="rarity-tag r-CELESTIAL">초천상 0.5%</span> 슈퍼지오 (1.5배 거대·공격36·필살기7·부활5!)<br/>
+                <span class="rarity-tag r-VANISHED">사라짐 0.5%</span> 슈퍼지오 (1.5배 거대·공격36·필살기7·부활5!)<br/>
                 <span class="rarity-tag r-CELESTIAL">천상 2%</span> 큰아빠 (초거대·계단 파괴/먹방)<br/>
-                <span class="rarity-tag r-SSR">SSR 5%</span> 지오 (공격24·필살기5·부활3)<br/>
-                <span class="rarity-tag r-SR">SR 18%</span> 냥냥이들 · 브라운 (벽타기)<br/>
-                <span class="rarity-tag r-R">R 32.5%</span> 효재·도균·준우·동준 (필살기2)<br/>
-                <span class="rarity-tag r-N">N 42%</span> 엄마 · 아빠 (기본)
+                <span class="rarity-tag r-SSR">전설 5%</span> 지오 (공격24·필살기5·부활3)<br/>
+                <span class="rarity-tag r-SR">에픽 18%</span> 냥냥이들 · 브라운 (벽타기)<br/>
+                <span class="rarity-tag r-R">희귀 32.5%</span> 효재·도균·준우·동준 (필살기2)<br/>
+                <span class="rarity-tag r-N">일반 42%</span> 엄마 · 아빠 (기본)
               </div>
               <div style="font-size:11px; color:#6d28d9; font-weight:800; margin-top:5px;">중복 카드는 <strong>여분 카드</strong>로 적립! (강화·합성에 자유롭게 사용)</div>
               <div class="gacha-btns">
@@ -1325,9 +1335,9 @@
                 <span class="rarity-tag r-CELESTIAL">천상 2%</span> 인광의 쌍검 (공격+15·50층 출발)<br/>
                 <span class="rarity-tag r-SSR">전설 8%</span> 전설 전기날개 (공격+11·20층 출발)<br/>
                 <span class="rarity-tag r-SSR">전설 8%</span> 고양이 머리카락 (공격+11·골드+25%)<br/>
+                <span class="rarity-tag r-SR">에픽 22%</span> 고양이 장식 (보스시간+15%)<br/>
                 <span class="rarity-tag r-R">희귀 22%</span> 고양이 눈 (치명타+22%·레이저)<br/>
-                <span class="rarity-tag r-R">희귀 22%</span> 고양이 장식 (보스시간+15%)<br/>
-                <span class="rarity-tag r-N">기본 36%</span> 여자 입 기본 (공격+5·골드+10%)
+                <span class="rarity-tag r-N">일반 36%</span> 여자 입 기본 (공격+5·골드+10%)
               </div>
               <div style="font-size:11px; color:#6d28d9; font-weight:800; margin-top:5px;">중복 카드는 <strong>여분 카드</strong>로 적립! (강화·합성에 사용)</div>
               <div class="gacha-btns">
@@ -1399,7 +1409,7 @@
       <div class="overlay hidden" id="synthOverlay">
         <div class="card" style="max-width:360px; padding:18px 16px;">
           <h2 class="title-logo" style="font-size:25px; margin-bottom:2px;">⚗️ 카드 합성소</h2>
-          <p class="subtitle" style="margin-bottom:8px; font-size:11.5px;">같은 등급 <strong>여분 카드 3장</strong> → 상위 등급 1장 확정!<br/><span style="color:#1b8a4b;">(보유 기본 1장은 안전 보호돼요)</span></p>
+          <p class="subtitle" style="margin-bottom:8px; font-size:11px; line-height:1.45;">일반→희귀→에픽→전설→천상→일몰→영광→금지→1급비밀→<strong>사라짐</strong>!<br/><span style="color:#1b8a4b;">(여분 카드만 소모 · 보유 기본 1장은 안전 보호)</span></p>
           <div class="shop-tabs" style="margin-bottom:10px;">
             <button class="shop-tab active" data-stab="char" type="button">👥 캐릭터 합성</button>
             <button class="shop-tab" data-stab="item" type="button">🎁 아이템 합성</button>
@@ -1542,8 +1552,22 @@
       const STORAGE_ACCOUNTS = 'infinite_stairs_accounts_v2';
       const STORAGE_ACTIVE_USER = 'infinite_stairs_active_user_v2';
 
+      const RARITY_LABEL = {
+        N: '일반',
+        R: '희귀',
+        SR: '에픽',
+        SSR: '전설',
+        CELESTIAL: '천상',
+        SUNSET: '일몰',
+        GLORY: '영광',
+        FORBIDDEN: '금지',
+        TOPSECRET: '1급비밀',
+        VANISHED: '사라짐',
+      };
+      function rarityName(r) { return RARITY_LABEL[r] || r; }
+
       const CHAR_META = {
-        superjio: { name: '슈퍼지오', emoji: '🦸', rarity: 'CELESTIAL', atk: 36, crit: 0.35, ult: 7, revives: 5, goldBonus: 0.50, desc: '1.5배 거대 최강! 공격 36 · 치명타 35% · 필살기 7회 · 부활 5회 · 골드 +50%' },
+        superjio: { name: '슈퍼지오', emoji: '🦸', rarity: 'VANISHED',  atk: 36, crit: 0.35, ult: 7, revives: 5, goldBonus: 0.50, desc: '사라짐 최강! 1.5배 거대 · 공격 36 · 치명타 35% · 필살기 7회 · 부활 5회 · 골드 +50%' },
         jio:      { name: '지오',     emoji: '🧒', rarity: 'SSR',       atk: 24, crit: 0.25, ult: 5, revives: 3, goldBonus: 0.30, desc: '공격 24 · 치명타 25% · 필살기 5회 · 부활 3회 · 골드 +30%' },
         cats:   { name: '냥냥이들',   emoji: '🐾', rarity: 'SR',        atk: 14, crit: 0.12, ult: 0, revives: 0, goldBonus: 0.15, desc: '공격 14 · 3마리 동시 벽타기 연타' },
         brown:  { name: '브라운',     emoji: '🦎', rarity: 'SR',        atk: 14, crit: 0.14, ult: 0, revives: 0, goldBonus: 0.15, desc: '공격 14 · 연속 방향전환 벽타기' },
@@ -1558,13 +1582,18 @@
 
       // Jio's hand-drawn item cards!
       const ITEM_META = {
-        nyang_jelly:     { name: '천상 냥냥젤리', emoji: '🐾', rarity: 'CELESTIAL', atk: 16, critBonus: 0.10, revives: 2, goldBonus: 0,    timerSlow: 0,    startFloor: 100, desc: '공격 +16 · 3타 젤리폭격 · 부활 +2 · 100층 출발!' },
-        luminous_blades: { name: '인광의 쌍검',   emoji: '⚔️', rarity: 'CELESTIAL', atk: 15, critBonus: 0.08, revives: 2, goldBonus: 0,    timerSlow: 0,    startFloor: 50,  desc: '공격 +15 · 쌍검 X검기 · 부활 +2 · 50층 출발!' },
-        electric_wings:  { name: '전설 전기날개', emoji: '⚡', rarity: 'SSR',       atk: 11, critBonus: 0.05, revives: 0, goldBonus: 0,    timerSlow: 0,    startFloor: 20,  desc: '공격 +11 · 전환 시 번개낙뢰 · 20층 출발!' },
-        cat_hair:        { name: '고양이 머리카락', emoji: '🎀', rarity: 'SSR',     atk: 11, critBonus: 0.04, revives: 2, goldBonus: 0.25, timerSlow: 0,    startFloor: 0,   desc: '공격 +11 · 리본회오리 · 부활 +2 · 골드 +25%' },
-        cat_eyes:        { name: '고양이 눈',     emoji: '👀', rarity: 'R',         atk: 8,  critBonus: 0.22, revives: 1, goldBonus: 0,    timerSlow: 0,    startFloor: 0,   desc: '공격 +8 · 레이저빔 · 치명타 +22% · 부활 +1' },
-        cat_deco:        { name: '고양이 장식',   emoji: '🐱', rarity: 'R',         atk: 7,  critBonus: 0.03, revives: 0, goldBonus: 0,    timerSlow: 0.15, startFloor: 0,   desc: '공격 +7 · 방울음파 · 보스시간 +15% 연장' },
-        girl_lips:       { name: '여자 입 기본',  emoji: '😊', rarity: 'N',         atk: 5,  critBonus: 0.02, revives: 0, goldBonus: 0.10, timerSlow: 0,    startFloor: 0,   desc: '공격 +5 · 하트뽀뽀샷 · 골드 +10%' },
+        vanished_core:   { name: '사라짐의 무한코어', emoji: '🌌', rarity: 'VANISHED',  atk: 60, critBonus: 0.35, revives: 5, goldBonus: 0.70, timerSlow: 0.20, startFloor: 200, desc: '합성 최강! 공격 +60 · 치명타 +35% · 부활 +5 · 골드 +70% · 200층 출발!' },
+        topsecret_beam:  { name: '1급비밀 우주빔',    emoji: '🕵️', rarity: 'TOPSECRET', atk: 45, critBonus: 0.25, revives: 4, goldBonus: 0.50, timerSlow: 0.15, startFloor: 180, desc: '공격 +45 · 치명타 +25% · 부활 +4 · 골드 +50% · 180층 출발!' },
+        forbidden_book:  { name: '금지된 마법서',     emoji: '🚫', rarity: 'FORBIDDEN', atk: 35, critBonus: 0.20, revives: 3, goldBonus: 0.35, timerSlow: 0.20, startFloor: 160, desc: '공격 +35 · 치명타 +20% · 부활 +3 · 보스시간 +20% · 160층 출발!' },
+        glory_crown:     { name: '영광의 황금왕관',   emoji: '👑', rarity: 'GLORY',     atk: 28, critBonus: 0.15, revives: 3, goldBonus: 0.40, timerSlow: 0.10, startFloor: 140, desc: '공격 +28 · 치명타 +15% · 부활 +3 · 골드 +40% · 140층 출발!' },
+        sunset_blade:    { name: '일몰의 대검',       emoji: '🌅', rarity: 'SUNSET',    atk: 22, critBonus: 0.12, revives: 2, goldBonus: 0.25, timerSlow: 0,    startFloor: 120, desc: '공격 +22 · 치명타 +12% · 부활 +2 · 골드 +25% · 120층 출발!' },
+        nyang_jelly:     { name: '천상 냥냥젤리',     emoji: '🐾', rarity: 'CELESTIAL', atk: 16, critBonus: 0.10, revives: 2, goldBonus: 0,    timerSlow: 0,    startFloor: 100, desc: '공격 +16 · 3타 젤리폭격 · 부활 +2 · 100층 출발!' },
+        luminous_blades: { name: '인광의 쌍검',       emoji: '⚔️', rarity: 'CELESTIAL', atk: 15, critBonus: 0.08, revives: 2, goldBonus: 0,    timerSlow: 0,    startFloor: 50,  desc: '공격 +15 · 쌍검 X검기 · 부활 +2 · 50층 출발!' },
+        electric_wings:  { name: '전설 전기날개',     emoji: '⚡', rarity: 'SSR',       atk: 11, critBonus: 0.05, revives: 0, goldBonus: 0,    timerSlow: 0,    startFloor: 20,  desc: '공격 +11 · 전환 시 번개낙뢰 · 20층 출발!' },
+        cat_hair:        { name: '고양이 머리카락',   emoji: '🎀', rarity: 'SSR',       atk: 11, critBonus: 0.04, revives: 2, goldBonus: 0.25, timerSlow: 0,    startFloor: 0,   desc: '공격 +11 · 리본회오리 · 부활 +2 · 골드 +25%' },
+        cat_deco:        { name: '고양이 장식',       emoji: '🐱', rarity: 'SR',        atk: 9,  critBonus: 0.05, revives: 0, goldBonus: 0,    timerSlow: 0.15, startFloor: 0,   desc: '공격 +9 · 방울음파 · 보스시간 +15% 연장' },
+        cat_eyes:        { name: '고양이 눈',         emoji: '👀', rarity: 'R',         atk: 8,  critBonus: 0.22, revives: 1, goldBonus: 0,    timerSlow: 0,    startFloor: 0,   desc: '공격 +8 · 레이저빔 · 치명타 +22% · 부활 +1' },
+        girl_lips:       { name: '여자 입 기본',      emoji: '😊', rarity: 'N',         atk: 5,  critBonus: 0.02, revives: 0, goldBonus: 0.10, timerSlow: 0,    startFloor: 0,   desc: '공격 +5 · 하트뽀뽀샷 · 골드 +10%' },
       };
 
       const STAIR_SKINS = {
@@ -1895,7 +1924,7 @@
         const cEnh = getCharEnh(selectedChar);
         const atk = getActiveAttackPower();
         if (homeCharEmoji) homeCharEmoji.textContent = cm.emoji;
-        if (homeCharTitle) homeCharTitle.innerHTML = `${cm.name}${cEnh > 0 ? ` <span style="color:#1b8a4b;">+${cEnh}</span>` : ''} <span class="rarity-tag r-${cm.rarity}">${cm.rarity}</span>`;
+        if (homeCharTitle) homeCharTitle.innerHTML = `${cm.name}${cEnh > 0 ? ` <span style="color:#1b8a4b;">+${cEnh}</span>` : ''} <span class="rarity-tag r-${cm.rarity}">${rarityName(cm.rarity)}</span>`;
         if (homeCharStats) homeCharStats.textContent = `⚔️ 공격력 ${atk} · 💖 부활 ${getActiveMaxRevives()} · 최고 ${Math.max(bestScore, activeUser.best || 0)}층`;
         if (homeItemPill) homeItemPill.textContent = ib.meta ? `🎁 ${ib.meta.emoji} ${ib.meta.name}${ib.enh > 0 ? ` +${ib.enh}` : ''}` : '🎁 아이템: 없음';
         const pm = (activeUser.eqPet && PET_META[activeUser.eqPet]) ? PET_META[activeUser.eqPet] : PET_META.corgi;
@@ -1977,7 +2006,7 @@
           <div class="pull-card ${r.rarity}">
             <div style="font-size:24px;">${r.emoji}</div>
             <div>${r.name}</div>
-            <div><span class="rarity-tag r-${r.rarity}">${r.rarity}</span> ${r.enhTag ? `<span style="color:#1b8a4b; font-size:10px;">⬆️ ${r.enhTag}</span>` : (r.isDup ? `<span style="color:#a86b00; font-size:10px;">+${r.refundAmt}G</span>` : '<span style="color:#e24360; font-size:10px;">NEW!</span>')}</div>
+            <div><span class="rarity-tag r-${r.rarity}">${rarityName(r.rarity)}</span> ${r.enhTag ? `<span style="color:#1b8a4b; font-size:10px;">⬆️ ${r.enhTag}</span>` : (r.isDup ? `<span style="color:#a86b00; font-size:10px;">+${r.refundAmt}G</span>` : '<span style="color:#e24360; font-size:10px;">NEW!</span>')}</div>
           </div>
         `).join('');
         pullResultOverlay.classList.remove('hidden');
@@ -2039,7 +2068,7 @@
           <div class="pull-card ${r.rarity}">
             <div style="font-size:22px;">${r.emoji}</div>
             <div style="font-size:11px;">${r.name}</div>
-            <div><span class="rarity-tag r-${r.rarity}">${r.rarity}</span> ${r.isDup ? `<span style="color:#a86b00; font-size:10px;">+${r.refundAmt}G</span>` : '<span style="color:#e24360; font-size:10px;">NEW!</span>'}</div>
+            <div><span class="rarity-tag r-${r.rarity}">${rarityName(r.rarity)}</span> ${r.isDup ? `<span style="color:#a86b00; font-size:10px;">+${r.refundAmt}G</span>` : '<span style="color:#e24360; font-size:10px;">NEW!</span>'}</div>
           </div>
         `).join('');
         pullResultOverlay.classList.remove('hidden');
@@ -2080,7 +2109,7 @@
           <div class="pull-card ${r.rarity}">
             <div style="font-size:24px;">${r.emoji}</div>
             <div>${r.name}</div>
-            <div><span class="rarity-tag r-${r.rarity}">${r.rarity}</span> ${r.isDup ? `<span style="color:#a86b00; font-size:10px;">+${r.refundAmt}G</span>` : '<span style="color:#e24360; font-size:10px;">NEW!</span>'}</div>
+            <div><span class="rarity-tag r-${r.rarity}">${rarityName(r.rarity)}</span> ${r.isDup ? `<span style="color:#a86b00; font-size:10px;">+${r.refundAmt}G</span>` : '<span style="color:#e24360; font-size:10px;">NEW!</span>'}</div>
           </div>
         `).join('');
         pullResultOverlay.classList.remove('hidden');
@@ -2130,7 +2159,7 @@
           return `<div class="bag-item${isSel ? ' equipped' : ''}" style="${!isOwned ? 'opacity:0.65;' : ''}">
             <span style="font-size:22px;">${isOwned ? m.emoji : '🔒'}</span>
             <div class="bag-item-info">
-              <div>${m.name}${enh > 0 ? ` <span style="color:#1b8a4b;">+${enh}</span>` : ''} <span class="rarity-tag r-${m.rarity}">${m.rarity}</span>${sp > 0 ? `<span class="spare-pill">여분 ×${sp}</span>` : ''}</div>
+              <div>${m.name}${enh > 0 ? ` <span style="color:#1b8a4b;">+${enh}</span>` : ''} <span class="rarity-tag r-${m.rarity}">${rarityName(m.rarity)}</span>${sp > 0 ? `<span class="spare-pill">여분 ×${sp}</span>` : ''}</div>
               <div class="bag-item-desc">${m.desc}</div>
             </div>
             <div style="display:flex; flex-direction:column; gap:4px; align-items:flex-end;">
@@ -2180,7 +2209,7 @@
               return `<div class="bag-item${eq ? ' equipped' : ''}">
                 <span style="font-size:21px;">${m.emoji}</span>
                 <div class="bag-item-info">
-                  <div>${m.name}${ienh > 0 ? ` <span style="color:#1b8a4b;">+${ienh}</span>` : ''} <span class="rarity-tag r-${m.rarity}">${m.rarity}</span>${sp > 0 ? `<span class="spare-pill">여분 ×${sp}</span>` : ''}</div>
+                  <div>${m.name}${ienh > 0 ? ` <span style="color:#1b8a4b;">+${ienh}</span>` : ''} <span class="rarity-tag r-${m.rarity}">${rarityName(m.rarity)}</span>${sp > 0 ? `<span class="spare-pill">여분 ×${sp}</span>` : ''}</div>
                   <div class="bag-item-desc">${m.desc}</div>
                 </div>
                 <div style="display:flex; flex-direction:column; gap:4px; align-items:flex-end;">
@@ -2196,7 +2225,7 @@
             const eq = activeUser.eqPet === id;
             return `<div class="bag-item${eq ? ' equipped' : ''}">
               <span style="font-size:20px;">${m.emoji}</span>
-              <div class="bag-item-info"><div>${m.name} <span class="rarity-tag r-${m.rarity}">${m.rarity}</span></div><div class="bag-item-desc">${m.desc}</div></div>
+              <div class="bag-item-info"><div>${m.name} <span class="rarity-tag r-${m.rarity}">${rarityName(m.rarity)}</span></div><div class="bag-item-desc">${m.desc}</div></div>
               <button class="equip-btn${eq ? ' on' : ''}" data-eqpet="${id}" type="button">${eq ? '동행중' : '선택'}</button>
             </div>`;
           }).join('');
@@ -2206,7 +2235,7 @@
             const eq = activeUser.eqStair === id;
             return `<div class="bag-item${eq ? ' equipped' : ''}">
               <span style="font-size:19px;">${m.emoji}</span>
-              <div class="bag-item-info"><div>${m.name} <span class="rarity-tag r-${m.rarity}">${m.rarity}</span></div></div>
+              <div class="bag-item-info"><div>${m.name} <span class="rarity-tag r-${m.rarity}">${rarityName(m.rarity)}</span></div></div>
               <button class="equip-btn${eq ? ' on' : ''}" data-eqstair="${id}" type="button">${eq ? '사용중' : '장착'}</button>
             </div>`;
           }).join('');
@@ -2216,7 +2245,7 @@
             const eq = activeUser.eqBtn === id;
             return `<div class="bag-item${eq ? ' equipped' : ''}">
               <span style="font-size:19px;">${m.emoji}</span>
-              <div class="bag-item-info"><div>${m.name} <span class="rarity-tag r-${m.rarity}">${m.rarity}</span></div></div>
+              <div class="bag-item-info"><div>${m.name} <span class="rarity-tag r-${m.rarity}">${rarityName(m.rarity)}</span></div></div>
               <button class="equip-btn${eq ? ' on' : ''}" data-eqbtn="${id}" type="button">${eq ? '사용중' : '장착'}</button>
             </div>`;
           }).join('');
@@ -2226,7 +2255,7 @@
             const eq = activeUser.eqCostume === id;
             return `<div class="bag-item${eq ? ' equipped' : ''}">
               <span style="font-size:19px;">${m.emoji}</span>
-              <div class="bag-item-info"><div>${m.name} <span class="rarity-tag r-${m.rarity}">${m.rarity}</span></div></div>
+              <div class="bag-item-info"><div>${m.name} <span class="rarity-tag r-${m.rarity}">${rarityName(m.rarity)}</span></div></div>
               <button class="equip-btn${eq ? ' on' : ''}" data-eqcos="${id}" type="button">${eq ? '착용중' : '입기'}</button>
             </div>`;
           }).join('');
@@ -2266,39 +2295,68 @@
         return { total, list };
       }
 
-      function doSynthesize(kind, fromR, toR) {
+      function getSynthRecipes(kind) {
+        if (kind === 'item') {
+          return [
+            { req: { N: 3 },                  to: 'R',         desc: '고양이 눈 (희귀)' },
+            { req: { R: 3 },                  to: 'SR',        desc: '고양이 장식 (에픽)' },
+            { req: { SR: 3 },                 to: 'SSR',       desc: '전설 전기날개 · 고양이 머리카락' },
+            { req: { SSR: 1, N: 1 },          to: 'CELESTIAL', desc: '천상 냥냥젤리 · 인광의 쌍검!' },
+            { req: { SSR: 1, SR: 1 },         to: 'SUNSET',    desc: '🌅 일몰의 대검 (공격+22·120층 출발)' },
+            { req: { CELESTIAL: 1, R: 1 },    to: 'GLORY',     desc: '👑 영광의 황금왕관 (공격+28·140층 출발)' },
+            { req: { SSR: 1, CELESTIAL: 1 },  to: 'FORBIDDEN', desc: '🚫 금지된 마법서 (공격+35·160층 출발)' },
+            { req: { SSR: 1, SR: 1, CELESTIAL: 1 }, to: 'TOPSECRET', desc: '🕵️ 1급비밀 우주빔 (공격+45·180층 출발)' },
+            { req: { CELESTIAL: 2 },          to: 'VANISHED',  desc: '🌌 사라짐의 무한코어 (공격+60·200층 출발!)' },
+          ];
+        }
+        return [
+          { req: { N: 3 },                 to: 'R',         desc: '효재·도균·준우·동준 중 1명' },
+          { req: { R: 3 },                 to: 'SR',        desc: '냥냥이들 · 브라운 중 1명' },
+          { req: { SR: 3 },                to: 'SSR',       desc: '🧒 지오 (전설) 확정!' },
+          { req: { SSR: 1, N: 1 },         to: 'CELESTIAL', desc: '🧔 큰아빠 (천상) 확정!' },
+          { req: { CELESTIAL: 2 },         to: 'VANISHED',  desc: '🦸 슈퍼지오 (사라짐 최강!) 확정!' },
+        ];
+      }
+
+      function canCraftRecipe(kind, req) {
+        return Object.keys(req).every((r) => getSparesInTier(kind, r).total >= req[r]);
+      }
+
+      function doSynthesizeRecipe(kind, recipeIdx) {
         if (!activeUser) return;
-        const info = getSparesInTier(kind, fromR);
-        if (info.total < 3) return;
+        const recipes = getSynthRecipes(kind);
+        const rec = recipes[recipeIdx];
+        if (!rec || !canCraftRecipe(kind, rec.req)) return;
+
         const sparesObj = kind === 'char' ? activeUser.charSpares : activeUser.itemSpares;
         const meta = kind === 'char' ? CHAR_META : ITEM_META;
         const ownedArr = kind === 'char' ? activeUser.ownedChars : activeUser.ownedItems;
 
-        // Consume exactly 3 spare cards (never touches base owned copy!)
-        let need = 3;
-        info.list.sort((a, b) => b.count - a.count);
-        for (const item of info.list) {
-          if (need <= 0) break;
-          const take = Math.min(need, item.count);
-          sparesObj[item.id] = Math.max(0, (Number(sparesObj[item.id]) || 0) - take);
-          need -= take;
-        }
+        // Deduct required spare cards per rarity (base owned copy is ALWAYS protected!)
+        Object.keys(rec.req).forEach((r) => {
+          let need = rec.req[r];
+          const info = getSparesInTier(kind, r);
+          info.list.sort((a, b) => b.count - a.count);
+          for (const item of info.list) {
+            if (need <= 0) break;
+            const take = Math.min(need, item.count);
+            sparesObj[item.id] = Math.max(0, (Number(sparesObj[item.id]) || 0) - take);
+            need -= take;
+          }
+        });
 
-        // Roll guaranteed target rarity reward!
-        const pool = Object.keys(meta).filter((id) => meta[id].rarity === toR);
-        let pickedId = pool[Math.floor(Math.random() * pool.length)];
-        if (kind === 'char' && toR === 'CELESTIAL' && pool.includes('superjio') && pool.includes('bigdad')) {
-          pickedId = Math.random() < 0.30 ? 'superjio' : 'bigdad';
-        }
+        // Roll guaranteed reward from target rarity!
+        const pool = Object.keys(meta).filter((id) => meta[id].rarity === rec.to);
+        const pickedId = pool[Math.floor(Math.random() * pool.length)];
         const m = meta[pickedId];
         const isDup = ownedArr.includes(pickedId);
         let tag = '<span style="color:#e24360; font-size:10px;">NEW!</span>';
         if (!isDup) {
           ownedArr.push(pickedId);
-          if (kind === 'item' && !activeUser.equippedItem) activeUser.equippedItem = pickedId;
+          if (kind === 'item') activeUser.equippedItem = pickedId;
         } else {
           sparesObj[pickedId] = (Number(sparesObj[pickedId]) || 0) + 1;
-          tag = `<span style="color:#6d28d9; font-size:10px;">여분 +1</span>`;
+          tag = '<span style="color:#6d28d9; font-size:10px;">여분 +1</span>';
         }
 
         persistActiveUser();
@@ -2306,13 +2364,14 @@
         playMilestoneSound();
         renderSynthModal();
 
-        pullRefundNote.textContent = `⚗️ ${fromR} 여분 3장 합성 성공! ${toR} 확정 획득!`;
+        const reqStr = Object.keys(rec.req).map((r) => `${rarityName(r)}×${rec.req[r]}`).join(' + ');
+        pullRefundNote.textContent = `⚗️ ${reqStr} 합성 성공! [${rarityName(rec.to)}] 획득!`;
         pullGrid.innerHTML = `
           <div class="pull-card ${m.rarity}" style="grid-column: span 2;">
-            <div style="font-size:32px;">${m.emoji}</div>
+            <div style="font-size:34px;">${m.emoji}</div>
             <div style="font-size:15px;">${m.name}</div>
-            <div><span class="rarity-tag r-${m.rarity}">${m.rarity}</span> ${tag}</div>
-            <div style="font-size:11px; color:#7a533b; margin-top:3px;">${m.desc}</div>
+            <div><span class="rarity-tag r-${m.rarity}">${rarityName(m.rarity)}</span> ${tag}</div>
+            <div style="font-size:11px; opacity:0.85; margin-top:3px;">${m.desc}</div>
           </div>
         `;
         pullResultOverlay.classList.remove('hidden');
@@ -2320,37 +2379,29 @@
 
       function renderSynthModal() {
         if (!activeUser || !synthContents) return;
-        const recipes = currentSynthTab === 'char'
-          ? [
-              { from: 'N', to: 'R', label: 'N → R 확정', desc: '효재·도균·준우·동준 중 1명' },
-              { from: 'R', to: 'SR', label: 'R → SR 확정', desc: '냥냥이들 · 브라운 중 1명' },
-              { from: 'SR', to: 'SSR', label: 'SR → SSR 확정', desc: '🧒 지오 (최강!) 확정 획득' },
-              { from: 'SSR', to: 'CELESTIAL', label: 'SSR → 천상 확정', desc: '🦸 슈퍼지오 또는 🧔 큰아빠 확정!' },
-            ]
-          : [
-              { from: 'N', to: 'R', label: 'N → R 확정', desc: '고양이 눈 · 고양이 장식 중 1개' },
-              { from: 'R', to: 'SSR', label: 'R → 전설 확정', desc: '전설 전기날개 · 고양이 머리카락' },
-              { from: 'SSR', to: 'CELESTIAL', label: '전설 → 천상 확정', desc: '천상 냥냥젤리 · 인광의 쌍검!' },
-            ];
+        const recipes = getSynthRecipes(currentSynthTab);
+        synthContents.innerHTML = recipes.map((rec, idx) => {
+          const ready = canCraftRecipe(currentSynthTab, rec.req);
+          const reqHtml = Object.keys(rec.req).map((r) => {
+            const need = rec.req[r];
+            const have = getSparesInTier(currentSynthTab, r).total;
+            const ok = have >= need;
+            return `<span class="rarity-tag r-${r}">${rarityName(r)}</span><span style="font-size:10.5px; font-weight:800; color:${ok ? '#1b8a4b' : '#b45309'};">(${have}/${need})</span>`;
+          }).join(' <span style="font-weight:900; color:#8c5f44;">+</span> ');
 
-        synthContents.innerHTML = recipes.map((r) => {
-          const info = getSparesInTier(currentSynthTab, r.from);
-          const ready = info.total >= 3;
-          const detail = info.list.length ? info.list.map((x) => `${x.name}×${x.count}`).join(', ') : '여분 카드 없음';
           return `<div class="synth-card${ready ? ' ready' : ''}">
             <div style="min-width:0; flex:1;">
-              <div style="font-size:13px; font-weight:900; color:#4f2f21;">
-                <span class="rarity-tag r-${r.from}">${r.from}</span> 3장 → <span class="rarity-tag r-${r.to}">${r.to === 'CELESTIAL' ? '천상' : r.to}</span>
+              <div style="font-size:12px; font-weight:900; color:#4f2f21; line-height:1.5;">
+                ${reqHtml} → <span class="rarity-tag r-${rec.to}">${rarityName(rec.to)}</span>
               </div>
-              <div style="font-size:11px; font-weight:700; color:#7a533b; margin-top:3px;">${r.desc}</div>
-              <div style="font-size:10.5px; color:#6d28d9; margin-top:2px;">보유 여분: <strong>${info.total} / 3</strong> (${detail})</div>
+              <div style="font-size:11px; font-weight:700; color:#7a533b; margin-top:3px;">${rec.desc}</div>
             </div>
-            <button class="synth-go-btn" data-sfrom="${r.from}" data-sto="${r.to}" type="button" ${ready ? '' : 'disabled'}>⚗️ 합성</button>
+            <button class="synth-go-btn" data-ridx="${idx}" type="button" ${ready ? '' : 'disabled'}>⚗️ 합성</button>
           </div>`;
         }).join('');
 
-        synthContents.querySelectorAll('[data-sfrom]').forEach((b) => {
-          b.addEventListener('click', () => doSynthesize(currentSynthTab, b.dataset.sfrom, b.dataset.sto));
+        synthContents.querySelectorAll('[data-ridx]').forEach((b) => {
+          b.addEventListener('click', () => doSynthesizeRecipe(currentSynthTab, Number(b.dataset.ridx)));
         });
       }
 
@@ -2973,7 +3024,22 @@
         let emoji = selectedChar === 'jio' ? '⭐' : (selectedChar === 'bigdad' ? '🪨' : '✨');
         let fxLabel = forcedLabel;
 
-        if (eq === 'nyang_jelly') {
+        if (eq === 'vanished_core') {
+          style = 'laser'; color = '#e879f9'; emoji = '🌌';
+          if (climbedSteps % 3 === 0) { baseAtk *= 2.1; fxLabel = '🌌 차원소멸'; }
+        } else if (eq === 'topsecret_beam') {
+          style = 'laser'; color = '#34d399'; emoji = '🕵️';
+          if (climbedSteps % 3 === 0) { baseAtk *= 1.9; fxLabel = '🕵️ 기밀레이저'; }
+        } else if (eq === 'forbidden_book') {
+          style = 'lightning'; color = '#ff4d6d'; emoji = '🚫';
+          if (isTurn) { baseAtk *= 1.8; fxLabel = '🚫 금지마법'; }
+        } else if (eq === 'glory_crown') {
+          style = 'star'; color = '#ffd700'; emoji = '👑';
+          if (climbedSteps % 4 === 0) { baseAtk *= 1.8; fxLabel = '👑 영광폭격'; }
+        } else if (eq === 'sunset_blade') {
+          style = 'blade'; color = '#ff6b35'; emoji = '🌅';
+          baseAtk *= 1.25;
+        } else if (eq === 'nyang_jelly') {
           style = 'jelly'; color = '#ff70b8'; emoji = '🐾';
           if (climbedSteps % 3 === 0) { baseAtk *= 1.85; fxLabel = '🐾 젤리폭격'; }
         } else if (eq === 'luminous_blades') {
@@ -3657,15 +3723,16 @@
         const ibStart = getEquippedItemBonus();
         if (ibStart.startFloor > 0) {
           const eqId = activeUser ? activeUser.equippedItem : '';
-          let banner = `⚔️ 인광의 쌍검! ${ibStart.startFloor}층 출발!`;
+          const eqMeta = ITEM_META[eqId];
+          let banner = eqMeta ? `${eqMeta.emoji} ${eqMeta.name}! ${ibStart.startFloor}층 출발!` : `⚔️ ${ibStart.startFloor}층 출발!`;
           let bColor = '#6bf2ff';
-          if (eqId === 'nyang_jelly') {
-            banner = `🐾 냥냥! ${ibStart.startFloor}층 출발!`;
-            bColor = '#ff85c2';
-          } else if (eqId === 'electric_wings') {
-            banner = `⚡ 전설 전기날개! ${ibStart.startFloor}층 출발!`;
-            bColor = '#ffd166';
-          }
+          if (eqId === 'nyang_jelly') { banner = `🐾 냥냥! ${ibStart.startFloor}층 출발!`; bColor = '#ff85c2'; }
+          else if (eqId === 'electric_wings') { bColor = '#ffd166'; }
+          else if (eqId === 'sunset_blade') { bColor = '#ff7b47'; }
+          else if (eqId === 'glory_crown') { bColor = '#ffd700'; }
+          else if (eqId === 'forbidden_book') { bColor = '#ff4d6d'; }
+          else if (eqId === 'topsecret_beam') { bColor = '#34d399'; }
+          else if (eqId === 'vanished_core') { bColor = '#e879f9'; }
           jumpForwardStairs(ibStart.startFloor, banner, bColor);
           const openRatio = eqId === 'nyang_jelly' ? 0.12 : (eqId === 'luminous_blades' ? 0.08 : 0.05);
           dealDamageToBoss(Math.round(boss.maxHp * openRatio), true, '✨ 선제공격', bColor);
