@@ -1293,26 +1293,26 @@
       const STORAGE_ACTIVE_USER = 'infinite_stairs_active_user_v2';
 
       const CHAR_META = {
-        jio:    { name: '지오',       emoji: '🧒', rarity: 'SSR', ult: 5, revives: 3, goldBonus: 0,    desc: '필살기 5회 · 부활 3회 (최강!)' },
-        cats:   { name: '냥냥이들',   emoji: '🐾', rarity: 'SR',  ult: 0, revives: 0, goldBonus: 0.1,  desc: '3마리 동시 · 연속 방향전환 벽타기' },
-        brown:  { name: '브라운',     emoji: '🦎', rarity: 'SR',  ult: 0, revives: 0, goldBonus: 0.1,  desc: '연속 방향전환 벽타기' },
-        hyojae: { name: '효재누나',   emoji: '👧', rarity: 'R',   ult: 2, revives: 0, goldBonus: 0.15, desc: '필살기 2회 · 골드 +15%' },
-        dogyun: { name: '도균이형아', emoji: '🧑', rarity: 'R',   ult: 2, revives: 0, goldBonus: 0.15, desc: '필살기 2회 · 골드 +15%' },
-        junwoo: { name: '준우형아',   emoji: '👦', rarity: 'R',   ult: 2, revives: 0, goldBonus: 0.15, desc: '필살기 2회 · 골드 +15%' },
-        mom:    { name: '엄마',       emoji: '👩', rarity: 'N',   ult: 1, revives: 0, goldBonus: 0,    desc: '필살기 1회 (기본 캐릭터)' },
-        dad:    { name: '아빠',       emoji: '👨', rarity: 'N',   ult: 1, revives: 0, goldBonus: 0,    desc: '필살기 1회' },
-        bigdad: { name: '큰아빠',     emoji: '🧔', rarity: 'CELESTIAL', ult: 3, revives: 2, goldBonus: 0.25, desc: '초거대! 계단 파괴·먹기(+2G) · 필살기 3회 · 부활 2회' },
+        jio:    { name: '지오',       emoji: '🧒', rarity: 'SSR',       atk: 24, crit: 0.25, ult: 5, revives: 3, goldBonus: 0.30, desc: '공격 24(최강!) · 치명타 25% · 필살기 5회 · 부활 3회 · 골드 +30%' },
+        cats:   { name: '냥냥이들',   emoji: '🐾', rarity: 'SR',        atk: 14, crit: 0.12, ult: 0, revives: 0, goldBonus: 0.15, desc: '공격 14 · 3마리 동시 벽타기 연타' },
+        brown:  { name: '브라운',     emoji: '🦎', rarity: 'SR',        atk: 14, crit: 0.14, ult: 0, revives: 0, goldBonus: 0.15, desc: '공격 14 · 연속 방향전환 벽타기' },
+        hyojae: { name: '효재누나',   emoji: '👧', rarity: 'R',         atk: 12, crit: 0.08, ult: 2, revives: 0, goldBonus: 0.15, desc: '공격 12 · 필살기 2회 · 골드 +15%' },
+        dogyun: { name: '도균이형아', emoji: '🧑', rarity: 'R',         atk: 12, crit: 0.08, ult: 2, revives: 0, goldBonus: 0.15, desc: '공격 12 · 필살기 2회 · 골드 +15%' },
+        junwoo: { name: '준우형아',   emoji: '👦', rarity: 'R',         atk: 12, crit: 0.08, ult: 2, revives: 0, goldBonus: 0.15, desc: '공격 12 · 필살기 2회 · 골드 +15%' },
+        mom:    { name: '엄마',       emoji: '👩', rarity: 'N',         atk: 10, crit: 0.06, ult: 1, revives: 0, goldBonus: 0,    desc: '공격 10 · 필살기 1회 (기본 캐릭터)' },
+        dad:    { name: '아빠',       emoji: '👨', rarity: 'N',         atk: 10, crit: 0.06, ult: 1, revives: 0, goldBonus: 0,    desc: '공격 10 · 필살기 1회' },
+        bigdad: { name: '큰아빠',     emoji: '🧔', rarity: 'CELESTIAL', atk: 17, crit: 0.12, ult: 3, revives: 2, goldBonus: 0.25, desc: '공격 17 · 초거대 계단 파괴·먹방(+2G) · 필살기 3회 · 부활 2회' },
       };
 
       // Jio's hand-drawn item cards!
       const ITEM_META = {
-        nyang_jelly:     { name: '천상 냥냥젤리', emoji: '🐾', rarity: 'CELESTIAL', revives: 2, goldBonus: 0, timerSlow: 0, startFloor: 100, desc: '부활 +2회 · 냥냥 점프 100층부터 시작!' },
-        luminous_blades: { name: '인광의 쌍검', emoji: '⚔️', rarity: 'CELESTIAL', revives: 2, goldBonus: 0, timerSlow: 0, startFloor: 50, desc: '부활 +2회 · 50층부터 시작!' },
-        electric_wings:  { name: '전설 전기날개', emoji: '⚡', rarity: 'SSR', revives: 0, goldBonus: 0, timerSlow: 0, startFloor: 20, desc: '20층부터 시작!' },
-        cat_hair:        { name: '고양이 머리카락', emoji: '🎀', rarity: 'SSR', revives: 2, goldBonus: 0.25, timerSlow: 0, startFloor: 0, desc: '부활 +2회 · 골드 +25%' },
-        cat_eyes:  { name: '고양이 눈',       emoji: '👀', rarity: 'R',   revives: 1, goldBonus: 0,    timerSlow: 0,    desc: '부활 +1회' },
-        cat_deco:  { name: '고양이 장식',     emoji: '🐱', rarity: 'R',   revives: 0, goldBonus: 0,    timerSlow: 0.15, desc: '시간 게이지 15% 느리게' },
-        girl_lips: { name: '여자 입 기본',    emoji: '😊', rarity: 'N',   revives: 0, goldBonus: 0.10, timerSlow: 0,    desc: '골드 +10%' },
+        nyang_jelly:     { name: '천상 냥냥젤리', emoji: '🐾', rarity: 'CELESTIAL', atk: 16, critBonus: 0.10, revives: 2, goldBonus: 0,    timerSlow: 0,    startFloor: 100, desc: '공격 +16 · 3타 젤리폭격 · 부활 +2 · 100층 출발!' },
+        luminous_blades: { name: '인광의 쌍검',   emoji: '⚔️', rarity: 'CELESTIAL', atk: 15, critBonus: 0.08, revives: 2, goldBonus: 0,    timerSlow: 0,    startFloor: 50,  desc: '공격 +15 · 쌍검 X검기 · 부활 +2 · 50층 출발!' },
+        electric_wings:  { name: '전설 전기날개', emoji: '⚡', rarity: 'SSR',       atk: 11, critBonus: 0.05, revives: 0, goldBonus: 0,    timerSlow: 0,    startFloor: 20,  desc: '공격 +11 · 전환 시 번개낙뢰 · 20층 출발!' },
+        cat_hair:        { name: '고양이 머리카락', emoji: '🎀', rarity: 'SSR',     atk: 11, critBonus: 0.04, revives: 2, goldBonus: 0.25, timerSlow: 0,    startFloor: 0,   desc: '공격 +11 · 리본회오리 · 부활 +2 · 골드 +25%' },
+        cat_eyes:        { name: '고양이 눈',     emoji: '👀', rarity: 'R',         atk: 8,  critBonus: 0.22, revives: 1, goldBonus: 0,    timerSlow: 0,    startFloor: 0,   desc: '공격 +8 · 레이저빔 · 치명타 +22% · 부활 +1' },
+        cat_deco:        { name: '고양이 장식',   emoji: '🐱', rarity: 'R',         atk: 7,  critBonus: 0.03, revives: 0, goldBonus: 0,    timerSlow: 0.15, startFloor: 0,   desc: '공격 +7 · 방울음파 · 보스시간 +15% 연장' },
+        girl_lips:       { name: '여자 입 기본',  emoji: '😊', rarity: 'N',         atk: 5,  critBonus: 0.02, revives: 0, goldBonus: 0.10, timerSlow: 0,    startFloor: 0,   desc: '공격 +5 · 하트뽀뽀샷 · 골드 +10%' },
       };
 
       const STAIR_SKINS = {
@@ -1549,10 +1549,12 @@
 
       function getEquippedItemBonus() {
         const id = activeUser ? activeUser.equippedItem : null;
-        if (!id || !ITEM_META[id]) return { revives: 0, goldBonus: 0, timerSlow: 0, enh: 0, meta: null };
+        if (!id || !ITEM_META[id]) return { atk: 0, critBonus: 0, revives: 0, goldBonus: 0, timerSlow: 0, startFloor: 0, enh: 0, meta: null };
         const m = ITEM_META[id];
         const enh = getItemEnh(id);
         return {
+          atk: (m.atk || 0) + enh * 3,
+          critBonus: (m.critBonus || 0) + enh * 0.02,
           revives: (m.revives || 0) + Math.floor(enh / 2), // +1 revive at +2 and +4!
           goldBonus: (m.goldBonus || 0) + enh * 0.08,
           timerSlow: Math.min(0.45, (m.timerSlow || 0) + (m.timerSlow > 0 ? enh * 0.04 : 0)),
@@ -1560,6 +1562,20 @@
           enh,
           meta: m,
         };
+      }
+
+      function getActiveAttackPower() {
+        const cm = CHAR_META[selectedChar] || CHAR_META.mom;
+        const ib = getEquippedItemBonus();
+        const cEnh = getCharEnh(selectedChar);
+        const charPerEnh = selectedChar === 'jio' ? 4 : 2.5;
+        return Math.round((cm.atk || 10) + cEnh * charPerEnh + (ib.atk || 0));
+      }
+
+      function getActiveCritChance() {
+        const cm = CHAR_META[selectedChar] || CHAR_META.mom;
+        const ib = getEquippedItemBonus();
+        return Math.min(0.75, (cm.crit || 0.06) + (ib.critBonus || 0));
       }
 
       function getActiveGoldMultiplier() {
@@ -1598,6 +1614,7 @@
         const ib = getEquippedItemBonus();
         if (ib.meta) {
           const parts = [];
+          if (ib.atk > 0) parts.push(`공격+${ib.atk}`);
           if (ib.startFloor > 0) parts.push(`${ib.startFloor}층 출발`);
           if (ib.revives > 0) parts.push(`부활+${ib.revives}`);
           if (ib.goldBonus > 0) parts.push(`골드+${Math.round(ib.goldBonus * 100)}%`);
@@ -2211,8 +2228,38 @@
       let climbedSteps = 0; // tracks manual steps so Ultimate/Revive never speeds up timer!
       let runCoins = 0;
       let runMunchGold = 0;
+      let runBossGold = 0;
       let startedMoving = false;
-      let timer = 100; // 0..100
+      let timer = 100; // 0..100 (represents bossTimeLeft / bossTimeMax)
+
+      // Stage & Boss Battle System!
+      const BOSS_STAGES = [
+        { name: '대왕 당근 슬라임',   hp: 420,  timeLimit: 50, reward: 60,  type: 'slime',  color: '#ff8a3d' },
+        { name: '솜사탕 구름 괴물',   hp: 660,  timeLimit: 48, reward: 95,  type: 'cloud',  color: '#ff7eb6' },
+        { name: '선글라스 태양 보스', hp: 960,  timeLimit: 46, reward: 135, type: 'sun',    color: '#ffb703' },
+        { name: '졸린 초승달 박쥐',   hp: 1350, timeLimit: 45, reward: 185, type: 'bat',    color: '#a78bfa' },
+        { name: '오로라 해파리 킹',   hp: 1850, timeLimit: 44, reward: 245, type: 'jelly',  color: '#34d399' },
+        { name: '왕눈이 외계 문어',   hp: 2500, timeLimit: 43, reward: 320, type: 'ufo',    color: '#60a5fa' },
+        { name: '무지개 별님 드래곤', hp: 3400, timeLimit: 42, reward: 450, type: 'dragon', color: '#f472b6' },
+      ];
+      let currentStage = 1;
+      let boss = {
+        name: BOSS_STAGES[0].name,
+        type: BOSS_STAGES[0].type,
+        color: BOSS_STAGES[0].color,
+        hp: BOSS_STAGES[0].hp,
+        maxHp: BOSS_STAGES[0].hp,
+        reward: BOSS_STAGES[0].reward,
+        timeLeft: BOSS_STAGES[0].timeLimit,
+        timeMax: BOSS_STAGES[0].timeLimit,
+        hitFlash: 0,
+        shake: 0,
+        defeated: false,
+        clearDelay: 0,
+      };
+      let bossProjectiles = [];
+      let bossFloatTexts = [];
+      let stageBanner = { text: '', sub: '', color: '#ffe047', timer: 0 };
       let gameOverCause = 'wrong'; // 'wrong' | 'timeout'
       let jioRevives = 3;
       let ultUsesLeft = 5;
@@ -2325,17 +2372,15 @@
           const prev = stairs[idx - 1];
           if (runRemaining <= 0) {
             nextDir = -nextDir;
-            // Simple long runs under 50; gets trickier every 100 floors up past 1000+!
-            if (idx <= 50) {
-              runRemaining = 4 + Math.floor(Math.random() * 4); // 4~7 straight
-            } else if (idx <= 100) {
-              runRemaining = 2 + Math.floor(Math.random() * 3); // 2~4
-            } else if (idx <= 400) {
-              runRemaining = 1 + Math.floor(Math.random() * 3); // 1~3
-            } else if (idx <= 800) {
-              runRemaining = Math.random() < 0.48 ? 1 : 2; // crisp zig-zag
+            // Smooth, forgiving stair runs in Stage 1~4; dizzy rapid turns only appear from Stage 5~6+!
+            if (currentStage <= 2) {
+              runRemaining = 4 + Math.floor(Math.random() * 4); // 4~7 straight (very smooth!)
+            } else if (currentStage <= 4) {
+              runRemaining = 3 + Math.floor(Math.random() * 4); // 3~6 straight (steady rhythm)
+            } else if (currentStage === 5) {
+              runRemaining = 2 + Math.floor(Math.random() * 3); // 2~4 (starts turning)
             } else {
-              runRemaining = Math.random() < 0.65 ? 1 : 2; // rapid high-altitude zig-zag!
+              runRemaining = Math.random() < 0.48 ? 1 : (2 + Math.floor(Math.random() * 2)); // 1~3 rapid zig-zag from Stage 6+!
             }
           }
           runRemaining--;
@@ -2393,7 +2438,10 @@
         climbedSteps = 0;
         runCoins = 0;
         runMunchGold = 0;
+        runBossGold = 0;
         startedMoving = false;
+        currentStage = 1;
+        initBossForStage(1);
         timer = 100;
         gameOverCause = 'wrong';
         const cm = CHAR_META[selectedChar] || CHAR_META.mom;
@@ -2417,8 +2465,139 @@
         particles = [];
         floatTexts = [];
         slashArcs = [];
+        bossProjectiles = [];
+        bossFloatTexts = [];
+        stageBanner = { text: '', sub: '', color: '#ffe047', timer: 0 };
 
         updateHud();
+      }
+
+      function initBossForStage(stageNum) {
+        const idx = (stageNum - 1) % BOSS_STAGES.length;
+        const loop = Math.floor((stageNum - 1) / BOSS_STAGES.length);
+        const def = BOSS_STAGES[idx];
+        const scale = Math.pow(1.42, loop);
+        const maxHp = Math.round(def.hp * scale);
+        const baseTime = Math.max(38, def.timeLimit - loop * 2);
+        const timeMax = Math.round(baseTime * (1 + getActiveTimerSlow()));
+        boss = {
+          name: loop > 0 ? `${def.name} Lv.${loop + 1}` : def.name,
+          type: def.type,
+          color: def.color,
+          hp: maxHp,
+          maxHp,
+          reward: Math.round(def.reward * (1 + loop * 0.5)),
+          timeLeft: timeMax,
+          timeMax,
+          hitFlash: 0,
+          shake: 0,
+          defeated: false,
+          clearDelay: 0,
+        };
+        timer = 100;
+      }
+
+      function getBossScreenPos() {
+        return { x: viewW * 0.5, y: Math.min(208, Math.max(178, viewH * 0.255)) };
+      }
+
+      function dealDamageToBoss(dmg, isCrit, fxLabel, fxColor) {
+        if (boss.defeated || state !== 'playing') return;
+        const finalDmg = Math.max(1, Math.round(dmg));
+        boss.hp = Math.max(0, boss.hp - finalDmg);
+        boss.hitFlash = 1;
+        boss.shake = Math.min(14, boss.shake + (isCrit ? 11 : 6));
+        const bp = getBossScreenPos();
+        bossFloatTexts.push({
+          x: bp.x + (Math.random() - 0.5) * 64,
+          y: bp.y - 24 + (Math.random() - 0.5) * 16,
+          text: isCrit ? `💥 CRIT -${finalDmg}!` : (fxLabel ? `${fxLabel} -${finalDmg}` : `-${finalDmg}`),
+          color: isCrit ? '#ffe047' : (fxColor || '#ffffff'),
+          big: isCrit,
+          vy: -68,
+          life: isCrit ? 0.85 : 0.62,
+          age: 0,
+        });
+        if (boss.hp <= 0 && !boss.defeated) {
+          boss.defeated = true;
+          boss.clearDelay = 1.05;
+          runBossGold += boss.reward;
+          playMilestoneSound();
+          cam.shake = 10;
+          stageBanner = {
+            text: `🎉 STAGE ${currentStage} CLEAR!`,
+            sub: `${boss.name} 격파! 보너스 +${boss.reward}G`,
+            color: '#ffe047',
+            timer: 1.9,
+          };
+          for (let i = 0; i < 24; i++) {
+            const ang = Math.random() * Math.PI * 2;
+            const spd = 80 + Math.random() * 190;
+            bossFloatTexts.push({
+              x: bp.x,
+              y: bp.y,
+              text: i % 3 === 0 ? '✨' : (i % 3 === 1 ? '⭐' : '💥'),
+              color: ['#ffe047', '#ff7eb6', '#5efce8', '#ffffff'][i % 4],
+              big: false,
+              vx: Math.cos(ang) * spd,
+              vy: Math.sin(ang) * spd - 40,
+              life: 0.75 + Math.random() * 0.35,
+              age: 0,
+            });
+          }
+        }
+      }
+
+      function fireBossAttack(stepsGained, isTurn, extraMult = 1, forcedLabel = '') {
+        if (boss.defeated || state !== 'playing') return;
+        const eq = activeUser ? activeUser.equippedItem : null;
+        let baseAtk = getActiveAttackPower() * Math.min(stepsGained, 4) * extraMult;
+        let style = 'star';
+        let color = '#ffe047';
+        let emoji = selectedChar === 'jio' ? '⭐' : (selectedChar === 'bigdad' ? '🪨' : '✨');
+        let fxLabel = forcedLabel;
+
+        if (eq === 'nyang_jelly') {
+          style = 'jelly'; color = '#ff70b8'; emoji = '🐾';
+          if (climbedSteps % 3 === 0) { baseAtk *= 1.85; fxLabel = '🐾 젤리폭격'; }
+        } else if (eq === 'luminous_blades') {
+          style = 'blade'; color = '#4df3ff'; emoji = '⚔️';
+          baseAtk *= 1.18;
+        } else if (eq === 'electric_wings') {
+          style = 'lightning'; color = '#ffd166'; emoji = '⚡';
+          if (isTurn) { baseAtk *= 1.65; fxLabel = '⚡ 번개낙뢰'; }
+        } else if (eq === 'cat_hair') {
+          style = 'ribbon'; color = '#ff99cc'; emoji = '🎀';
+        } else if (eq === 'cat_eyes') {
+          style = 'laser'; color = '#6ef7ff'; emoji = '👀';
+        } else if (eq === 'cat_deco') {
+          style = 'bell'; color = '#ffe066'; emoji = '🔔';
+        } else if (eq === 'girl_lips') {
+          style = 'heart'; color = '#ff6b9d'; emoji = '💖';
+        }
+
+        const isCrit = Math.random() < getActiveCritChance();
+        const dmg = Math.round(baseAtk * (isCrit ? 1.75 : 1));
+        const sx = viewW * 0.5 + (player.x - cam.x);
+        const sy = viewH * 0.56 + (player.y - cam.y) - 38;
+        const bp = getBossScreenPos();
+
+        bossProjectiles.push({
+          x: sx,
+          y: sy,
+          startX: sx,
+          startY: sy,
+          tx: bp.x + (Math.random() - 0.5) * 26,
+          ty: bp.y + (Math.random() - 0.5) * 18,
+          t: 0,
+          dur: style === 'laser' || style === 'lightning' ? 0.13 : 0.21,
+          style,
+          color,
+          emoji,
+          dmg,
+          isCrit,
+          fxLabel,
+        });
       }
 
       function getLevel(s) {
@@ -2430,12 +2609,12 @@
       function updateHud() {
         scoreValue.textContent = String(score);
         bestBadge.textContent = `최고 ${bestScore}`;
-        speedBadge.textContent = `Lv.${getLevel(climbedSteps)}`;
-        const pct = Math.max(0, Math.min(100, timer));
+        speedBadge.textContent = `STAGE ${currentStage}`;
+        const pct = boss.timeMax > 0 ? Math.max(0, Math.min(100, (boss.timeLeft / boss.timeMax) * 100)) : 100;
+        timer = pct;
         timerFill.style.transform = `scaleX(${pct / 100})`;
-        timerFill.classList.toggle('low', pct < 28 && state === 'playing' && startedMoving);
-        const isJio = selectedChar === 'jio';
-        const z = getZone(score);
+        timerFill.classList.toggle('low', pct < 25 && state === 'playing' && startedMoving);
+        const z = getZone();
         zoneBadge.textContent = z.label;
         const wallMode = isWallClimber(selectedChar);
         reviveBadge.style.display = (getActiveMaxRevives() > 0 || jioRevives > 0) ? 'inline-block' : 'none';
@@ -2581,15 +2760,20 @@
         ultUsesLeft -= 1;
         ensureAudio();
         flashButton(ultBtn);
-        const prevZone = getZone(score).label;
+        const prevZone = getZone().label;
         if (selectedChar === 'bigdad') {
           spawnSmashDebris(player.x, player.y, false);
           spawnSmashDebris(player.x, player.y - 20, true);
           jumpForwardStairs(100, `💥 초거대 스매시! +100층!`, '#ff9f43');
+          fireBossAttack(1, false, 8.5, '💥 초거대 스매시');
+        } else if (selectedChar === 'jio') {
+          jumpForwardStairs(100, `⭐ 지오 초필살기! +100층!`, '#ffe047');
+          fireBossAttack(1, false, 11.5, '⭐ 지오 필살빔');
         } else {
           jumpForwardStairs(100, `⚡ 필살기! +100층!`, '#ffe047');
+          fireBossAttack(1, false, 7.5, '⚡ 필살기');
         }
-        const newZone = getZone(score).label;
+        const newZone = getZone().label;
         if (newZone !== prevZone) {
           spawnFloatText(player.x, player.y - 114, `${newZone} 진입!`, '#9bf6ff');
         }
@@ -2601,6 +2785,13 @@
         // Jio exclusive: 3 revives, jumping forward 5~10 stairs!
         if (jioRevives > 0) {
           jioRevives -= 1;
+          if (cause === 'timeout') {
+            boss.timeLeft = Math.min(boss.timeMax, boss.timeLeft + 15);
+            playMilestoneSound();
+            spawnFloatText(player.x, player.y - 84, `💖 부활! 보스시간 +15초! (남은 ${jioRevives})`, '#ff7eb6');
+            updateHud();
+            return;
+          }
           const jumpSteps = 5 + Math.floor(Math.random() * 6); // 5~10 stairs
           jumpForwardStairs(jumpSteps, `💖 부활! +${jumpSteps}층! (남은 ${jioRevives})`, '#ff7eb6');
           return;
@@ -2629,8 +2820,8 @@
         finalBest.textContent = String(bestScore);
         gameOverReason.textContent =
           gameOverCause === 'timeout'
-            ? '시간이 모두 지났어요! 조금 더 빠르게 올라가 보세요.'
-            : '발을 헛디뎠어요! 다음 계단 방향을 확인해 보세요.';
+            ? `STAGE ${currentStage} 보스(${boss.name})가 시간 초과로 도망쳤어요!`
+            : `STAGE ${currentStage}에서 발을 헛디뎠어요! 다시 도전해 보세요.`;
 
         if (score >= 200) {
           medalPill.textContent = '💎 다이아 마스터';
@@ -2643,7 +2834,7 @@
         }
         // Calculate gold earned for this run!
         const stepGold = Math.floor(climbedSteps / 10) * 10;
-        const coinGold = runCoins * 5 + runMunchGold;
+        const coinGold = runCoins * 5 + runMunchGold + runBossGold;
         const mult = getActiveGoldMultiplier();
         const totalGold = Math.max(0, Math.round((stepGold + coinGold) * mult));
         if (activeUser) {
@@ -2651,8 +2842,9 @@
           if (score > (activeUser.best || 0)) activeUser.best = score;
           persistActiveUser();
         }
-        const bonusTxt = runMunchGold > 0 ? ` + 먹방 ${runMunchGold}G` : '';
-        goldEarnBox.textContent = `🪙 +${totalGold}G 획득! (계단 ${stepGold}G + 코인 ${runCoins * 5}G${bonusTxt}${mult > 1 ? ` · ×${mult.toFixed(2)}` : ''})`;
+        const bossTxt = runBossGold > 0 ? ` + 보스 ${runBossGold}G` : '';
+        const munchTxt = runMunchGold > 0 ? ` + 먹방 ${runMunchGold}G` : '';
+        goldEarnBox.textContent = `🪙 +${totalGold}G 획득! (계단 ${stepGold}G + 코인 ${runCoins * 5}G${bossTxt}${munchTxt}${mult > 1 ? ` · ×${mult.toFixed(2)}` : ''})`;
 
         updateHud();
         gameOverOverlay.classList.remove('hidden');
@@ -2743,14 +2935,14 @@
           saveBest(bestScore);
         }
 
-        // Timer refill is based on manual climbedSteps so using Ultimate (+100) never penalizes you!
-        const tier = Math.floor(climbedSteps / 100);
-        const refillBase = climbedSteps < 50
-          ? Math.max(14.5, 18.0 - climbedSteps * 0.06)
-          : climbedSteps < 100
-            ? 12.8
-            : Math.max(4.0, 12.0 - tier * 0.72);
-        timer = Math.min(100, timer + refillBase * Math.min(stepsGained, 3.2));
+        // Attack the Stage Boss on every climb!
+        let extraMult = 1;
+        let forcedLabel = '';
+        if (selectedChar === 'bigdad' && climbedSteps % 4 === 0) {
+          extraMult = 1.65;
+          forcedLabel = '🍖 먹방 스매시';
+        }
+        fireBossAttack(stepsGained, isTurn, extraMult, forcedLabel);
 
         if (stepsGained > 1) {
           const icon = selectedChar === 'cats' ? '🐾' : '🦎';
@@ -2798,7 +2990,7 @@
           spawnFloatText(nextStair.x, nextStair.y - 82, '50층! 스피드 UP!', '#ffe047');
         } else if (score > 0 && score % 200 === 0) {
           playMilestoneSound();
-          spawnFloatText(nextStair.x, nextStair.y - 86, `${getZone(score).label}!`, '#9bf6ff');
+          spawnFloatText(nextStair.x, nextStair.y - 86, `${getZone().label}!`, '#9bf6ff');
         } else if (score > 0 && score % 100 === 0) {
           playMilestoneSound();
           spawnFloatText(nextStair.x, nextStair.y - 82, `${score}층! Lv.${getLevel(climbedSteps)}!`, '#ffe047');
@@ -3024,7 +3216,9 @@
             bColor = '#ffd166';
           }
           jumpForwardStairs(ibStart.startFloor, banner, bColor);
-          startedMoving = false; // don't start draining timer until player's first tap!
+          const openRatio = eqId === 'nyang_jelly' ? 0.28 : (eqId === 'luminous_blades' ? 0.20 : 0.12);
+          dealDamageToBoss(Math.round(boss.maxHp * openRatio), true, '✨ 선제공격', bColor);
+          startedMoving = false; // don't start draining boss timer until player's first tap!
         }
         updateHud();
       }
@@ -3050,9 +3244,9 @@
       resumeBtn.addEventListener('click', resumeGame);
       function goHomeFromGame() {
         // Bank earned coins/gold/best score if leaving mid-game so nothing is lost
-        if ((state === 'playing' || state === 'paused') && (climbedSteps >= 10 || runCoins > 0 || runMunchGold > 0 || score > 0)) {
+        if ((state === 'playing' || state === 'paused') && (climbedSteps >= 10 || runCoins > 0 || runMunchGold > 0 || runBossGold > 0 || score > 0)) {
           const stepGold = Math.floor(climbedSteps / 10) * 10;
-          const coinGold = runCoins * 5 + runMunchGold;
+          const coinGold = runCoins * 5 + runMunchGold + runBossGold;
           const mult = getActiveGoldMultiplier();
           const totalGold = Math.max(0, Math.round((stepGold + coinGold) * mult));
           if (activeUser && (totalGold > 0 || score > (activeUser.best || 0))) {
@@ -3180,16 +3374,12 @@
         { min: 1200, label: '✨ 무지개 은하', top: '#150629', mid: '#3b115c', bot: '#122c5c', cloud: '#ffffff', cloudAlpha: 0.0, heartAlpha: 0.0, starAlpha: 1.0 },
       ];
 
-      function getZone(sc) {
-        let z = ZONES[0];
-        for (let i = 0; i < ZONES.length; i++) {
-          if (sc >= ZONES[i].min) z = ZONES[i];
-        }
-        return z;
+      function getZone() {
+        return ZONES[(Math.max(1, currentStage) - 1) % ZONES.length];
       }
 
       function drawBackdrop(nowSec) {
-        const z = getZone(score);
+        const z = getZone();
         // Dynamic Sky Gradient based on floor height!
         const grad = ctx.createLinearGradient(0, 0, 0, viewH);
         grad.addColorStop(0, z.top);
@@ -6078,22 +6268,58 @@
         catMomo.y += (catMomo.targetY - catMomo.y) * momoRate;
         if (catMomo.hopT < 1) catMomo.hopT = Math.min(1, catMomo.hopT + dt * 7.5);
 
-        // Timer drain (only after first move)
-        if (state === 'playing' && startedMoving) {
-          const tier = Math.floor(climbedSteps / 100);
-          const drainPerSec = climbedSteps < 50
-            ? 7.5 + climbedSteps * 0.08
-            : climbedSteps < 100
-              ? 13.0
-              : Math.min(105, 16.0 + tier * 6.8 + (climbedSteps % 100) * 0.03);
-          timer -= drainPerSec * (1 - getActiveTimerSlow()) * dt;
-          if (timer <= 0) {
-            timer = 0;
-            updateHud();
-            triggerFall('timeout', player.dir);
-          } else {
-            updateHud();
+        // Boss Battle Timer (replaces frantic stair-decay gauge!)
+        if (boss.hitFlash > 0) boss.hitFlash = Math.max(0, boss.hitFlash - dt * 6.5);
+        if (boss.shake > 0) boss.shake = Math.max(0, boss.shake - dt * 36);
+        if (stageBanner.timer > 0) stageBanner.timer = Math.max(0, stageBanner.timer - dt);
+
+        if (state === 'playing') {
+          if (boss.defeated) {
+            boss.clearDelay -= dt;
+            if (boss.clearDelay <= 0) {
+              currentStage += 1;
+              initBossForStage(currentStage);
+              const nz = getZone();
+              stageBanner = {
+                text: `STAGE ${currentStage} · ${nz.label}`,
+                sub: `보스 등장: ${boss.name}!`,
+                color: '#9bf6ff',
+                timer: 1.7,
+              };
+              updateHud();
+            }
+          } else if (startedMoving) {
+            boss.timeLeft -= dt;
+            if (boss.timeLeft <= 0) {
+              boss.timeLeft = 0;
+              updateHud();
+              triggerFall('timeout', player.dir);
+            } else {
+              updateHud();
+            }
           }
+        }
+
+        // Boss attack projectiles update
+        for (let i = bossProjectiles.length - 1; i >= 0; i--) {
+          const p = bossProjectiles[i];
+          p.t += dt / p.dur;
+          if (p.t >= 1) {
+            dealDamageToBoss(p.dmg, p.isCrit, p.fxLabel, p.color);
+            bossProjectiles.splice(i, 1);
+          } else {
+            const ease = 1 - Math.pow(1 - p.t, 2);
+            p.x = p.startX + (p.tx - p.startX) * ease;
+            p.y = p.startY + (p.ty - p.startY) * ease - Math.sin(p.t * Math.PI) * 28;
+          }
+        }
+        for (let i = bossFloatTexts.length - 1; i >= 0; i--) {
+          const bf = bossFloatTexts[i];
+          bf.age += dt;
+          if (bf.vx) bf.x += bf.vx * dt;
+          bf.y += bf.vy * dt;
+          bf.vy *= 0.94;
+          if (bf.age >= bf.life) bossFloatTexts.splice(i, 1);
         }
 
         // Particles update
@@ -6116,6 +6342,233 @@
           ft.y += ft.vy * dt;
           ft.vy *= 0.94;
           if (ft.age >= ft.life) floatTexts.splice(i, 1);
+        }
+      }
+
+      function drawBossAndBattleUi(nowSec) {
+        if (state === 'start') return;
+        const bp = getBossScreenPos();
+        const bob = Math.sin(nowSec * 3.6) * 5;
+        const sx = bp.x + (boss.shake > 0 ? (Math.random() - 0.5) * boss.shake : 0);
+        const sy = bp.y + bob + (boss.shake > 0 ? (Math.random() - 0.5) * boss.shake * 0.7 : 0);
+
+        // Draw Boss Character
+        if (!boss.defeated || boss.clearDelay > 0.35) {
+          ctx.save();
+          ctx.translate(sx, sy);
+          const sc = boss.defeated ? Math.max(0.1, boss.clearDelay) : (1 + boss.hitFlash * 0.12);
+          ctx.scale(sc, sc * (1 - boss.hitFlash * 0.1));
+
+          // Soft halo behind boss
+          const halo = ctx.createRadialGradient(0, 0, 6, 0, 0, 44);
+          halo.addColorStop(0, 'rgba(255,255,255,0.42)');
+          halo.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.fillStyle = halo;
+          ctx.beginPath(); ctx.arc(0, 0, 44, 0, Math.PI * 2); ctx.fill();
+
+          if (boss.type === 'slime') {
+            // Stage 1: 대왕 당근 슬라임
+            ctx.fillStyle = '#43aa47'; ctx.strokeStyle = '#1f5e24'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.ellipse(-7, -27, 5, 11, -0.35, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.beginPath(); ctx.ellipse(7, -27, 5, 11, 0.35, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#ff8a3d'; ctx.strokeStyle = '#8a3706'; ctx.lineWidth = 2.6;
+            ctx.beginPath();
+            ctx.moveTo(-28, 12); ctx.quadraticCurveTo(-30, -24, 0, -24);
+            ctx.quadraticCurveTo(30, -24, 28, 12); ctx.quadraticCurveTo(0, 22, -28, 12);
+            ctx.closePath(); ctx.fill(); ctx.stroke();
+          } else if (boss.type === 'cloud') {
+            // Stage 2: 솜사탕 구름 괴물
+            ctx.fillStyle = '#ffb3d9'; ctx.strokeStyle = '#9c366d'; ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.arc(-18, 2, 16, 0, Math.PI * 2);
+            ctx.arc(18, 2, 16, 0, Math.PI * 2);
+            ctx.arc(0, -10, 20, 0, Math.PI * 2);
+            ctx.arc(0, 8, 18, 0, Math.PI * 2);
+            ctx.fill(); ctx.stroke();
+          } else if (boss.type === 'sun') {
+            // Stage 3: 불타는 선글라스 태양
+            ctx.fillStyle = '#ff9f1c'; ctx.strokeStyle = '#9e3800'; ctx.lineWidth = 2.2;
+            for (let i = 0; i < 10; i++) {
+              const a = (i / 10) * Math.PI * 2 + nowSec * 0.8;
+              ctx.beginPath();
+              ctx.moveTo(Math.cos(a - 0.16) * 23, Math.sin(a - 0.16) * 23);
+              ctx.lineTo(Math.cos(a) * 35, Math.sin(a) * 35);
+              ctx.lineTo(Math.cos(a + 0.16) * 23, Math.sin(a + 0.16) * 23);
+              ctx.closePath(); ctx.fill(); ctx.stroke();
+            }
+            ctx.fillStyle = '#ffd166';
+            ctx.beginPath(); ctx.arc(0, 0, 24, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            // Cool sunglasses!
+            ctx.fillStyle = '#18181b';
+            drawRoundedRect(-17, -8, 14, 9, 3); ctx.fill();
+            drawRoundedRect(3, -8, 14, 9, 3); ctx.fill();
+            ctx.fillRect(-3, -5, 6, 2.5);
+          } else if (boss.type === 'bat') {
+            // Stage 4: 졸린 초승달 박쥐
+            ctx.fillStyle = '#5b21b6'; ctx.strokeStyle = '#2e1065'; ctx.lineWidth = 2.2;
+            const wf = Math.sin(nowSec * 9) * 6;
+            ctx.beginPath(); ctx.moveTo(-14, 0); ctx.lineTo(-38, -14 + wf); ctx.lineTo(-30, 10 + wf); ctx.closePath(); ctx.fill(); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(14, 0); ctx.lineTo(38, -14 + wf); ctx.lineTo(30, 10 + wf); ctx.closePath(); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#a78bfa';
+            ctx.beginPath(); ctx.arc(0, 0, 22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#fde047';
+            ctx.beginPath(); ctx.arc(0, -14, 6, 0, Math.PI * 2); ctx.fill();
+          } else if (boss.type === 'jelly') {
+            // Stage 5: 오로라 해파리 킹
+            ctx.strokeStyle = '#6ee7b7'; ctx.lineWidth = 3.2; ctx.lineCap = 'round';
+            for (let t = -2; t <= 2; t++) {
+              ctx.beginPath();
+              ctx.moveTo(t * 8, 8);
+              ctx.quadraticCurveTo(t * 10 + Math.sin(nowSec * 6 + t) * 5, 19, t * 8, 28);
+              ctx.stroke();
+            }
+            ctx.fillStyle = '#34d399'; ctx.strokeStyle = '#065f46'; ctx.lineWidth = 2.5;
+            ctx.beginPath(); ctx.arc(0, 2, 24, Math.PI, 0); ctx.lineTo(24, 10); ctx.lineTo(-24, 10); ctx.closePath(); ctx.fill(); ctx.stroke();
+          } else if (boss.type === 'ufo') {
+            // Stage 6: 왕눈이 외계 문어
+            ctx.fillStyle = '#60a5fa'; ctx.strokeStyle = '#1e3a8a'; ctx.lineWidth = 2.4;
+            ctx.beginPath(); ctx.ellipse(0, 8, 30, 11, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#93c5fd';
+            ctx.beginPath(); ctx.arc(0, 2, 20, Math.PI, 0); ctx.fill(); ctx.stroke();
+          } else {
+            // Stage 7: 무지개 별님 드래곤
+            const rg = ctx.createLinearGradient(-26, -24, 26, 24);
+            rg.addColorStop(0, '#ff6b9d'); rg.addColorStop(0.5, '#ffe047'); rg.addColorStop(1, '#5efce8');
+            ctx.fillStyle = rg; ctx.strokeStyle = '#4c1d95'; ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.moveTo(-22, -16); ctx.lineTo(-36, -26); ctx.lineTo(-28, 4); ctx.closePath(); ctx.fill(); ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(22, -16); ctx.lineTo(36, -26); ctx.lineTo(28, 4); ctx.closePath(); ctx.fill(); ctx.stroke();
+            ctx.beginPath(); ctx.arc(0, 0, 24, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          }
+
+          // Cute expressive boss eyes & mouth (except sun sunglasses)
+          if (boss.type !== 'sun') {
+            ctx.fillStyle = '#1f1629';
+            ctx.beginPath(); ctx.arc(-9, -3, 3.6, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(9, -3, 3.6, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath(); ctx.arc(-10, -4.2, 1.3, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(8, -4.2, 1.3, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.strokeStyle = '#3b1526'; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
+          ctx.beginPath();
+          if (boss.hitFlash > 0.25) {
+            ctx.arc(0, 8, 5, 0, Math.PI * 2);
+          } else {
+            ctx.moveTo(-6, 7); ctx.quadraticCurveTo(0, 12, 6, 7);
+          }
+          ctx.stroke();
+
+          // White hit flash overlay
+          if (boss.hitFlash > 0.05) {
+            ctx.fillStyle = `rgba(255, 255, 255, ${boss.hitFlash * 0.62})`;
+            ctx.beginPath(); ctx.arc(0, 0, 28, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        // Boss Name + HP Bar + Remaining Seconds pill directly under Boss
+        const barW = Math.min(220, viewW - 84);
+        const barX = bp.x - barW / 2;
+        const barY = bp.y + 32;
+        ctx.save();
+        ctx.fillStyle = 'rgba(28, 16, 40, 0.72)';
+        drawRoundedRect(barX - 8, barY - 19, barW + 16, 36, 12);
+        ctx.fill();
+
+        ctx.font = '800 11.5px "Apple SD Gothic Neo", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(`👹 ${boss.name}`, barX, barY - 6);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = boss.timeLeft <= 10 ? '#ff6b6b' : '#ffe066';
+        ctx.fillText(`⏱ ${Math.ceil(boss.timeLeft)}초`, barX + barW, barY - 6);
+
+        // HP bar track
+        ctx.fillStyle = 'rgba(255,255,255,0.22)';
+        drawRoundedRect(barX, barY, barW, 11, 5.5);
+        ctx.fill();
+        const hpRatio = boss.maxHp > 0 ? Math.max(0, Math.min(1, boss.hp / boss.maxHp)) : 0;
+        if (hpRatio > 0) {
+          const hg = ctx.createLinearGradient(barX, barY, barX + barW, barY);
+          hg.addColorStop(0, '#ff4d6d');
+          hg.addColorStop(1, '#ff9f43');
+          ctx.fillStyle = hg;
+          drawRoundedRect(barX, barY, Math.max(6, barW * hpRatio), 11, 5.5);
+          ctx.fill();
+        }
+        ctx.font = '800 9.5px "Apple SD Gothic Neo", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(`${Math.ceil(boss.hp)} / ${boss.maxHp}`, bp.x, barY + 9);
+        ctx.restore();
+
+        // Draw Flying Attack Projectiles toward Boss!
+        for (const p of bossProjectiles) {
+          ctx.save();
+          if (p.style === 'laser' || p.style === 'lightning') {
+            ctx.strokeStyle = p.color;
+            ctx.lineWidth = p.isCrit ? 5 : 3.4;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(p.startX, p.startY);
+            if (p.style === 'lightning') {
+              const mx = (p.startX + p.tx) / 2 + (Math.random() - 0.5) * 32;
+              const my = (p.startY + p.ty) / 2;
+              ctx.lineTo(mx, my);
+            }
+            ctx.lineTo(p.tx, p.ty);
+            ctx.stroke();
+          } else {
+            ctx.fillStyle = p.color;
+            ctx.globalAlpha = 0.35;
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.isCrit ? 16 : 11, 0, Math.PI * 2); ctx.fill();
+            ctx.globalAlpha = 1;
+            ctx.font = `${p.isCrit ? 22 : 17}px sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(p.emoji, p.x, p.y);
+          }
+          ctx.restore();
+        }
+
+        // Boss floating damage numbers
+        for (const bf of bossFloatTexts) {
+          const alpha = Math.max(0, 1 - bf.age / bf.life);
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.font = `900 ${bf.big ? 18 : 14}px "Apple SD Gothic Neo", sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.lineWidth = 3.5;
+          ctx.strokeStyle = 'rgba(28, 12, 36, 0.85)';
+          ctx.strokeText(bf.text, bf.x, bf.y);
+          ctx.fillStyle = bf.color;
+          ctx.fillText(bf.text, bf.x, bf.y);
+          ctx.restore();
+        }
+
+        // Stage Clear / New Stage Celebration Banner
+        if (stageBanner.timer > 0) {
+          const alpha = Math.min(1, stageBanner.timer * 1.8);
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          const bw = Math.min(290, viewW - 36);
+          const bx = viewW / 2 - bw / 2;
+          const by = viewH * 0.38;
+          ctx.fillStyle = 'rgba(28, 14, 48, 0.86)';
+          ctx.strokeStyle = stageBanner.color;
+          ctx.lineWidth = 2.5;
+          drawRoundedRect(bx, by, bw, 58, 16);
+          ctx.fill(); ctx.stroke();
+          ctx.textAlign = 'center';
+          ctx.font = '900 18px "Apple SD Gothic Neo", sans-serif';
+          ctx.fillStyle = stageBanner.color;
+          ctx.fillText(stageBanner.text, viewW / 2, by + 26);
+          ctx.font = '800 12.5px "Apple SD Gothic Neo", sans-serif';
+          ctx.fillStyle = '#ffffff';
+          ctx.fillText(stageBanner.sub, viewW / 2, by + 46);
+          ctx.restore();
         }
       }
 
@@ -6178,6 +6631,9 @@
         // Effects on top
         drawEffects();
         ctx.restore();
+
+        // Screen-space Stage Boss, HP Bar, Projectiles & Stage Banners!
+        drawBossAndBattleUi(nowSec);
       }
 
       function loop(nowMs) {
