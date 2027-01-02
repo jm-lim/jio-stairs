@@ -16,15 +16,19 @@
       padding: 0;
       width: 100%;
       height: 100%;
+      height: 100dvh;
       overflow: hidden;
       background: #1a2c47;
       font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, -apple-system, sans-serif;
       touch-action: manipulation;
+      overscroll-behavior: none;
     }
     #app {
-      position: relative;
+      position: fixed;
+      inset: 0;
       width: 100%;
       height: 100%;
+      height: 100dvh;
       overflow: hidden;
     }
     #gameCanvas {
@@ -879,6 +883,90 @@
       border-color: #2563eb;
     }
 
+
+    /* Mobile Portrait (e.g., Galaxy S20 Portrait) */
+    @media (max-width: 540px) {
+      .hud-top { top: 8px; left: 8px; right: 8px; }
+      .stat-pill { padding: 3px 9px; font-size: 12px; gap: 4px; }
+      .account-pill { padding: 3px 9px; font-size: 11.5px; }
+      .record-box { padding: 4px 8px; }
+      .record-line { font-size: 11px; }
+      .record-line .val { font-size: 13px; }
+      .icon-btn { width: 36px; height: 36px; font-size: 16px; }
+      .title-area { top: 15%; }
+      .title-sub { font-size: 11.5px; padding: 2px 11px; }
+      .tap-hint { font-size: 13px; padding: 5px 15px; margin-top: 8px; }
+      .home-side-menu {
+        top: auto;
+        right: auto;
+        left: 50%;
+        bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+        transform: translateX(-50%);
+        flex-direction: row;
+        gap: 6px;
+        width: 96vw;
+        justify-content: center;
+      }
+      .side-btn {
+        width: 60px;
+        padding: 6px 3px;
+        border-radius: 13px;
+        font-size: 10.5px;
+      }
+      .side-btn .ico { font-size: 20px; }
+      .mission-card {
+        bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+        width: 95vw;
+        padding: 7px 9px;
+        gap: 8px;
+      }
+      .mission-icon { width: 36px; height: 36px; font-size: 18px; }
+      .mission-title { font-size: 12px; }
+      .mission-reward-btn { min-width: 62px; padding: 6px 7px; font-size: 11px; }
+      .jump-dots { bottom: calc(12px + env(safe-area-inset-bottom, 0px)); left: 10px; }
+    }
+
+    /* Mobile Landscape (e.g., Galaxy S20 Landscape ~740x340) */
+    @media (max-height: 460px) {
+      .hud-top { top: 6px; left: 8px; right: 8px; }
+      .stat-pill { padding: 3px 9px; font-size: 12px; }
+      .account-pill { padding: 3px 9px; font-size: 11.5px; }
+      .record-box { padding: 3px 8px; }
+      .record-line { font-size: 11px; }
+      .record-line .val { font-size: 12.5px; }
+      .icon-btn { width: 34px; height: 34px; font-size: 15px; }
+      .title-area { top: 4%; width: min(64vw, 420px); }
+      .title-sub { font-size: 11px; padding: 2px 10px; margin-bottom: 3px; }
+      .title-main { font-size: clamp(20px, 4.4vw, 32px); }
+      .tap-hint { font-size: 12px; padding: 4px 13px; margin-top: 6px; }
+      .home-side-menu {
+        right: 10px;
+        top: 52%;
+        transform: translateY(-50%);
+        display: grid;
+        grid-template-columns: repeat(2, 58px);
+        gap: 6px;
+      }
+      .side-btn {
+        width: 58px;
+        padding: 5px 3px;
+        border-radius: 12px;
+        font-size: 10px;
+      }
+      .side-btn .ico { font-size: 18px; }
+      .mission-card {
+        bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+        width: min(68vw, 430px);
+        padding: 5px 9px;
+        gap: 8px;
+      }
+      .mission-icon { width: 34px; height: 34px; font-size: 17px; }
+      .mission-title { font-size: 12px; }
+      .mission-reward-btn { min-width: 62px; padding: 5px 7px; font-size: 11px; }
+      .parchment-modal { max-height: 88dvh; }
+      .modal-body { padding: 10px 12px; }
+    }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -925,7 +1013,7 @@
     <!-- Home Screen Overlay -->
     <div id="homeOverlay">
       <div class="title-area">
-        <div class="title-sub">우리 가족 스카이콩콩 대모험!</div>
+        <div class="title-sub">우리 가족 통통 점프 대모험!</div>
         <h1 class="title-main">GO! GO!<br/>지오와 가족 홉핑!</h1>
         <div class="tap-hint">👆 화면을 탭하거나 스페이스바로 시작!</div>
       </div>
@@ -1080,7 +1168,7 @@
             <div style="background:#fff;border:3px solid #2b1d0e;border-radius:12px;padding:12px;text-align:center;">
               <div style="font-size:32px;">👆⚡</div>
               <div style="font-size:15px;font-weight:900;color:#dc2626;margin:4px 0;">공중에서 탭하여 2단 점프!</div>
-              <div style="font-size:12.5px;font-weight:700;color:#475569;">스카이콩콩은 자동으로 통통 튀어요. 공중에서 화면을 탭(또는 스페이스바)하면 한 번 더 점프해요!</div>
+              <div style="font-size:12.5px;font-weight:700;color:#475569;">캐릭터가 발판을 밟으면 자동으로 통통 뛰어올라요. 공중에서 화면을 탭(또는 스페이스바)하면 공중 덤블링 2단 점프!</div>
             </div>
             <div style="background:#fff;border:3px solid #2b1d0e;border-radius:12px;padding:12px;text-align:center;">
               <div style="font-size:32px;">🫧🐱</div>
@@ -1211,7 +1299,7 @@
       const CHARACTERS = [
         {
           id: 'jio', no: 'No.001', name: '지오', rarity: '기본', rarityColor: '#22c55e', weight: 18,
-          desc: '스카이콩콩을 타고 끝없이 모험하는 우리 집 주인공! 밸런스가 딱 좋아요.',
+          desc: '통통 튀며 끝없이 모험하는 우리 집 주인공! 밸런스가 딱 좋아요.',
           baseStats: { score: 2, coin: 2, gem: 3, fruit: 2 },
           scale: 1.0, jumpBoost: 1.0, startPixies: 0, magnetBonus: 0, coinMult: 1.0, pogoColor: '#f59e0b'
         },
@@ -1223,7 +1311,7 @@
         },
         {
           id: 'dad', no: 'No.003', name: '아빠', rarity: '일반', rarityColor: '#64748b', weight: 16,
-          desc: '든든한 콩콩이 실력! 코인을 알뜰하게 모으는 코인 보너스 강자예요.',
+          desc: '든든한 점프 실력! 코인을 알뜰하게 모으는 코인 보너스 강자예요.',
           baseStats: { score: 2, coin: 3, gem: 2, fruit: 2 },
           scale: 1.05, jumpBoost: 1.01, startPixies: 0, magnetBonus: 12, coinMult: 1.25, pogoColor: '#3b82f6'
         },
@@ -1403,8 +1491,6 @@
         }
         writeSave();
         syncTopHud();
-        saveHoppingUserToCloud();
-        submitHoppingRank(totalScore, run.distMeters);
       }
 
       async function saveHoppingUserToCloud() {
@@ -1559,7 +1645,114 @@
       // 3. WEB AUDIO SYNTHESIZER (BOUNCY POGO SFX)
       // ============================================================
       let audioCtx = null;
-      function ensureAudio() {
+      let bgmTimer = null;
+      let bgmStep = 0;
+      let bgmPlaying = false;
+
+      // Original 64-step (4-bar A + 4-bar B) 8-bit/16-bit retro adventure chiptune
+      // Key of C Major, 138 BPM (16th note = ~108.7ms) — 100% original heroic pixel-adventure motif!
+      const NOTE_FREQ = {
+        C3:130.81, D3:146.83, E3:164.81, F3:174.61, G3:196.00, A3:220.00, B3:246.94,
+        C4:261.63, D4:293.66, E4:329.63, F4:349.23, G4:392.00, A4:440.00, B4:493.88,
+        C5:523.25, D5:587.33, E5:659.25, F5:698.46, G5:783.99, A5:880.00, B5:987.77, C6:1046.50
+      };
+      const BGM_LEAD = [
+        // Bar 1 (C): bright heroic hop motif
+        'E5',0,'G5',0, 'C6',0,'B5','A5', 'G5',0,'E5',0, 'D5','E5','G5',0,
+        // Bar 2 (F -> G): playful rising answer
+        'A5',0,'F5',0, 'C6',0,'A5',0, 'G5',0,'D5','E5', 'G5',0,0,0,
+        // Bar 3 (Am -> Em): retro arcade adventure phrase
+        'E5','F5','G5',0, 'A5',0,'C6',0, 'B5',0,'G5',0, 'E5',0,'G5',0,
+        // Bar 4 (F -> G -> C turnaround)
+        'F5','G5','A5',0, 'G5',0,'D5',0, 'E5',0,'D5',0, 'C5',0,0,0
+      ];
+      const BGM_BASS = [
+        // Bar 1 (C)
+        'C3',0,'G3',0, 'C3',0,'G3',0, 'C3',0,'G3',0, 'E3',0,'G3',0,
+        // Bar 2 (F -> G)
+        'F3',0,'C4',0, 'F3',0,'C4',0, 'G3',0,'D4',0, 'G3',0,'B3',0,
+        // Bar 3 (Am -> Em)
+        'A3',0,'E4',0, 'A3',0,'E4',0, 'E3',0,'B3',0, 'E3',0,'B3',0,
+        // Bar 4 (F -> G -> C)
+        'F3',0,'C4',0, 'G3',0,'D4',0, 'C3',0,'G3',0, 'C3',0,0,0
+      ];
+      const BGM_ARP = [
+        'C4','E4','G4','E4', 'C4','E4','G4','E4', 'C4','E4','G4','E4', 'C4','E4','G4','E4',
+        'F4','A4','C5','A4', 'F4','A4','C5','A4', 'G4','B4','D5','B4', 'G4','B4','D5','B4',
+        'A4','C5','E5','C5', 'A4','C5','E5','C5', 'E4','G4','B4','G4', 'E4','G4','B4','G4',
+        'F4','A4','C5','A4', 'G4','B4','D5','B4', 'C4','E4','G4','C5', 'G4','E4','C4',0
+      ];
+
+      function playChipNote(ac, freq, type, dur, vol, startTime) {
+        if (!freq) return;
+        const osc = ac.createOscillator();
+        const g = ac.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, startTime);
+        g.gain.setValueAtTime(0.0008, startTime);
+        g.gain.linearRampToValueAtTime(vol, startTime + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.0008, startTime + dur);
+        osc.connect(g);
+        g.connect(ac.destination);
+        osc.start(startTime);
+        osc.stop(startTime + dur + 0.01);
+      }
+
+      function playChipHat(ac, isSnare, startTime) {
+        const len = Math.floor(ac.sampleRate * (isSnare ? 0.07 : 0.025));
+        const buf = ac.createBuffer(1, len, ac.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+        const src = ac.createBufferSource();
+        src.buffer = buf;
+        const filt = ac.createBiquadFilter();
+        filt.type = isSnare ? 'bandpass' : 'highpass';
+        filt.frequency.value = isSnare ? 1600 : 6500;
+        const g = ac.createGain();
+        g.gain.setValueAtTime(isSnare ? 0.045 : 0.022, startTime);
+        g.gain.exponentialRampToValueAtTime(0.001, startTime + (isSnare ? 0.068 : 0.024));
+        src.connect(filt);
+        filt.connect(g);
+        g.connect(ac.destination);
+        src.start(startTime);
+      }
+
+      function startBGM() {
+        if (save.muted || bgmPlaying) return;
+        const ac = ensureAudio(true);
+        if (!ac) return;
+        bgmPlaying = true;
+        const stepMs = 112; // ~134 BPM upbeat chiptune
+        if (bgmTimer) clearInterval(bgmTimer);
+        bgmTimer = setInterval(() => {
+          if (save.muted || document.hidden || !audioCtx || audioCtx.state !== 'running') return;
+          const t = audioCtx.currentTime + 0.015;
+          const idx = bgmStep % BGM_LEAD.length;
+          // Slightly softer on Home/Result, energetic while Playing
+          const modeScale = (gameState === 'playing') ? 1.0 : 0.62;
+          const leadNote = BGM_LEAD[idx];
+          const bassNote = BGM_BASS[idx];
+          const arpNote = BGM_ARP[idx];
+          if (leadNote) playChipNote(audioCtx, NOTE_FREQ[leadNote], 'square', 0.14, 0.042 * modeScale, t);
+          if (bassNote) playChipNote(audioCtx, NOTE_FREQ[bassNote], 'triangle', 0.15, 0.065 * modeScale, t);
+          if (arpNote && gameState === 'playing') {
+            playChipNote(audioCtx, NOTE_FREQ[arpNote], 'square', 0.07, 0.016 * modeScale, t);
+          }
+          if (idx % 4 === 2) playChipHat(audioCtx, false, t);
+          if (idx % 8 === 4 && gameState === 'playing') playChipHat(audioCtx, true, t);
+          bgmStep = (bgmStep + 1) % BGM_LEAD.length;
+        }, stepMs);
+      }
+
+      function stopBGM() {
+        bgmPlaying = false;
+        if (bgmTimer) {
+          clearInterval(bgmTimer);
+          bgmTimer = null;
+        }
+      }
+
+      function ensureAudio(skipBgmStart) {
         if (save.muted) return null;
         if (!audioCtx) {
           const AC = window.AudioContext || window.webkitAudioContext;
@@ -1569,6 +1762,7 @@
         if (audioCtx.state === 'suspended') {
           audioCtx.resume().catch(() => {});
         }
+        if (!skipBgmStart && !bgmPlaying) startBGM();
         return audioCtx;
       }
 
@@ -1662,18 +1856,32 @@
       // Fixed logical vertical space (540px tall) so physics feel identical on phone & desktop
       const WORLD_H = 540;
       let WORLD_W = 960;
+      let VIEW_H = 540;
+      let yShift = 0;
       let scaleFactor = 1;
 
       function resizeCanvas() {
-        W = window.innerWidth;
-        H = window.innerHeight;
+        const vv = window.visualViewport;
+        W = Math.round(vv ? vv.width : window.innerWidth);
+        H = Math.round(vv ? vv.height : window.innerHeight);
+        const appEl = document.getElementById('app');
+        if (appEl) {
+          appEl.style.width = W + 'px';
+          appEl.style.height = H + 'px';
+        }
         DPR = Math.min(window.devicePixelRatio || 1, 2);
         canvas.width = Math.round(W * DPR);
         canvas.height = Math.round(H * DPR);
-        scaleFactor = H / WORLD_H;
+        // Ensure comfortable horizontal lookahead on portrait phones AND full vertical fit on landscape phones
+        scaleFactor = Math.min(H / WORLD_H, W / 460);
         WORLD_W = W / scaleFactor;
+        VIEW_H = H / scaleFactor;
+        yShift = Math.max(0, VIEW_H - WORLD_H);
       }
       window.addEventListener('resize', resizeCanvas);
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', resizeCanvas);
+      }
       resizeCanvas();
 
       // ============================================================
@@ -1693,6 +1901,8 @@
         bounceHold: 0,    // brief contact compression timer
         airJumpsUsed: 0,
         rot: 0,
+        flipAngle: 0,
+        flipVel: 0,
         lastPlatformId: -1,
         shieldReady: false,
         feverTimer: 0,
@@ -1786,6 +1996,8 @@
         player.bounceHold = 0;
         player.airJumpsUsed = 0;
         player.rot = 0;
+        player.flipAngle = 0;
+        player.flipVel = 0;
         player.lastPlatformId = startPlat.id;
         player.shieldReady = (save.equippedGear === 'safety_shield');
         player.feverTimer = 0;
@@ -1953,7 +2165,9 @@
           player.airJumpsUsed++;
           player.vy = -(430 + (isThird ? 28 : 0)) * ch.jumpBoost * gearBoost;
           player.vx = Math.min(player.vx, -248 - Math.min(75, run.distMeters * 1.4));
-          player.squash = 0.45;
+          player.squash = 0.35;
+          player.flipAngle = 0;
+          player.flipVel = -Math.PI * 5.4; // Energetic forward somersault spin (counter-clockwise moving left!)
           playPogoBounce(true, isThird);
 
           // Visual jump ring + sparkles
@@ -2117,8 +2331,15 @@
           player.y += player.vy * sdt;
           player.squash = Math.max(0, player.squash - dt * 4.5);
 
-          // Subtle pogo tilt based on vertical velocity
-          const desiredRot = Math.max(-0.24, Math.min(0.24, -player.vy * 0.00032));
+          // Smooth athletic jump lean + 360° air-jump flip!
+          if (player.flipVel !== 0) {
+            player.flipAngle += player.flipVel * sdt;
+            if (Math.abs(player.flipAngle) >= Math.PI * 2) {
+              player.flipAngle = 0;
+              player.flipVel = 0;
+            }
+          }
+          const desiredRot = Math.max(-0.22, Math.min(0.22, -player.vy * 0.00028));
           player.rot += (desiredRot - player.rot) * Math.min(1, dt * 10);
 
           // Collision with platforms (pogo tip is at player.y + 22)
@@ -2137,6 +2358,8 @@
                 player.bounceHold = 0.075;
                 player.squash = 1.0;
                 player.rot = 0;
+                player.flipAngle = 0;
+                player.flipVel = 0;
                 player.airJumpsUsed = 0;
                 updateJumpDotsUI();
 
@@ -2415,6 +2638,8 @@
 
         writeSave();
         syncTopHud();
+        saveHoppingUserToCloud();
+        submitHoppingRank(totalScore, run.distMeters);
 
         // Populate Result Modal
         document.getElementById('resBestLine').innerHTML = isNewBest
@@ -2862,36 +3087,43 @@
       }
 
       // ============================================================
-      // 12. DRAWING: ALL 11 FAMILY CHARACTERS ON A POGO STICK!
+      // 12. DRAWING: ALL 11 FAMILY CHARACTERS (PURE BOUNCY JUMP!)
       // ============================================================
       function drawPogoCharacter(c, charId, x, y, squash, rot, nowSec, opts = {}) {
         const ch = getCharById(charId);
         const sc = (opts.scaleOverride || ch.scale);
+        const vy = opts.vy !== undefined ? opts.vy : 0;
+        const isRising = vy < -60;
+        const isFalling = vy > 80;
+
         c.save();
         c.translate(x, y);
         c.rotate(rot);
-        c.scale(sc, sc);
+        // Squash-and-stretch on landing & jump takeoff!
+        const sx = sc * (1 + squash * 0.22 - (isRising ? 0.06 : 0));
+        const sy = sc * (1 - squash * 0.22 + (isRising ? 0.08 : 0));
+        c.scale(sx, sy);
 
         // SuperJio radiant golden-rainbow aura + fluttering cape
         if (charId === 'superjio') {
           const pulse = 1 + Math.sin(nowSec * 6) * 0.08;
-          const aura = c.createRadialGradient(0, -16, 6, 0, -16, 42 * pulse);
+          const aura = c.createRadialGradient(0, -10, 6, 0, -10, 44 * pulse);
           aura.addColorStop(0, 'rgba(254, 240, 138, 0.85)');
           aura.addColorStop(0.55, 'rgba(251, 146, 60, 0.4)');
           aura.addColorStop(1, 'rgba(251, 146, 60, 0)');
           c.fillStyle = aura;
           c.beginPath();
-          c.arc(0, -16, 42 * pulse, 0, Math.PI * 2);
+          c.arc(0, -10, 44 * pulse, 0, Math.PI * 2);
           c.fill();
 
-          // Red royal cape fluttering to the right (since moving left!)
+          // Red royal cape fluttering to the right
           c.fillStyle = '#dc2626';
           c.strokeStyle = '#7f1d1d';
           c.lineWidth = 2;
           c.beginPath();
-          c.moveTo(4, -22);
-          c.quadraticCurveTo(24, -18 + Math.sin(nowSec * 12) * 5, 34, -2 + Math.cos(nowSec * 10) * 5);
-          c.lineTo(12, 2);
+          c.moveTo(4, -18);
+          c.quadraticCurveTo(26, -14 + Math.sin(nowSec * 12) * 5, 36, 4 + Math.cos(nowSec * 10) * 5);
+          c.lineTo(12, 8);
           c.closePath();
           c.fill();
           c.stroke();
@@ -2899,18 +3131,18 @@
 
         // Electric Wings gear behind character
         if (opts.showGear && save.equippedGear === 'electric_wings') {
-          const flap = Math.sin(nowSec * 14) * 0.25;
+          const flap = Math.sin(nowSec * 15) * 0.28;
           c.save();
-          c.translate(8, -18);
+          c.translate(8, -12);
           c.rotate(flap);
           c.fillStyle = '#facc15';
           c.strokeStyle = '#b45309';
           c.lineWidth = 2;
           c.beginPath();
           c.moveTo(0, 0);
-          c.lineTo(24, -14);
+          c.lineTo(25, -15);
           c.lineTo(16, -2);
-          c.lineTo(28, 4);
+          c.lineTo(29, 4);
           c.lineTo(4, 10);
           c.closePath();
           c.fill();
@@ -2923,277 +3155,341 @@
           c.strokeStyle = 'rgba(56, 189, 248, 0.85)';
           c.lineWidth = 3;
           c.beginPath();
-          c.arc(0, -12, 34, 0, Math.PI * 2);
+          c.arc(0, -6, 35, 0, Math.PI * 2);
           c.stroke();
         }
 
-        // --- POGO STICK (compresses smoothly on landing!) ---
-        const springComp = squash * 9;
-        const bodyY = -12 + springComp;
-
-        // Bottom spring coil
-        c.strokeStyle = '#334155';
-        c.lineWidth = 3;
-        c.beginPath();
-        const springTop = 6 + springComp * 0.5;
-        const springBot = 22;
-        const coils = 4;
-        for (let i = 0; i <= coils; i++) {
-          const t = i / coils;
-          const sy = springTop + (springBot - springTop) * t;
-          const sx = (i % 2 === 0 ? -4 : 4);
-          if (i === 0) c.moveTo(0, sy);
-          else c.lineTo(sx, sy);
-        }
-        c.stroke();
-
-        // Rubber tip
-        c.fillStyle = '#1e293b';
-        c.beginPath();
-        c.roundRect(-4, 20, 8, 5, 2);
-        c.fill();
-
-        // Main pogo shaft
-        c.fillStyle = ch.pogoColor || '#f59e0b';
-        c.strokeStyle = '#2b1d0e';
-        c.lineWidth = 2.2;
-        c.fillRect(-3.5, bodyY + 2, 7, 22 - springComp * 0.5);
-        c.strokeRect(-3.5, bodyY + 2, 7, 22 - springComp * 0.5);
-
-        // Footrest bar
-        c.fillStyle = '#cbd5e1';
-        c.fillRect(-13, bodyY + 18, 26, 4.5);
-        c.strokeRect(-13, bodyY + 18, 26, 4.5);
-
-        // Handlebar
-        c.fillStyle = '#ef4444';
-        c.beginPath();
-        c.roundRect(-14, bodyY - 2, 28, 5, 2.5);
-        c.fill();
-        c.stroke();
-
-        // --- CHARACTER BODY & HEAD (Facing LEFT!) ---
+        // --- CHARACTER BODY & JUMPING POSE (No pogo stick — pure springy jump!) ---
+        const bodyY = squash * 6;
         c.save();
         c.translate(0, bodyY);
 
         if (charId === 'cats') {
-          // Ari (white snow lynx-point cat) riding pogo!
-          // Striped tail
+          // Ari (white snow lynx-point cat) leaping joyfully!
           c.strokeStyle = '#94a3b8';
           c.lineWidth = 4.5;
           c.lineCap = 'round';
           c.beginPath();
-          c.moveTo(8, 2);
-          c.quadraticCurveTo(22, -4 + Math.sin(nowSec * 9) * 5, 20, -14);
+          c.moveTo(10, 6);
+          c.quadraticCurveTo(25, -2 + Math.sin(nowSec * 10) * 6, 23, -14);
           c.stroke();
-          // White chubby body
+
+          // Cute jumping paws
           c.fillStyle = '#f8fafc';
           c.strokeStyle = '#2b1d0e';
           c.lineWidth = 2.2;
+          const pawLift = isRising ? -5 : (isFalling ? 3 : 0);
           c.beginPath();
-          c.ellipse(0, -12, 14, 15, 0, 0, Math.PI * 2);
-          c.fill();
-          c.stroke();
+          c.ellipse(-8, 17 + pawLift, 5, 4, -0.3, 0, Math.PI * 2);
+          c.ellipse(7, 17 - pawLift * 0.5, 5, 4, 0.3, 0, Math.PI * 2);
+          c.fill(); c.stroke();
+
+          // White chubby body
+          c.beginPath();
+          c.ellipse(0, -4, 15, 17, 0, 0, Math.PI * 2);
+          c.fill(); c.stroke();
           // Cat ears
           c.beginPath();
-          c.moveTo(-10, -22); c.lineTo(-12, -33); c.lineTo(-3, -25);
-          c.moveTo(10, -22); c.lineTo(12, -33); c.lineTo(3, -25);
-          c.fill();
-          c.stroke();
-          // Cute blue eyes & pink nose
+          c.moveTo(-10, -16); c.lineTo(-13, -28); c.lineTo(-3, -20);
+          c.moveTo(10, -16); c.lineTo(13, -28); c.lineTo(3, -20);
+          c.fill(); c.stroke();
+          // Blue eyes & pink nose
           c.fillStyle = '#0284c7';
           c.beginPath();
-          c.arc(-6, -16, 2.2, 0, Math.PI * 2);
-          c.arc(2, -16, 2.2, 0, Math.PI * 2);
+          c.arc(-6, -9, 2.3, 0, Math.PI * 2);
+          c.arc(2, -9, 2.3, 0, Math.PI * 2);
           c.fill();
           c.fillStyle = '#f472b6';
           c.beginPath();
-          c.arc(-2, -12, 1.8, 0, Math.PI * 2);
+          c.arc(-2, -5, 1.8, 0, Math.PI * 2);
           c.fill();
         } else if (charId === 'brown') {
-          // Crested Gecko Brown!
-          // Long gecko tail
+          // Crested Gecko Brown leaping!
           c.strokeStyle = '#a16207';
           c.lineWidth = 5;
           c.lineCap = 'round';
           c.beginPath();
-          c.moveTo(8, 4);
-          c.quadraticCurveTo(25, 2, 26, -10 + Math.sin(nowSec * 8) * 4);
+          c.moveTo(9, 8);
+          c.quadraticCurveTo(26, 6, 28, -8 + Math.sin(nowSec * 9) * 5);
           c.stroke();
-          // Gecko body
+
+          // Springy gecko hind feet
           c.fillStyle = '#b45309';
           c.strokeStyle = '#2b1d0e';
           c.lineWidth = 2.2;
           c.beginPath();
-          c.ellipse(0, -10, 12, 14, 0, 0, Math.PI * 2);
-          c.fill();
-          c.stroke();
+          c.ellipse(-8, 17 + (isRising ? -4 : 0), 5.5, 3.8, -0.3, 0, Math.PI * 2);
+          c.ellipse(7, 17, 5.5, 3.8, 0.3, 0, Math.PI * 2);
+          c.fill(); c.stroke();
+
+          // Gecko body
+          c.beginPath();
+          c.ellipse(0, -2, 12.5, 15, 0, 0, Math.PI * 2);
+          c.fill(); c.stroke();
           // Cream dorsal stripe
           c.fillStyle = '#fef3c7';
           c.beginPath();
-          c.ellipse(4, -10, 4, 10, 0, 0, Math.PI * 2);
+          c.ellipse(4, -2, 4, 11, 0, 0, Math.PI * 2);
           c.fill();
-          // Big adorable gecko head
+          // Head
           c.fillStyle = '#d97706';
           c.beginPath();
-          c.ellipse(-2, -25, 13, 10, -0.1, 0, Math.PI * 2);
-          c.fill();
-          c.stroke();
+          c.ellipse(-2, -18, 13.5, 10.5, -0.1, 0, Math.PI * 2);
+          c.fill(); c.stroke();
           // Big shiny eye
           c.fillStyle = '#1e293b';
           c.beginPath();
-          c.arc(-7, -26, 3.2, 0, Math.PI * 2);
+          c.arc(-7, -19, 3.3, 0, Math.PI * 2);
           c.fill();
           c.fillStyle = '#fff';
           c.beginPath();
-          c.arc(-8, -27, 1.1, 0, Math.PI * 2);
+          c.arc(-8, -20, 1.1, 0, Math.PI * 2);
           c.fill();
         } else {
-          // Human family members! Customize hair, outfit, accessories per character
           const styles = {
-            jio:      { shirt: '#2563eb', pants: '#64748b', hair: '#3b2416', hairType: 'bowl', skin: '#fdd5b1' },
-            superjio: { shirt: '#f59e0b', pants: '#1d4ed8', hair: '#fbbf24', hairType: 'spiky', skin: '#fdd5b1', crown: true },
-            mom:      { shirt: '#fde68a', pants: '#334155', hair: '#3b2416', hairType: 'bob', skin: '#fde2c8' },
-            dad:      { shirt: '#475569', pants: '#1e293b', hair: '#1e293b', hairType: 'short', skin: '#f5cba7', glasses: true },
-            hyojae:   { shirt: '#f472b6', pants: '#475569', hair: '#5c3317', hairType: 'long', skin: '#fde2c8' },
-            dogyun:   { shirt: '#10b981', pants: '#1e293b', hair: '#1e293b', hairType: 'short', skin: '#f7cfa9' },
-            junwoo:   { shirt: '#ef4444', pants: '#1e293b', hair: '#271c15', hairType: 'short', skin: '#f7cfa9' },
-            dongjun:  { shirt: '#f8fafc', pants: '#94a3b8', hair: '#111827', hairType: 'twoblock', skin: '#f8d3b0', apron: true },
-            bigdad:   { shirt: '#1d4ed8', pants: '#1e293b', hair: '#1e293b', hairType: 'short', skin: '#f2c196', mustache: true }
+            jio:      { shirt: '#2563eb', pants: '#64748b', shoe: '#f97316', hair: '#3b2416', hairType: 'bowl', skin: '#fdd5b1' },
+            superjio: { shirt: '#f59e0b', pants: '#1d4ed8', shoe: '#ef4444', hair: '#fbbf24', hairType: 'spiky', skin: '#fdd5b1', crown: true },
+            mom:      { shirt: '#fda4af', skirt: '#fff1f2', pants: '#334155', shoe: '#ffffff', hair: '#4a2511', hairType: 'wavy_long', skin: '#fde2c8', lashes: true, hairclip: '#fde047' },
+            dad:      { shirt: '#475569', pants: '#1e293b', shoe: '#334155', hair: '#1e293b', hairType: 'short', skin: '#f5cba7', glasses: true },
+            hyojae:   { shirt: '#f472b6', pants: '#475569', shoe: '#f9a8d4', hair: '#5c3317', hairType: 'long', skin: '#fde2c8', lashes: true },
+            dogyun:   { shirt: '#10b981', pants: '#1e293b', shoe: '#fef3c7', hair: '#1e293b', hairType: 'short', skin: '#f7cfa9' },
+            junwoo:   { shirt: '#ef4444', pants: '#1e293b', shoe: '#94a3b8', hair: '#271c15', hairType: 'short', skin: '#f7cfa9' },
+            dongjun:  { shirt: '#f8fafc', pants: '#94a3b8', shoe: '#e2e8f0', hair: '#111827', hairType: 'twoblock', skin: '#f8d3b0', apron: true },
+            bigdad:   { shirt: '#1d4ed8', pants: '#1e293b', shoe: '#fbbf24', hair: '#1e293b', hairType: 'short', skin: '#f2c196', mustache: true }
           };
           const st = styles[charId] || styles.jio;
 
-          // Long swaying hair behind back for Hyojae
-          if (st.hairType === 'long') {
+          // Back flowing hair (Mom's soft wavy shoulder-length hair & Hyojae's long hair)
+          if (st.hairType === 'wavy_long') {
+            c.fillStyle = st.hair;
+            c.strokeStyle = '#2b1d0e';
+            c.lineWidth = 2;
+            const sway = Math.sin(nowSec * 8) * 3.5;
+            c.beginPath();
+            c.moveTo(-11, -24);
+            c.quadraticCurveTo(-17, -10, -13 + sway * 0.4, 2);
+            c.quadraticCurveTo(-4, 6, 4, 4);
+            c.quadraticCurveTo(18, 5, 19 + sway, -4);
+            c.quadraticCurveTo(21, -18, 12, -28);
+            c.closePath();
+            c.fill();
+            c.stroke();
+          } else if (st.hairType === 'long') {
             c.fillStyle = st.hair;
             c.strokeStyle = '#2b1d0e';
             c.lineWidth = 2;
             c.beginPath();
-            c.moveTo(4, -28);
-            c.quadraticCurveTo(20, -18, 17 + Math.sin(nowSec * 10) * 3, 2);
-            c.lineTo(6, -2);
+            c.moveTo(4, -24);
+            c.quadraticCurveTo(21, -14, 18 + Math.sin(nowSec * 10) * 3.5, 6);
+            c.lineTo(6, 2);
             c.closePath();
             c.fill();
             c.stroke();
           }
 
-          // Legs gripping pogo footrest
+          // Dynamic Jumping Legs & Sneakers!
+          const legStride = isRising ? 0.55 : (isFalling ? -0.35 : Math.sin(nowSec * 12) * 0.2);
+          // Back leg
+          c.save();
+          c.translate(3, 6);
+          c.rotate(-legStride);
           c.fillStyle = st.pants;
           c.strokeStyle = '#2b1d0e';
           c.lineWidth = 2;
           c.beginPath();
-          c.roundRect(-8, 4, 7, 14, 3);
-          c.roundRect(1, 4, 7, 14, 3);
-          c.fill();
-          c.stroke();
-
-          // Torso / shirt
-          c.fillStyle = st.shirt;
+          c.roundRect(-3.5, 0, 7, 12, 3);
+          c.fill(); c.stroke();
+          // Back sneaker
+          c.fillStyle = st.shoe;
           c.beginPath();
-          c.roundRect(-10, -14, 20, 20, 6);
-          c.fill();
-          c.stroke();
+          c.roundRect(-6.5, 10, 11, 5.5, 2.5);
+          c.fill(); c.stroke();
+          c.restore();
+
+          // Front leg
+          c.save();
+          c.translate(-4, 6);
+          c.rotate(legStride);
+          c.fillStyle = st.pants;
+          c.strokeStyle = '#2b1d0e';
+          c.lineWidth = 2;
+          c.beginPath();
+          c.roundRect(-3.5, 0, 7, 12, 3);
+          c.fill(); c.stroke();
+          // Front sneaker
+          c.fillStyle = st.shoe;
+          c.beginPath();
+          c.roundRect(-7, 10, 11.5, 5.5, 2.5);
+          c.fill(); c.stroke();
+          c.restore();
+
+          // Torso / shirt (or feminine blouse + flared hem for Mom)
+          c.fillStyle = st.shirt;
+          c.strokeStyle = '#2b1d0e';
+          c.lineWidth = 2;
+          if (charId === 'mom') {
+            c.beginPath();
+            c.moveTo(-9, -10);
+            c.lineTo(9, -10);
+            c.lineTo(13, 9);
+            c.quadraticCurveTo(0, 12, -13, 9);
+            c.closePath();
+            c.fill(); c.stroke();
+            // Cute cream collar accent
+            c.fillStyle = '#fffbeb';
+            c.beginPath();
+            c.ellipse(0, -9, 6.5, 3, 0, 0, Math.PI * 2);
+            c.fill();
+          } else {
+            c.beginPath();
+            c.roundRect(-10, -10, 20, 19, 6);
+            c.fill(); c.stroke();
+          }
 
           // Dongjun's signature black restaurant apron + chopsticks!
           if (st.apron) {
             c.fillStyle = '#1f2937';
-            c.fillRect(-7, -11, 14, 17);
-            // Silver chopsticks held out
+            c.fillRect(-7, -7, 14, 16);
             c.strokeStyle = '#e2e8f0';
             c.lineWidth = 2;
             c.beginPath();
-            c.moveTo(-10, -6); c.lineTo(-24, -12);
-            c.moveTo(-10, -4); c.lineTo(-24, -7);
+            c.moveTo(-10, -2); c.lineTo(-24, -8);
+            c.moveTo(-10, 0); c.lineTo(-24, -3);
             c.stroke();
           }
 
-          // BigDad white stripe on pants & Master Roshi badge
+          // BigDad Master Roshi emblem
           if (charId === 'bigdad') {
             c.fillStyle = '#fff';
             c.beginPath();
-            c.arc(-2, -5, 4, 0, Math.PI * 2);
+            c.arc(-2, -1, 4, 0, Math.PI * 2);
             c.fill();
           }
 
-          // Arms holding handlebar
+          // Expressive Jumping Arms (raised up high when jumping!)
+          const armAngle = isRising ? -1.15 : (isFalling ? -0.45 : 0.35);
+          c.save();
+          c.translate(-8, -5);
+          c.rotate(armAngle);
+          c.fillStyle = st.shirt;
+          c.strokeStyle = '#2b1d0e';
+          c.lineWidth = 2;
+          c.beginPath();
+          c.roundRect(-9, -3, 10, 6, 3);
+          c.fill(); c.stroke();
           c.fillStyle = st.skin;
           c.beginPath();
-          c.arc(-9, -2, 4, 0, Math.PI * 2);
-          c.arc(9, -2, 4, 0, Math.PI * 2);
-          c.fill();
-          c.stroke();
+          c.arc(-9, 0, 3.6, 0, Math.PI * 2);
+          c.fill(); c.stroke();
+          c.restore();
+
+          c.save();
+          c.translate(8, -5);
+          c.rotate(-armAngle * 0.7);
+          c.fillStyle = st.shirt;
+          c.strokeStyle = '#2b1d0e';
+          c.lineWidth = 2;
+          c.beginPath();
+          c.roundRect(-1, -3, 10, 6, 3);
+          c.fill(); c.stroke();
+          c.fillStyle = st.skin;
+          c.beginPath();
+          c.arc(9, 0, 3.6, 0, Math.PI * 2);
+          c.fill(); c.stroke();
+          c.restore();
 
           // Head
           c.fillStyle = st.skin;
+          c.strokeStyle = '#2b1d0e';
+          c.lineWidth = 2;
           c.beginPath();
-          c.arc(0, -25, 13, 0, Math.PI * 2);
-          c.fill();
-          c.stroke();
+          c.arc(0, -21, 13, 0, Math.PI * 2);
+          c.fill(); c.stroke();
 
-          // Hair
+          // Hair crown & bangs
           c.fillStyle = st.hair;
           if (st.hairType === 'spiky') {
             c.beginPath();
-            c.moveTo(-13, -27);
-            c.lineTo(-10, -42); c.lineTo(-4, -34);
-            c.lineTo(1, -44); c.lineTo(6, -34);
-            c.lineTo(13, -40); c.lineTo(13, -25);
+            c.moveTo(-13, -23);
+            c.lineTo(-10, -38); c.lineTo(-4, -30);
+            c.lineTo(1, -40); c.lineTo(6, -30);
+            c.lineTo(13, -36); c.lineTo(13, -21);
             c.closePath();
-            c.fill();
-            c.stroke();
-          } else if (st.hairType === 'bob') {
+            c.fill(); c.stroke();
+          } else if (st.hairType === 'wavy_long') {
+            // Soft feminine side-swept bangs + volume + cute hairclip!
             c.beginPath();
-            c.arc(1, -27, 13.5, Math.PI * 0.9, Math.PI * 2.15);
-            c.lineTo(14, -16);
-            c.lineTo(6, -18);
+            c.arc(0, -23, 13.8, Math.PI * 0.92, Math.PI * 2.12);
+            c.quadraticCurveTo(15, -14, 11, -10);
+            c.quadraticCurveTo(9, -20, 4, -24);
+            c.quadraticCurveTo(-4, -22, -13, -20);
             c.closePath();
-            c.fill();
-            c.stroke();
+            c.fill(); c.stroke();
+            // Cute gold/pearl hair pin
+            if (st.hairclip) {
+              c.fillStyle = st.hairclip;
+              c.beginPath();
+              c.ellipse(6, -27, 4.2, 2.2, -0.35, 0, Math.PI * 2);
+              c.fill();
+              c.strokeStyle = '#92400e';
+              c.lineWidth = 1.2;
+              c.stroke();
+            }
           } else {
             c.beginPath();
-            c.arc(0, -27, 13.2, Math.PI * 0.95, Math.PI * 2.05);
+            c.arc(0, -23, 13.2, Math.PI * 0.95, Math.PI * 2.05);
             c.closePath();
-            c.fill();
-            c.stroke();
+            c.fill(); c.stroke();
           }
 
           // SuperJio Crown
           if (st.crown) {
             c.fillStyle = '#fde047';
+            c.strokeStyle = '#2b1d0e';
+            c.lineWidth = 2;
             c.beginPath();
-            c.moveTo(-8, -39);
-            c.lineTo(-9, -48); c.lineTo(-3, -43);
-            c.lineTo(0, -50); c.lineTo(3, -43);
-            c.lineTo(9, -48); c.lineTo(8, -39);
+            c.moveTo(-8, -35);
+            c.lineTo(-9, -44); c.lineTo(-3, -39);
+            c.lineTo(0, -46); c.lineTo(3, -39);
+            c.lineTo(9, -44); c.lineTo(8, -35);
             c.closePath();
-            c.fill();
-            c.stroke();
+            c.fill(); c.stroke();
           }
 
           // Eyes (looking left!)
           c.fillStyle = '#1e293b';
           c.beginPath();
-          c.arc(-6, -24, 2, 0, Math.PI * 2);
-          c.arc(1, -24, 2, 0, Math.PI * 2);
+          c.arc(-6, -20, 2, 0, Math.PI * 2);
+          c.arc(1, -20, 2, 0, Math.PI * 2);
           c.fill();
+
+          // Cute eyelashes for Mom & Hyojae
+          if (st.lashes) {
+            c.strokeStyle = '#2b1d0e';
+            c.lineWidth = 1.3;
+            c.beginPath();
+            c.moveTo(-8, -21); c.lineTo(-10, -23);
+            c.moveTo(3, -21); c.lineTo(5, -23);
+            c.stroke();
+          }
 
           // Glasses for Dad
           if (st.glasses) {
             c.strokeStyle = '#1e293b';
             c.lineWidth = 1.6;
-            c.strokeRect(-10, -27, 6.5, 5.5);
-            c.strokeRect(-2, -27, 6.5, 5.5);
+            c.strokeRect(-10, -23, 6.5, 5.5);
+            c.strokeRect(-2, -23, 6.5, 5.5);
           }
 
           // Happy smile & rosy cheek
-          c.fillStyle = 'rgba(244, 114, 182, 0.45)';
+          c.fillStyle = 'rgba(244, 114, 182, 0.5)';
           c.beginPath();
-          c.arc(-9, -20, 2.4, 0, Math.PI * 2);
+          c.arc(-9, -16, 2.5, 0, Math.PI * 2);
           c.fill();
           c.strokeStyle = '#2b1d0e';
           c.lineWidth = 1.6;
           c.beginPath();
-          c.arc(-3, -20, 3, 0.15 * Math.PI, 0.85 * Math.PI);
+          c.arc(-3, -16, 3, 0.15 * Math.PI, 0.85 * Math.PI);
           c.stroke();
         }
 
@@ -3208,22 +3504,29 @@
         ctx.save();
         ctx.scale(DPR * scaleFactor, DPR * scaleFactor);
 
+        // Fill top sky above yShift on tall portrait screens
+        if (yShift > 0) {
+          ctx.fillStyle = '#2088ff';
+          ctx.fillRect(0, 0, WORLD_W, yShift + 4);
+        }
+        ctx.translate(0, yShift);
         drawBackground();
 
         if (gameState === 'home') {
           // Draw lush static home meadow & bouncing selected character!
+          const meadowY = (W <= 540) ? (WORLD_H - 165) : (WORLD_H - 104);
           const homePlat = {
             x1: cameraX - 40,
             x2: cameraX + WORLD_W + 40,
-            y1: WORLD_H - 96,
-            y2: WORLD_H - 96,
+            y1: meadowY,
+            y2: meadowY,
             hasLantern: false,
             treeSeeds: [0.1, 0.86]
           };
           drawPlatform(homePlat);
           const cx = WORLD_W * 0.5;
-          const cy = (WORLD_H - 122) + homeDemo.y;
-          drawPogoCharacter(ctx, save.selectedChar, cx, cy, homeDemo.squash, 0, timeSec, { showGear: true });
+          const cy = (meadowY - 26) + homeDemo.y;
+          drawPogoCharacter(ctx, save.selectedChar, cx, cy, homeDemo.squash, 0, timeSec, { showGear: true, vy: homeDemo.vy });
         } else {
           // Platforms
           for (const p of platforms) drawPlatform(p);
@@ -3255,9 +3558,9 @@
             player.x - cameraX,
             player.y,
             player.squash,
-            player.rot,
+            player.rot + player.flipAngle,
             timeSec,
-            { showGear: true, shieldReady: player.shieldReady }
+            { showGear: true, shieldReady: player.shieldReady, vy: player.vy }
           );
 
           // Particles
@@ -3456,6 +3759,8 @@
       document.getElementById('btnResRetry').addEventListener('click', startNewRun);
       document.getElementById('btnMute').addEventListener('click', () => {
         save.muted = !save.muted;
+        if (save.muted) stopBGM();
+        else startBGM();
         writeSave();
         syncTopHud();
       });
@@ -3539,7 +3844,7 @@
 
         pctx.save();
         if (!unlocked) pctx.filter = 'brightness(0.35) contrast(1.1)';
-        drawPogoCharacter(pctx, ch.id, 110, py, sq, 0, timeSec, { scaleOverride: ch.scale * 1.15 });
+        drawPogoCharacter(pctx, ch.id, 110, py, sq, 0, timeSec, { scaleOverride: ch.scale * 1.15, vy: Math.cos(timeSec * 4.5) * -220 });
         pctx.restore();
       }
 
