@@ -2424,11 +2424,14 @@
       }
       const CHAR_NAMES = {
         jio: '지오',
+        superjio: '슈퍼지오',
+        bigdad: '큰아빠',
         mom: '엄마',
         dad: '아빠',
         hyojae: '효재누나',
         dogyun: '도균이형아',
         junwoo: '준우형아',
+        dongjun: '동준이형아',
         cats: '냥냥이들',
         brown: '브라운',
       };
@@ -2438,6 +2441,9 @@
       }
 
       function charEmoji(ch) {
+        if (ch === 'superjio') return '🦸';
+        if (ch === 'bigdad') return '🧔';
+        if (ch === 'dongjun') return '🥢';
         if (ch === 'mom') return '👩';
         if (ch === 'dad') return '👨';
         if (ch === 'hyojae') return '👧';
@@ -2525,7 +2531,7 @@
           const dStr = formatDateShort(r.date);
           return `<div class="rank-item${topCls}${meCls}">
             <span class="rank-pos">${badge}</span>
-            <span>${charEmoji(r.char)}</span>
+            <span>${charEmoji(r.char || r.character)}</span>
             <span class="rank-name">${safeName}</span>
             ${dStr ? `<span class="rank-meta">${dStr}</span>` : ''}
             <span class="rank-score">${Number(r.score)}층</span>
@@ -2549,10 +2555,12 @@
         rankModeLabel.textContent = '구글 시트 실시간 가족 랭킹';
         rankList.innerHTML = '<div class="rank-empty">구글 시트에서 불러오는 중...</div>';
         try {
-          const res = await fetch(SHEET_API_URL.trim(), { method: 'GET' });
+          const baseUrl = SHEET_API_URL.trim();
+          const rankUrl = baseUrl + (baseUrl.includes('?') ? '&' : '?') + '_t=' + Date.now();
+          const res = await fetch(rankUrl, { method: 'GET', cache: 'no-store' });
           if (!res.ok) throw new Error('http');
           const data = await res.json();
-          const rows = Array.isArray(data) ? data : (data.rankings || []);
+          const rows = Array.isArray(data) ? data : (data.rankings || data.ranks || data.data || []);
           renderRankRows(rows);
         } catch {
           rankModeLabel.textContent = '시트 연결 오류 (내 기기 기록 표시 중)';
