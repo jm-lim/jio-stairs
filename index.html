@@ -903,6 +903,190 @@
       border-bottom: 1.5px dashed rgba(110, 68, 44, 0.25);
       padding-bottom: 2px;
     }
+
+    .timer-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(40, 15, 25, 0.85);
+      pointer-events: none;
+      letter-spacing: 0.2px;
+    }
+    .loadout-card {
+      background: linear-gradient(180deg, #fffdf9 0%, #fff1e2 100%);
+      border: 2.5px solid #e6b896;
+      border-radius: 16px;
+      padding: 10px 12px;
+      margin: 6px 0 12px;
+      text-align: left;
+      box-shadow: 0 4px 12px rgba(120, 68, 36, 0.10);
+    }
+    .loadout-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 7px;
+    }
+    .loadout-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: #ffe8d6;
+      border: 2px solid #d4966a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      flex-shrink: 0;
+    }
+    .loadout-title {
+      font-size: 15px;
+      font-weight: 900;
+      color: #4f2f21;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .loadout-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: #8c5f44;
+      margin-top: 2px;
+    }
+    .loadout-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .loadout-pill {
+      flex: 1 1 45%;
+      background: #fff8f0;
+      border: 1.5px solid #e8c7ab;
+      border-radius: 10px;
+      padding: 5px 8px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #6b432c;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .home-menu-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .home-menu-btn {
+      background: #fff6ec;
+      border: 2px solid #dfbfa4;
+      border-radius: 13px;
+      padding: 8px 4px;
+      font-size: 11.5px;
+      font-weight: 900;
+      color: #543222;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      box-shadow: 0 3px 0 #d4aa88;
+      transition: transform 0.08s ease;
+    }
+    .home-menu-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #d4aa88; }
+    .home-menu-btn .ico { font-size: 18px; line-height: 1.1; }
+    .home-menu-btn.accent-shop { background: #fff4c2; border-color: #d9a404; box-shadow: 0 3px 0 #b88400; }
+    .home-menu-btn.accent-synth { background: #efe4ff; border-color: #9b6ee6; box-shadow: 0 3px 0 #7a4ec4; color: #421f7a; }
+    .bag-filter-row {
+      display: flex;
+      gap: 4px;
+      margin: 8px 0;
+    }
+    .bag-filter-btn {
+      flex: 1;
+      border: 1.8px solid #d9b69a;
+      background: #fff7ef;
+      color: #6e452f;
+      border-radius: 9px;
+      padding: 6px 2px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .bag-filter-btn.active {
+      background: #ff7a59;
+      border-color: #c24627;
+      color: #fff;
+    }
+    .enh-btn {
+      border: 1.8px solid #1b8a4b;
+      background: #2ecc71;
+      color: #fff;
+      border-radius: 9px;
+      padding: 5px 8px;
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .enh-btn:active { transform: scale(0.96); }
+    .spare-pill {
+      display: inline-block;
+      background: #efe4ff;
+      color: #5b21b6;
+      border: 1px solid #c4b5fd;
+      border-radius: 7px;
+      padding: 1px 5px;
+      font-size: 10px;
+      font-weight: 900;
+      margin-left: 3px;
+    }
+    .synth-card {
+      background: #fffaf4;
+      border: 2px solid #e2c5ab;
+      border-radius: 13px;
+      padding: 9px 11px;
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+    }
+    .synth-card.ready {
+      background: linear-gradient(180deg, #f8f2ff 0%, #ede0ff 100%);
+      border-color: #8b5cf6;
+    }
+    .synth-go-btn {
+      border: 2px solid #6d28d9;
+      background: linear-gradient(180deg, #a78bfa 0%, #7c3aed 100%);
+      color: #fff;
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 11.5px;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .synth-go-btn:disabled {
+      background: #e5ddd6;
+      border-color: #c7bdb5;
+      color: #8c8178;
+      cursor: not-allowed;
+    }
+    .scroll-list {
+      max-height: 310px;
+      overflow-y: auto;
+      padding-right: 2px;
+      margin-bottom: 6px;
+    }
+
   </style>
 </head>
 <body>
@@ -926,9 +1110,10 @@
             </svg>
           </button>
 
-          <div class="timer-track" aria-label="남은 시간">
+          <div class="timer-track" aria-label="보스 제한 시간">
             <div class="timer-fill" id="timerFill"></div>
             <div class="timer-gloss"></div>
+            <span class="timer-text" id="timerText">⏱ 42초</span>
           </div>
 
           <button class="icon-btn" id="homeHudBtn" aria-label="홈으로" title="홈으로" style="font-size:17px;">🏠</button>
@@ -946,10 +1131,10 @@
         <div class="score-area">
           <div class="score-value" id="scoreValue">0</div>
           <div class="sub-badges">
-            <span class="pill-badge" id="bestBadge">최고 0</span>
-            <span class="pill-badge" id="speedBadge">Lv.1</span>
-            <span class="pill-badge zone-badge" id="zoneBadge">🌿 초원</span>
-            <span class="pill-badge revive-badge" id="reviveBadge" style="display:none;">💖 부활 ×3</span>
+            <span class="pill-badge" id="bestBadge" style="display:none;">최고 0</span>
+            <span class="pill-badge" id="speedBadge" style="display:none;">STAGE 1</span>
+            <span class="pill-badge zone-badge" id="zoneBadge">STAGE 1 · 🌿 초원</span>
+            <span class="pill-badge revive-badge" id="reviveBadge" style="display:none;">💖 ×3</span>
             <span class="pill-badge gold-badge" id="goldBadge">🪙 0G</span>
             <span class="pill-badge wall-badge" id="wallBadge" style="display:none;">🧱 벽타기</span>
           </div>
@@ -986,39 +1171,47 @@
         </div>
       </div>
 
-      <!-- Start Overlay -->
+      <!-- Start Overlay (Streamlined Clean Home!) -->
       <div class="overlay" id="startOverlay">
         <div class="card">
-          <h1 class="title-logo" style="font-size:32px; word-break:keep-all;">우리 가족<br/>무한의 계단</h1>
-          <p class="subtitle" style="margin-bottom:9px;">온 가족 · 냥냥이들 · 브라운의 대결!</p>
-          <div class="account-bar">
+          <div class="account-bar" style="margin-bottom:8px;">
             <span id="accountLabel">👤 손님 · 🪙 0G</span>
             <div style="display:flex; gap:5px;">
+              <button class="account-pill-btn" id="openRankBtn" type="button" style="background:#ffd6e5;">🏆 랭킹</button>
               <button class="account-pill-btn" id="openLoginBtn" type="button">로그인</button>
               <button class="account-pill-btn" id="logoutBtn" type="button" style="display:none; background:#f2e7df;">로그아웃</button>
-              <button class="account-pill-btn" id="openShopBtn" type="button" style="background:#ffe999;">🎰 뽑기</button>
-              <button class="account-pill-btn" id="openRankBtn" type="button" style="background:#ffd6e5;">🏆 랭킹</button>
             </div>
           </div>
-          <div id="equippedInfo" style="font-size:11px; font-weight:800; color:#8f5638; margin:-4px 0 8px;">장착 아이템: 없음</div>
+          <h1 class="title-logo" style="font-size:31px; word-break:keep-all; margin-bottom:2px;">우리 가족<br/>무한의 계단</h1>
+          <p class="subtitle" style="margin-bottom:8px;">보스 격파 스테이지 · 여분 카드 강화 & 합성!</p>
           <input type="hidden" id="nickInput" value="지오" />
-          <div class="char-selector" role="group" aria-label="캐릭터 선택" style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:11px;">
-            <button class="char-chip active" data-char="jio" type="button" style="padding:5px 6px; font-size:12px;">🧒 지오</button>
-            <button class="char-chip" data-char="mom" type="button" style="padding:5px 6px; font-size:12px;">👩 엄마</button>
-            <button class="char-chip" data-char="dad" type="button" style="padding:5px 6px; font-size:12px;">👨 아빠</button>
-            <button class="char-chip" data-char="hyojae" type="button" style="padding:5px 6px; font-size:12px;">👧 효재누나</button>
-            <button class="char-chip" data-char="dogyun" type="button" style="padding:5px 6px; font-size:12px;">🧑 도균이형아</button>
-            <button class="char-chip" data-char="junwoo" type="button" style="padding:5px 6px; font-size:12px;">👦 준우형아</button>
-            <button class="char-chip" data-char="dongjun" type="button" style="padding:5px 6px; font-size:12px;">🥢 동준이형아</button>
-            <button class="char-chip" data-char="cats" type="button" style="padding:5px 6px; font-size:12px;">🐾 냥냥이들</button>
-            <button class="char-chip" data-char="brown" type="button" style="padding:5px 6px; font-size:12px;">🦎 브라운</button>
-            <button class="char-chip" data-char="bigdad" type="button" style="padding:5px 6px; font-size:12px;">🧔 큰아빠</button>
+          <div id="equippedInfo" style="display:none;"></div>
+
+          <div class="loadout-card" id="homeLoadoutCard">
+            <div class="loadout-main">
+              <div class="loadout-avatar" id="homeCharEmoji">👩</div>
+              <div style="min-width:0; flex:1;">
+                <div class="loadout-title" id="homeCharTitle">👩 엄마</div>
+                <div class="loadout-sub" id="homeCharStats">공격 10 · 최고 0층</div>
+              </div>
+            </div>
+            <div class="loadout-pills">
+              <div class="loadout-pill" id="homeItemPill">🎁 아이템: 없음</div>
+              <div class="loadout-pill" id="homePetPill">🐾 펫: 웰시 코기</div>
+            </div>
           </div>
-          <div class="hint-box" style="word-break:keep-all; padding:8px 10px; font-size:11.8px; margin-bottom:12px;">
-            <span class="kbd">→</span> / <span class="kbd">Space</span> 오르기 · <span class="kbd">←</span> / <span class="kbd">Z</span> 방향 전환<br/>
-            <span style="color:#c93867;">jio / 1122</span> 로그인 시 <strong>지오(SSR)</strong> 특전 지급!
+
+          <button class="primary-btn" id="startBtn" type="button" style="font-size:18px; padding:14px 20px;">⚔️ 보스전 시작!</button>
+
+          <div class="home-menu-grid">
+            <button class="home-menu-btn" id="openCharBtn" type="button"><span class="ico">👥</span><span>캐릭터</span></button>
+            <button class="home-menu-btn accent-shop" id="openShopBtn" type="button"><span class="ico">🎰</span><span>뽑기</span></button>
+            <button class="home-menu-btn accent-synth" id="openSynthBtn" type="button"><span class="ico">⚗️</span><span>합성</span></button>
+            <button class="home-menu-btn" id="openBagBtn" type="button"><span class="ico">🎒</span><span>가방</span></button>
           </div>
-          <button class="primary-btn" id="startBtn" type="button">게임 시작</button>
+          <div style="font-size:11px; font-weight:700; color:#9c7056; margin-top:10px; line-height:1.45;">
+            <span class="kbd">→</span> 오르기 · <span class="kbd">←</span> 방향전환 · <span style="color:#c93867;">jio / 1122</span> 지오(SSR) 특전
+          </div>
         </div>
       </div>
 
@@ -1092,31 +1285,31 @@
         </div>
       </div>
 
-      <!-- Gacha Shop Overlay -->
+      <!-- Gacha Shop Overlay (3 Clean Tabs!) -->
       <div class="overlay hidden" id="shopOverlay">
         <div class="card" style="max-width:360px; padding:18px 16px;">
           <div style="display:flex; justify-content:space-between; align-items:center;">
-            <h2 class="title-logo" style="font-size:26px; margin:0;">🎰 뽑기 상점</h2>
+            <h2 class="title-logo" style="font-size:25px; margin:0;">🎰 뽑기 상점</h2>
             <span class="pill-badge gold-badge" id="shopGoldBadge" style="font-size:13px;">🪙 0G</span>
           </div>
-          <div class="shop-tabs four">
-            <button class="shop-tab active" data-tab="char" type="button">캐릭터</button>
-            <button class="shop-tab" data-tab="skin" type="button">🎨 스킨</button>
-            <button class="shop-tab" data-tab="item" type="button">펫·템</button>
-            <button class="shop-tab" data-tab="bag" type="button">🎒 가방</button>
+          <div class="shop-tabs">
+            <button class="shop-tab active" data-tab="char" type="button">👥 캐릭터</button>
+            <button class="shop-tab" data-tab="item" type="button">🎁 아이템</button>
+            <button class="shop-tab" data-tab="skin" type="button">🎨 꾸미기·펫</button>
           </div>
 
           <div class="shop-panel" id="tabChar">
             <div class="gacha-box">
               <div style="font-size:14px; font-weight:900; color:#4f2f21;">👨‍👩‍👧‍👦 온 가족 캐릭터 뽑기</div>
               <div style="font-size:11.5px; font-weight:700; color:#8c5f44; margin-top:4px; line-height:1.5;">
+                <span class="rarity-tag r-CELESTIAL">초천상 0.5%</span> 슈퍼지오 (1.5배 거대·공격36·필살기7·부활5!)<br/>
                 <span class="rarity-tag r-CELESTIAL">천상 2%</span> 큰아빠 (초거대·계단 파괴/먹방)<br/>
-                <span class="rarity-tag r-SSR">SSR 5%</span> 지오 (필살기5·부활3)<br/>
+                <span class="rarity-tag r-SSR">SSR 5%</span> 지오 (공격24·필살기5·부활3)<br/>
                 <span class="rarity-tag r-SR">SR 18%</span> 냥냥이들 · 브라운 (벽타기)<br/>
-                <span class="rarity-tag r-R">R 33%</span> 효재·도균·준우·동준 (필살기2·골드+15%)<br/>
-                <span class="rarity-tag r-N">N 42%</span> 엄마 · 아빠 (필살기1)
+                <span class="rarity-tag r-R">R 32.5%</span> 효재·도균·준우·동준 (필살기2)<br/>
+                <span class="rarity-tag r-N">N 42%</span> 엄마 · 아빠 (기본)
               </div>
-              <div style="font-size:11px; color:#a37459; margin-top:5px;">중복 캐릭터는 <strong>+1 강화!</strong> (최대 +5 · 레벨당 부활+1 & 골드+10%)</div>
+              <div style="font-size:11px; color:#6d28d9; font-weight:800; margin-top:5px;">중복 카드는 <strong>여분 카드</strong>로 적립! (강화·합성에 자유롭게 사용)</div>
               <div class="gacha-btns">
                 <button class="gacha-pull-btn" id="pullChar1Btn" type="button">1회 뽑기<br/>🪙 100G</button>
                 <button class="gacha-pull-btn ten" id="pullChar10Btn" type="button">10회 뽑기<br/>🪙 900G</button>
@@ -1124,47 +1317,19 @@
             </div>
           </div>
 
-          <div class="shop-panel hidden" id="tabSkin">
-            <div class="gacha-box">
-              <div style="font-size:13.5px; font-weight:900; color:#4f2f21;">🎨 스킨 뽑기 (계단 13종 · 버튼 7종 · 코스튬 5종)</div>
-              <div style="font-size:11px; font-weight:700; color:#8c5f44; margin-top:4px; line-height:1.5;">
-                🐾 고양이·도마뱀 특화 계단, 무지개·금괴 계단!<br/>
-                🎮 고양이젤리·네온우주·황금 좌/우 버튼!<br/>
-                🏊 수영복 코스튬(임준우!) · 히어로 망토 · 잠옷
-              </div>
-              <div style="font-size:10.5px; color:#a37459; margin-top:4px;">중복 스킨은 <strong>+35G</strong>로 돌려드려요!</div>
-              <div class="gacha-btns">
-                <button class="gacha-pull-btn" id="pullSkin1Btn" type="button">1회 뽑기<br/>🪙 70G</button>
-                <button class="gacha-pull-btn ten" id="pullSkin10Btn" type="button">10회 뽑기<br/>🪙 630G</button>
-              </div>
-            </div>
-          </div>
-
           <div class="shop-panel hidden" id="tabItem">
-            <div class="gacha-box" style="margin-bottom:8px;">
-              <div style="font-size:13.5px; font-weight:900; color:#4f2f21;">🐾 가족 펫 뽑기 (골드 버프!)</div>
-              <div style="font-size:11px; font-weight:700; color:#8c5f44; margin-top:4px; line-height:1.5;">
-                <span class="rarity-tag r-SSR">SSR</span> 아리 (골드+30% · 시간-10%)<br/>
-                <span class="rarity-tag r-SR">SR</span> 블루 (골드+25%) · 모모 (골드+20%·시간-5%)<br/>
-                <span class="rarity-tag r-R">R</span> 미니 브라운 (골드+15%)
-              </div>
-              <div class="gacha-btns">
-                <button class="gacha-pull-btn" id="pullPet1Btn" type="button">1회 뽑기<br/>🪙 90G</button>
-                <button class="gacha-pull-btn ten" id="pullPet10Btn" type="button">5회 뽑기<br/>🪙 400G</button>
-              </div>
-            </div>
             <div class="gacha-box">
-              <div style="font-size:14px; font-weight:900; color:#4f2f21;">✏️ 지오가 그린 아이템 뽑기</div>
+              <div style="font-size:14px; font-weight:900; color:#4f2f21;">✏️ 지오가 그린 보스전 아이템 뽑기</div>
               <div style="font-size:11.5px; font-weight:700; color:#8c5f44; margin-top:4px; line-height:1.5;">
-                <span class="rarity-tag r-CELESTIAL">천상 2%</span> 천상 냥냥젤리 (부활+2·100층 출발!)<br/>
-                <span class="rarity-tag r-CELESTIAL">천상 2%</span> 인광의 쌍검 (부활+2·50층 출발!)<br/>
-                <span class="rarity-tag r-SSR">전설 8%</span> 전설 전기날개 (20층 출발!)<br/>
-                <span class="rarity-tag r-SSR">전설 8%</span> 고양이 머리카락 (부활+2·골드+25%)<br/>
-                <span class="rarity-tag r-R">희귀 22%</span> 고양이 눈 (부활+1)<br/>
-                <span class="rarity-tag r-R">희귀 22%</span> 고양이 장식 (시간 15% 완화)<br/>
-                <span class="rarity-tag r-N">기본 36%</span> 여자 입 기본 (골드+10%)
+                <span class="rarity-tag r-CELESTIAL">천상 2%</span> 천상 냥냥젤리 (공격+16·100층 출발)<br/>
+                <span class="rarity-tag r-CELESTIAL">천상 2%</span> 인광의 쌍검 (공격+15·50층 출발)<br/>
+                <span class="rarity-tag r-SSR">전설 8%</span> 전설 전기날개 (공격+11·20층 출발)<br/>
+                <span class="rarity-tag r-SSR">전설 8%</span> 고양이 머리카락 (공격+11·골드+25%)<br/>
+                <span class="rarity-tag r-R">희귀 22%</span> 고양이 눈 (치명타+22%·레이저)<br/>
+                <span class="rarity-tag r-R">희귀 22%</span> 고양이 장식 (보스시간+15%)<br/>
+                <span class="rarity-tag r-N">기본 36%</span> 여자 입 기본 (공격+5·골드+10%)
               </div>
-              <div style="font-size:11px; color:#a37459; margin-top:5px;">중복 아이템은 <strong>+1 강화!</strong> (최대 +5 · 골드+8%·완화+4%·+2/+4 부활+1)</div>
+              <div style="font-size:11px; color:#6d28d9; font-weight:800; margin-top:5px;">중복 카드는 <strong>여분 카드</strong>로 적립! (강화·합성에 사용)</div>
               <div class="gacha-btns">
                 <button class="gacha-pull-btn" id="pullItem1Btn" type="button">1회 뽑기<br/>🪙 80G</button>
                 <button class="gacha-pull-btn ten" id="pullItem10Btn" type="button">10회 뽑기<br/>🪙 720G</button>
@@ -1172,11 +1337,75 @@
             </div>
           </div>
 
-          <div class="shop-panel hidden" id="tabBag">
-            <div id="bagContents"></div>
+          <div class="shop-panel hidden" id="tabSkin">
+            <div class="gacha-box" style="margin-bottom:8px;">
+              <div style="font-size:13.5px; font-weight:900; color:#4f2f21;">🐾 가족 펫 뽑기 (골드·시간 버프)</div>
+              <div style="font-size:11px; font-weight:700; color:#8c5f44; margin-top:3px; line-height:1.45;">
+                <span class="rarity-tag r-SSR">SSR</span> 아리 · <span class="rarity-tag r-SR">SR</span> 블루·모모 · <span class="rarity-tag r-R">R</span> 미니 브라운
+              </div>
+              <div class="gacha-btns">
+                <button class="gacha-pull-btn" id="pullPet1Btn" type="button">1회<br/>🪙 90G</button>
+                <button class="gacha-pull-btn ten" id="pullPet10Btn" type="button">5회<br/>🪙 400G</button>
+              </div>
+            </div>
+            <div class="gacha-box">
+              <div style="font-size:13.5px; font-weight:900; color:#4f2f21;">🎨 스킨 뽑기 (계단·버튼·코스튬)</div>
+              <div style="font-size:11px; font-weight:700; color:#8c5f44; margin-top:3px; line-height:1.45;">
+                고양이·도마뱀·무지개 계단 · 버튼 7종 · 수영복 코스튬! (중복 +35G)
+              </div>
+              <div class="gacha-btns">
+                <button class="gacha-pull-btn" id="pullSkin1Btn" type="button">1회<br/>🪙 70G</button>
+                <button class="gacha-pull-btn ten" id="pullSkin10Btn" type="button">10회<br/>🪙 630G</button>
+              </div>
+            </div>
           </div>
 
           <button class="secondary-btn" id="closeShopBtn" type="button" style="margin-top:8px;">닫기</button>
+        </div>
+      </div>
+
+      <!-- Character Select & Enhance Modal -->
+      <div class="overlay hidden" id="charOverlay">
+        <div class="card" style="max-width:360px; padding:18px 16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <h2 class="title-logo" style="font-size:24px; margin:0;">👥 캐릭터 선택·강화</h2>
+            <span style="font-size:11px; font-weight:800; color:#6d28d9;">여분 1장 = 🔨 강화</span>
+          </div>
+          <div class="scroll-list" id="charListContainer"></div>
+          <button class="secondary-btn" id="closeCharBtn" type="button" style="margin-top:6px;">닫기</button>
+        </div>
+      </div>
+
+      <!-- Unified Bag & Customize Modal -->
+      <div class="overlay hidden" id="bagOverlay">
+        <div class="card" style="max-width:360px; padding:18px 16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h2 class="title-logo" style="font-size:24px; margin:0;">🎒 내 가방 · 꾸미기</h2>
+            <span style="font-size:11px; font-weight:800; color:#8c5f44;">터치해서 장착/강화</span>
+          </div>
+          <div class="bag-filter-row" id="bagFilterRow">
+            <button class="bag-filter-btn active" data-bcat="item" type="button">🎁 아이템</button>
+            <button class="bag-filter-btn" data-bcat="pet" type="button">🐾 펫</button>
+            <button class="bag-filter-btn" data-bcat="stair" type="button">🪜 계단</button>
+            <button class="bag-filter-btn" data-bcat="btn" type="button">🎮 버튼</button>
+            <button class="bag-filter-btn" data-bcat="cos" type="button">👕 의상</button>
+          </div>
+          <div class="scroll-list" id="bagContents"></div>
+          <button class="secondary-btn" id="closeBagBtn" type="button" style="margin-top:6px;">닫기</button>
+        </div>
+      </div>
+
+      <!-- Synthesis (합성) Modal -->
+      <div class="overlay hidden" id="synthOverlay">
+        <div class="card" style="max-width:360px; padding:18px 16px;">
+          <h2 class="title-logo" style="font-size:25px; margin-bottom:2px;">⚗️ 카드 합성소</h2>
+          <p class="subtitle" style="margin-bottom:8px; font-size:11.5px;">같은 등급 <strong>여분 카드 3장</strong> → 상위 등급 1장 확정!<br/><span style="color:#1b8a4b;">(보유 기본 1장은 안전 보호돼요)</span></p>
+          <div class="shop-tabs" style="margin-bottom:10px;">
+            <button class="shop-tab active" data-stab="char" type="button">👥 캐릭터 합성</button>
+            <button class="shop-tab" data-stab="item" type="button">🎁 아이템 합성</button>
+          </div>
+          <div class="scroll-list" id="synthContents"></div>
+          <button class="secondary-btn" id="closeSynthBtn" type="button" style="margin-top:6px;">닫기</button>
         </div>
       </div>
 
@@ -1208,6 +1437,7 @@
 
       // DOM elements
       const timerFill = document.getElementById('timerFill');
+      const timerText = document.getElementById('timerText');
       const scoreValue = document.getElementById('scoreValue');
       const bestBadge = document.getElementById('bestBadge');
       const speedBadge = document.getElementById('speedBadge');
@@ -1266,11 +1496,30 @@
       const shopOverlay = document.getElementById('shopOverlay');
       const shopGoldBadge = document.getElementById('shopGoldBadge');
       const closeShopBtn = document.getElementById('closeShopBtn');
-      const shopTabs = Array.from(document.querySelectorAll('.shop-tab'));
+      const shopTabs = Array.from(document.querySelectorAll('#shopOverlay .shop-tab'));
       const tabChar = document.getElementById('tabChar');
       const tabItem = document.getElementById('tabItem');
       const tabSkin = document.getElementById('tabSkin');
-      const tabBag = document.getElementById('tabBag');
+      const openCharBtn = document.getElementById('openCharBtn');
+      const openSynthBtn = document.getElementById('openSynthBtn');
+      const openBagBtn = document.getElementById('openBagBtn');
+      const charOverlay = document.getElementById('charOverlay');
+      const charListContainer = document.getElementById('charListContainer');
+      const closeCharBtn = document.getElementById('closeCharBtn');
+      const bagOverlay = document.getElementById('bagOverlay');
+      const closeBagBtn = document.getElementById('closeBagBtn');
+      const bagFilterBtns = Array.from(document.querySelectorAll('.bag-filter-btn'));
+      const synthOverlay = document.getElementById('synthOverlay');
+      const synthContents = document.getElementById('synthContents');
+      const closeSynthBtn = document.getElementById('closeSynthBtn');
+      const synthTabs = Array.from(document.querySelectorAll('#synthOverlay .shop-tab'));
+      const homeCharEmoji = document.getElementById('homeCharEmoji');
+      const homeCharTitle = document.getElementById('homeCharTitle');
+      const homeCharStats = document.getElementById('homeCharStats');
+      const homeItemPill = document.getElementById('homeItemPill');
+      const homePetPill = document.getElementById('homePetPill');
+      let currentBagCat = 'item';
+      let currentSynthTab = 'char';
       const pullSkin1Btn = document.getElementById('pullSkin1Btn');
       const pullSkin10Btn = document.getElementById('pullSkin10Btn');
       const pullPet1Btn = document.getElementById('pullPet1Btn');
@@ -1294,7 +1543,8 @@
       const STORAGE_ACTIVE_USER = 'infinite_stairs_active_user_v2';
 
       const CHAR_META = {
-        jio:    { name: '지오',       emoji: '🧒', rarity: 'SSR',       atk: 24, crit: 0.25, ult: 5, revives: 3, goldBonus: 0.30, desc: '공격 24(최강!) · 치명타 25% · 필살기 5회 · 부활 3회 · 골드 +30%' },
+        superjio: { name: '슈퍼지오', emoji: '🦸', rarity: 'CELESTIAL', atk: 36, crit: 0.35, ult: 7, revives: 5, goldBonus: 0.50, desc: '1.5배 거대 최강! 공격 36 · 치명타 35% · 필살기 7회 · 부활 5회 · 골드 +50%' },
+        jio:      { name: '지오',     emoji: '🧒', rarity: 'SSR',       atk: 24, crit: 0.25, ult: 5, revives: 3, goldBonus: 0.30, desc: '공격 24 · 치명타 25% · 필살기 5회 · 부활 3회 · 골드 +30%' },
         cats:   { name: '냥냥이들',   emoji: '🐾', rarity: 'SR',        atk: 14, crit: 0.12, ult: 0, revives: 0, goldBonus: 0.15, desc: '공격 14 · 3마리 동시 벽타기 연타' },
         brown:  { name: '브라운',     emoji: '🦎', rarity: 'SR',        atk: 14, crit: 0.14, ult: 0, revives: 0, goldBonus: 0.15, desc: '공격 14 · 연속 방향전환 벽타기' },
         hyojae: { name: '효재누나',   emoji: '👧', rarity: 'R',         atk: 12, crit: 0.08, ult: 2, revives: 0, goldBonus: 0.15, desc: '공격 12 · 필살기 2회 · 골드 +15%' },
@@ -1372,6 +1622,8 @@
         if (!u.eqCostume) u.eqCostume = 'none';
         if (!Array.isArray(u.ownedPets)) u.ownedPets = ['corgi'];
         if (!u.eqPet) u.eqPet = 'corgi';
+        if (!u.charSpares || typeof u.charSpares !== 'object') u.charSpares = {};
+        if (!u.itemSpares || typeof u.itemSpares !== 'object') u.itemSpares = {};
       }
 
       function applyButtonSkin() {
@@ -1445,7 +1697,7 @@
           equippedItem: cloudUser.equippedItem || null,
           charEnh: cloudUser.charEnh && typeof cloudUser.charEnh === 'object' ? cloudUser.charEnh : {},
           itemEnh: cloudUser.itemEnh && typeof cloudUser.itemEnh === 'object' ? cloudUser.itemEnh : {},
-          // Preserve local skins & pets when the Sheet schema doesn't store them yet
+          // Sync skins, pets & spare cards from Google Sheets (with seamless fallback to local if old row)
           ownedStairs: Array.isArray(cloudUser.ownedStairs) ? cloudUser.ownedStairs : (Array.isArray(localBase.ownedStairs) ? localBase.ownedStairs : ['basic']),
           eqStair: cloudUser.eqStair || localBase.eqStair || 'basic',
           ownedBtns: Array.isArray(cloudUser.ownedBtns) ? cloudUser.ownedBtns : (Array.isArray(localBase.ownedBtns) ? localBase.ownedBtns : ['basic']),
@@ -1454,6 +1706,8 @@
           eqCostume: cloudUser.eqCostume || localBase.eqCostume || 'none',
           ownedPets: Array.isArray(cloudUser.ownedPets) ? cloudUser.ownedPets : (Array.isArray(localBase.ownedPets) ? localBase.ownedPets : ['corgi']),
           eqPet: cloudUser.eqPet || localBase.eqPet || 'corgi',
+          charSpares: (cloudUser.charSpares && typeof cloudUser.charSpares === 'object') ? cloudUser.charSpares : ((localBase.charSpares && typeof localBase.charSpares === 'object') ? localBase.charSpares : {}),
+          itemSpares: (cloudUser.itemSpares && typeof cloudUser.itemSpares === 'object') ? cloudUser.itemSpares : ((localBase.itemSpares && typeof localBase.itemSpares === 'object') ? localBase.itemSpares : {}),
           best: Number(cloudUser.best) || 0,
           isGuest: false,
         };
@@ -1527,6 +1781,16 @@
               charEnh: activeUser.charEnh || {},
               itemEnh: activeUser.itemEnh || {},
               best: activeUser.best,
+              ownedStairs: activeUser.ownedStairs || ['basic'],
+              eqStair: activeUser.eqStair || 'basic',
+              ownedBtns: activeUser.ownedBtns || ['basic'],
+              eqBtn: activeUser.eqBtn || 'basic',
+              ownedCostumes: activeUser.ownedCostumes || ['none'],
+              eqCostume: activeUser.eqCostume || 'none',
+              ownedPets: activeUser.ownedPets || ['corgi'],
+              eqPet: activeUser.eqPet || 'corgi',
+              charSpares: activeUser.charSpares || {},
+              itemSpares: activeUser.itemSpares || {},
             }),
           }).catch(() => {});
         }
@@ -1570,7 +1834,7 @@
         const cm = CHAR_META[selectedChar] || CHAR_META.mom;
         const ib = getEquippedItemBonus();
         const cEnh = getCharEnh(selectedChar);
-        const charPerEnh = selectedChar === 'jio' ? 4 : 2.5;
+        const charPerEnh = selectedChar === 'superjio' ? 6 : (selectedChar === 'jio' ? 4 : 2.5);
         return Math.round((cm.atk || 10) + cEnh * charPerEnh + (ib.atk || 0));
       }
 
@@ -1626,19 +1890,30 @@
           equippedInfo.textContent = '장착 아이템: 없음 (뽑기 상점에서 뽑아 보세요!)';
         }
         nickInput.value = activeUser.name;
+        // Update streamlined Home Loadout Card
+        const cm = CHAR_META[selectedChar] || CHAR_META.mom;
+        const cEnh = getCharEnh(selectedChar);
+        const atk = getActiveAttackPower();
+        if (homeCharEmoji) homeCharEmoji.textContent = cm.emoji;
+        if (homeCharTitle) homeCharTitle.innerHTML = `${cm.name}${cEnh > 0 ? ` <span style="color:#1b8a4b;">+${cEnh}</span>` : ''} <span class="rarity-tag r-${cm.rarity}">${cm.rarity}</span>`;
+        if (homeCharStats) homeCharStats.textContent = `⚔️ 공격력 ${atk} · 💖 부활 ${getActiveMaxRevives()} · 최고 ${Math.max(bestScore, activeUser.best || 0)}층`;
+        if (homeItemPill) homeItemPill.textContent = ib.meta ? `🎁 ${ib.meta.emoji} ${ib.meta.name}${ib.enh > 0 ? ` +${ib.enh}` : ''}` : '🎁 아이템: 없음';
+        const pm = (activeUser.eqPet && PET_META[activeUser.eqPet]) ? PET_META[activeUser.eqPet] : PET_META.corgi;
+        if (homePetPill) homePetPill.textContent = `🐾 펫: ${pm.name}`;
         syncCharChips();
       }
 
       function rollCharId() {
         const r = Math.random();
-        if (r < 0.02) return 'bigdad'; // CELESTIAL 2% (초희귀!)
-        if (r < 0.07) return 'jio'; // SSR 5%
-        if (r < 0.25) return Math.random() < 0.5 ? 'cats' : 'brown'; // SR 18%
+        if (r < 0.005) return 'superjio'; // CELESTIAL 0.5% (초희귀 슈퍼지오!)
+        if (r < 0.025) return 'bigdad'; // CELESTIAL 2.0%
+        if (r < 0.075) return 'jio'; // SSR 5.0%
+        if (r < 0.255) return Math.random() < 0.5 ? 'cats' : 'brown'; // SR 18.0%
         if (r < 0.58) {
           const arr = ['hyojae', 'dogyun', 'junwoo', 'dongjun'];
-          return arr[Math.floor(Math.random() * arr.length)]; // R 33%
+          return arr[Math.floor(Math.random() * arr.length)]; // R 32.5%
         }
-        return Math.random() < 0.5 ? 'mom' : 'dad'; // N 42%
+        return Math.random() < 0.5 ? 'mom' : 'dad'; // N 42.0%
       }
 
       function rollItemId() {
@@ -1665,55 +1940,39 @@
         let refund = 0;
         const results = [];
 
+        ensureUserSkinFields(activeUser);
         for (let i = 0; i < count; i++) {
           if (kind === 'char') {
             const id = rollCharId();
             const m = CHAR_META[id];
-            if (!activeUser.charEnh || typeof activeUser.charEnh !== 'object') activeUser.charEnh = {};
             const isDup = activeUser.ownedChars.includes(id);
             let enhTag = '';
-            let refundAmt = 0;
             if (!isDup) {
               activeUser.ownedChars.push(id);
             } else {
-              const curEnh = getCharEnh(id);
-              if (curEnh < 5) {
-                activeUser.charEnh[id] = curEnh + 1;
-                enhTag = `+${curEnh + 1} 강화!`;
-              } else {
-                refund += 80;
-                refundAmt = 80;
-              }
+              activeUser.charSpares[id] = (Number(activeUser.charSpares[id]) || 0) + 1;
+              enhTag = `여분 +1 (총 ${activeUser.charSpares[id]})`;
             }
-            results.push({ emoji: m.emoji, name: m.name, rarity: m.rarity, isDup, refundAmt, enhTag });
+            results.push({ emoji: m.emoji, name: m.name, rarity: m.rarity, isDup, refundAmt: 0, enhTag });
           } else {
             const id = rollItemId();
             const m = ITEM_META[id];
-            if (!activeUser.itemEnh || typeof activeUser.itemEnh !== 'object') activeUser.itemEnh = {};
             const isDup = activeUser.ownedItems.includes(id);
             let enhTag = '';
-            let refundAmt = 0;
             if (!isDup) {
               activeUser.ownedItems.push(id);
               if (!activeUser.equippedItem) activeUser.equippedItem = id;
             } else {
-              const curEnh = getItemEnh(id);
-              if (curEnh < 5) {
-                activeUser.itemEnh[id] = curEnh + 1;
-                enhTag = `+${curEnh + 1} 강화!`;
-              } else {
-                refund += 60;
-                refundAmt = 60;
-              }
+              activeUser.itemSpares[id] = (Number(activeUser.itemSpares[id]) || 0) + 1;
+              enhTag = `여분 +1 (총 ${activeUser.itemSpares[id]})`;
             }
-            results.push({ emoji: m.emoji, name: m.name, rarity: m.rarity, isDup, refundAmt, enhTag });
+            results.push({ emoji: m.emoji, name: m.name, rarity: m.rarity, isDup, refundAmt: 0, enhTag });
           }
         }
-        activeUser.gold += refund;
         persistActiveUser();
         playMilestoneSound();
 
-        pullRefundNote.textContent = refund > 0 ? `중복 보상 +${refund}G 자동 지급!` : '새 친구/아이템을 획득했어요!';
+        pullRefundNote.textContent = '중복 카드는 여분으로 쌓였어요! (강화 또는 ⚗️ 합성 가능)';
         pullGrid.innerHTML = results.map((r) => `
           <div class="pull-card ${r.rarity}">
             <div style="font-size:24px;">${r.emoji}</div>
@@ -1828,94 +2087,150 @@
         renderBag();
       }
 
-      function renderBag() {
+      function enhanceCharacter(id) {
         if (!activeUser) return;
-        let html = '<div style="font-size:12px; font-weight:900; color:#5c361e; margin:2px 0 6px;">내 아이템 (터치해서 장착/해제)</div>';
-        if (activeUser.ownedItems.length === 0) {
-          html += '<div style="font-size:11.5px; color:#9c7056; margin-bottom:10px;">아직 아이템이 없어요. 지오 아이템을 뽑아 보세요!</div>';
-        } else {
-          html += activeUser.ownedItems.map((id) => {
-            const m = ITEM_META[id];
-            if (!m) return '';
-            const eq = activeUser.equippedItem === id;
-            const ienh = getItemEnh(id);
-            const iEnhDesc = ienh > 0 ? ` · 강화+${ienh}: 골드+${ienh * 8}%${Math.floor(ienh / 2) > 0 ? `, 부활+${Math.floor(ienh / 2)}` : ''}${m.timerSlow > 0 ? `, 완화+${ienh * 4}%` : ''}` : '';
+        ensureUserSkinFields(activeUser);
+        const sp = Number(activeUser.charSpares[id] || 0);
+        const curEnh = getCharEnh(id);
+        if (sp < 1 || curEnh >= 5) return;
+        activeUser.charSpares[id] = sp - 1;
+        activeUser.charEnh[id] = curEnh + 1;
+        ensureAudio();
+        playMilestoneSound();
+        persistActiveUser();
+        renderCharModal();
+      }
+
+      function enhanceItem(id) {
+        if (!activeUser) return;
+        ensureUserSkinFields(activeUser);
+        const sp = Number(activeUser.itemSpares[id] || 0);
+        const curEnh = getItemEnh(id);
+        if (sp < 1 || curEnh >= 5) return;
+        activeUser.itemSpares[id] = sp - 1;
+        activeUser.itemEnh[id] = curEnh + 1;
+        ensureAudio();
+        playMilestoneSound();
+        persistActiveUser();
+        renderBag();
+      }
+
+      function renderCharModal() {
+        if (!activeUser || !charListContainer) return;
+        ensureUserSkinFields(activeUser);
+        const order = ['superjio', 'jio', 'bigdad', 'cats', 'brown', 'hyojae', 'dogyun', 'junwoo', 'dongjun', 'mom', 'dad'];
+        charListContainer.innerHTML = order.map((id) => {
+          const m = CHAR_META[id];
+          if (!m) return '';
+          const isOwned = activeUser.ownedChars.includes(id);
+          const isSel = selectedChar === id;
+          const enh = getCharEnh(id);
+          const sp = Number(activeUser.charSpares[id] || 0);
+          const canEnh = isOwned && sp >= 1 && enh < 5;
+          return `<div class="bag-item${isSel ? ' equipped' : ''}" style="${!isOwned ? 'opacity:0.65;' : ''}">
+            <span style="font-size:22px;">${isOwned ? m.emoji : '🔒'}</span>
+            <div class="bag-item-info">
+              <div>${m.name}${enh > 0 ? ` <span style="color:#1b8a4b;">+${enh}</span>` : ''} <span class="rarity-tag r-${m.rarity}">${m.rarity}</span>${sp > 0 ? `<span class="spare-pill">여분 ×${sp}</span>` : ''}</div>
+              <div class="bag-item-desc">${m.desc}</div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:4px; align-items:flex-end;">
+              ${isOwned
+                ? `<button class="equip-btn${isSel ? ' on' : ''}" data-selchar="${id}" type="button">${isSel ? '출전중' : '선택'}</button>`
+                : `<button class="equip-btn" data-lockchar="${id}" type="button" style="background:#ffe999; color:#6b4300;">뽑기</button>`}
+              ${canEnh ? `<button class="enh-btn" data-enhchar="${id}" type="button">🔨 강화</button>` : ''}
+            </div>
+          </div>`;
+        }).join('');
+
+        charListContainer.querySelectorAll('[data-selchar]').forEach((b) => {
+          b.addEventListener('click', () => {
+            selectedChar = b.dataset.selchar;
+            saveChar(selectedChar);
+            updateAccountUi();
+            renderCharModal();
+            ensureAudio();
+            playStepSound(false, 5);
+          });
+        });
+        charListContainer.querySelectorAll('[data-lockchar]').forEach((b) => {
+          b.addEventListener('click', () => {
+            charOverlay.classList.add('hidden');
+            openShopModal('char');
+          });
+        });
+        charListContainer.querySelectorAll('[data-enhchar]').forEach((b) => {
+          b.addEventListener('click', () => enhanceCharacter(b.dataset.enhchar));
+        });
+      }
+
+      function renderBag() {
+        if (!activeUser || !bagContents) return;
+        ensureUserSkinFields(activeUser);
+        let html = '';
+        if (currentBagCat === 'item') {
+          if (activeUser.ownedItems.length === 0) {
+            html = '<div style="font-size:12px; color:#9c7056; padding:18px 6px;">아직 아이템이 없어요! 뽑기 상점에서 지오 아이템을 뽑아 보세요.</div>';
+          } else {
+            html = activeUser.ownedItems.map((id) => {
+              const m = ITEM_META[id]; if (!m) return '';
+              const eq = activeUser.equippedItem === id;
+              const ienh = getItemEnh(id);
+              const sp = Number(activeUser.itemSpares[id] || 0);
+              const canEnh = sp >= 1 && ienh < 5;
+              return `<div class="bag-item${eq ? ' equipped' : ''}">
+                <span style="font-size:21px;">${m.emoji}</span>
+                <div class="bag-item-info">
+                  <div>${m.name}${ienh > 0 ? ` <span style="color:#1b8a4b;">+${ienh}</span>` : ''} <span class="rarity-tag r-${m.rarity}">${m.rarity}</span>${sp > 0 ? `<span class="spare-pill">여분 ×${sp}</span>` : ''}</div>
+                  <div class="bag-item-desc">${m.desc}</div>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:4px; align-items:flex-end;">
+                  <button class="equip-btn${eq ? ' on' : ''}" data-equip="${id}" type="button">${eq ? '장착중' : '장착'}</button>
+                  ${canEnh ? `<button class="enh-btn" data-enhitem="${id}" type="button">🔨 강화</button>` : ''}
+                </div>
+              </div>`;
+            }).join('');
+          }
+        } else if (currentBagCat === 'pet') {
+          html = activeUser.ownedPets.map((id) => {
+            const m = PET_META[id]; if (!m) return '';
+            const eq = activeUser.eqPet === id;
             return `<div class="bag-item${eq ? ' equipped' : ''}">
               <span style="font-size:20px;">${m.emoji}</span>
-              <div class="bag-item-info">
-                <div>${m.name}${ienh > 0 ? ` <span style="color:#1b8a4b;">+${ienh}</span>` : ''} <span class="rarity-tag r-${m.rarity}">${m.rarity}</span></div>
-                <div class="bag-item-desc">${m.desc}${iEnhDesc}</div>
-              </div>
-              <button class="equip-btn${eq ? ' on' : ''}" data-equip="${id}" type="button">${eq ? '장착중' : '장착'}</button>
+              <div class="bag-item-info"><div>${m.name} <span class="rarity-tag r-${m.rarity}">${m.rarity}</span></div><div class="bag-item-desc">${m.desc}</div></div>
+              <button class="equip-btn${eq ? ' on' : ''}" data-eqpet="${id}" type="button">${eq ? '동행중' : '선택'}</button>
+            </div>`;
+          }).join('');
+        } else if (currentBagCat === 'stair') {
+          html = activeUser.ownedStairs.map((id) => {
+            const m = STAIR_SKINS[id]; if (!m) return '';
+            const eq = activeUser.eqStair === id;
+            return `<div class="bag-item${eq ? ' equipped' : ''}">
+              <span style="font-size:19px;">${m.emoji}</span>
+              <div class="bag-item-info"><div>${m.name} <span class="rarity-tag r-${m.rarity}">${m.rarity}</span></div></div>
+              <button class="equip-btn${eq ? ' on' : ''}" data-eqstair="${id}" type="button">${eq ? '사용중' : '장착'}</button>
+            </div>`;
+          }).join('');
+        } else if (currentBagCat === 'btn') {
+          html = activeUser.ownedBtns.map((id) => {
+            const m = BTN_SKINS[id]; if (!m) return '';
+            const eq = activeUser.eqBtn === id;
+            return `<div class="bag-item${eq ? ' equipped' : ''}">
+              <span style="font-size:19px;">${m.emoji}</span>
+              <div class="bag-item-info"><div>${m.name} <span class="rarity-tag r-${m.rarity}">${m.rarity}</span></div></div>
+              <button class="equip-btn${eq ? ' on' : ''}" data-eqbtn="${id}" type="button">${eq ? '사용중' : '장착'}</button>
+            </div>`;
+          }).join('');
+        } else {
+          html = activeUser.ownedCostumes.map((id) => {
+            const m = COSTUME_SKINS[id]; if (!m) return '';
+            const eq = activeUser.eqCostume === id;
+            return `<div class="bag-item${eq ? ' equipped' : ''}">
+              <span style="font-size:19px;">${m.emoji}</span>
+              <div class="bag-item-info"><div>${m.name} <span class="rarity-tag r-${m.rarity}">${m.rarity}</span></div></div>
+              <button class="equip-btn${eq ? ' on' : ''}" data-eqcos="${id}" type="button">${eq ? '착용중' : '입기'}</button>
             </div>`;
           }).join('');
         }
-
-        html += '<div style="font-size:12px; font-weight:900; color:#5c361e; margin:10px 0 6px;">보유 캐릭터</div>';
-        html += activeUser.ownedChars.map((id) => {
-          const m = CHAR_META[id];
-          if (!m) return '';
-          const isSel = selectedChar === id;
-          const enh = getCharEnh(id);
-          const enhDesc = enh > 0 ? ` · 강화 보너스: 부활+${enh}, 골드+${enh * 10}%` : '';
-          return `<div class="bag-item${isSel ? ' equipped' : ''}">
-            <span style="font-size:20px;">${m.emoji}</span>
-            <div class="bag-item-info">
-              <div>${m.name}${enh > 0 ? ` <span style="color:#1b8a4b;">+${enh}</span>` : ''} <span class="rarity-tag r-${m.rarity}">${m.rarity}</span></div>
-              <div class="bag-item-desc">${m.desc}${enhDesc}</div>
-            </div>
-            <button class="equip-btn${isSel ? ' on' : ''}" data-selchar="${id}" type="button">${isSel ? '출전중' : '선택'}</button>
-          </div>`;
-        }).join('');
-
-        ensureUserSkinFields(activeUser);
-        // Pets
-        html += '<div class="bag-sec-title">🐾 보유 펫 (골드·시간 버프)</div>';
-        html += activeUser.ownedPets.map((id) => {
-          const m = PET_META[id]; if (!m) return '';
-          const eq = activeUser.eqPet === id;
-          return `<div class="bag-item${eq ? ' equipped' : ''}">
-            <span style="font-size:19px;">${m.emoji}</span>
-            <div class="bag-item-info"><div>${m.name} <span class="rarity-tag r-${m.rarity}">${m.rarity}</span></div><div class="bag-item-desc">${m.desc}</div></div>
-            <button class="equip-btn${eq ? ' on' : ''}" data-eqpet="${id}" type="button">${eq ? '동행중' : '선택'}</button>
-          </div>`;
-        }).join('');
-
-        // Stair skins
-        html += '<div class="bag-sec-title">🪜 계단 스킨</div>';
-        html += activeUser.ownedStairs.map((id) => {
-          const m = STAIR_SKINS[id]; if (!m) return '';
-          const eq = activeUser.eqStair === id;
-          return `<div class="bag-item${eq ? ' equipped' : ''}">
-            <span style="font-size:18px;">${m.emoji}</span>
-            <div class="bag-item-info"><div>${m.name} <span class="rarity-tag r-${m.rarity}">${m.rarity}</span></div></div>
-            <button class="equip-btn${eq ? ' on' : ''}" data-eqstair="${id}" type="button">${eq ? '사용중' : '장착'}</button>
-          </div>`;
-        }).join('');
-
-        // Button skins
-        html += '<div class="bag-sec-title">🎮 버튼 스킨</div>';
-        html += activeUser.ownedBtns.map((id) => {
-          const m = BTN_SKINS[id]; if (!m) return '';
-          const eq = activeUser.eqBtn === id;
-          return `<div class="bag-item${eq ? ' equipped' : ''}">
-            <span style="font-size:18px;">${m.emoji}</span>
-            <div class="bag-item-info"><div>${m.name} <span class="rarity-tag r-${m.rarity}">${m.rarity}</span></div></div>
-            <button class="equip-btn${eq ? ' on' : ''}" data-eqbtn="${id}" type="button">${eq ? '사용중' : '장착'}</button>
-          </div>`;
-        }).join('');
-
-        // Costumes
-        html += '<div class="bag-sec-title">👕 사람 코스튬 스킨</div>';
-        html += activeUser.ownedCostumes.map((id) => {
-          const m = COSTUME_SKINS[id]; if (!m) return '';
-          const eq = activeUser.eqCostume === id;
-          return `<div class="bag-item${eq ? ' equipped' : ''}">
-            <span style="font-size:18px;">${m.emoji}</span>
-            <div class="bag-item-info"><div>${m.name} <span class="rarity-tag r-${m.rarity}">${m.rarity}</span></div></div>
-            <button class="equip-btn${eq ? ' on' : ''}" data-eqcos="${id}" type="button">${eq ? '착용중' : '입기'}</button>
-          </div>`;
-        }).join('');
 
         bagContents.innerHTML = html;
         bagContents.querySelectorAll('[data-equip]').forEach((btn) => {
@@ -1926,18 +2241,116 @@
             renderBag();
           });
         });
+        bagContents.querySelectorAll('[data-enhitem]').forEach((b) => b.addEventListener('click', () => enhanceItem(b.dataset.enhitem)));
         bagContents.querySelectorAll('[data-eqpet]').forEach((b) => b.addEventListener('click', () => { activeUser.eqPet = b.dataset.eqpet; persistActiveUser(); renderBag(); }));
         bagContents.querySelectorAll('[data-eqstair]').forEach((b) => b.addEventListener('click', () => { activeUser.eqStair = b.dataset.eqstair; persistActiveUser(); renderBag(); }));
         bagContents.querySelectorAll('[data-eqbtn]').forEach((b) => b.addEventListener('click', () => { activeUser.eqBtn = b.dataset.eqbtn; applyButtonSkin(); persistActiveUser(); renderBag(); }));
         bagContents.querySelectorAll('[data-eqcos]').forEach((b) => b.addEventListener('click', () => { activeUser.eqCostume = b.dataset.eqcos; persistActiveUser(); renderBag(); }));
-        bagContents.querySelectorAll('[data-selchar]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const id = btn.dataset.selchar;
-            selectedChar = id;
-            saveChar(id);
-            updateAccountUi();
-            renderBag();
-          });
+      }
+
+      function getSparesInTier(kind, rarity) {
+        ensureUserSkinFields(activeUser);
+        const meta = kind === 'char' ? CHAR_META : ITEM_META;
+        const sparesObj = kind === 'char' ? activeUser.charSpares : activeUser.itemSpares;
+        let total = 0;
+        const list = [];
+        Object.keys(meta).forEach((id) => {
+          if (meta[id].rarity === rarity) {
+            const c = Number(sparesObj[id] || 0);
+            if (c > 0) {
+              total += c;
+              list.push({ id, name: meta[id].name, count: c });
+            }
+          }
+        });
+        return { total, list };
+      }
+
+      function doSynthesize(kind, fromR, toR) {
+        if (!activeUser) return;
+        const info = getSparesInTier(kind, fromR);
+        if (info.total < 3) return;
+        const sparesObj = kind === 'char' ? activeUser.charSpares : activeUser.itemSpares;
+        const meta = kind === 'char' ? CHAR_META : ITEM_META;
+        const ownedArr = kind === 'char' ? activeUser.ownedChars : activeUser.ownedItems;
+
+        // Consume exactly 3 spare cards (never touches base owned copy!)
+        let need = 3;
+        info.list.sort((a, b) => b.count - a.count);
+        for (const item of info.list) {
+          if (need <= 0) break;
+          const take = Math.min(need, item.count);
+          sparesObj[item.id] = Math.max(0, (Number(sparesObj[item.id]) || 0) - take);
+          need -= take;
+        }
+
+        // Roll guaranteed target rarity reward!
+        const pool = Object.keys(meta).filter((id) => meta[id].rarity === toR);
+        let pickedId = pool[Math.floor(Math.random() * pool.length)];
+        if (kind === 'char' && toR === 'CELESTIAL' && pool.includes('superjio') && pool.includes('bigdad')) {
+          pickedId = Math.random() < 0.30 ? 'superjio' : 'bigdad';
+        }
+        const m = meta[pickedId];
+        const isDup = ownedArr.includes(pickedId);
+        let tag = '<span style="color:#e24360; font-size:10px;">NEW!</span>';
+        if (!isDup) {
+          ownedArr.push(pickedId);
+          if (kind === 'item' && !activeUser.equippedItem) activeUser.equippedItem = pickedId;
+        } else {
+          sparesObj[pickedId] = (Number(sparesObj[pickedId]) || 0) + 1;
+          tag = `<span style="color:#6d28d9; font-size:10px;">여분 +1</span>`;
+        }
+
+        persistActiveUser();
+        ensureAudio();
+        playMilestoneSound();
+        renderSynthModal();
+
+        pullRefundNote.textContent = `⚗️ ${fromR} 여분 3장 합성 성공! ${toR} 확정 획득!`;
+        pullGrid.innerHTML = `
+          <div class="pull-card ${m.rarity}" style="grid-column: span 2;">
+            <div style="font-size:32px;">${m.emoji}</div>
+            <div style="font-size:15px;">${m.name}</div>
+            <div><span class="rarity-tag r-${m.rarity}">${m.rarity}</span> ${tag}</div>
+            <div style="font-size:11px; color:#7a533b; margin-top:3px;">${m.desc}</div>
+          </div>
+        `;
+        pullResultOverlay.classList.remove('hidden');
+      }
+
+      function renderSynthModal() {
+        if (!activeUser || !synthContents) return;
+        const recipes = currentSynthTab === 'char'
+          ? [
+              { from: 'N', to: 'R', label: 'N → R 확정', desc: '효재·도균·준우·동준 중 1명' },
+              { from: 'R', to: 'SR', label: 'R → SR 확정', desc: '냥냥이들 · 브라운 중 1명' },
+              { from: 'SR', to: 'SSR', label: 'SR → SSR 확정', desc: '🧒 지오 (최강!) 확정 획득' },
+              { from: 'SSR', to: 'CELESTIAL', label: 'SSR → 천상 확정', desc: '🦸 슈퍼지오 또는 🧔 큰아빠 확정!' },
+            ]
+          : [
+              { from: 'N', to: 'R', label: 'N → R 확정', desc: '고양이 눈 · 고양이 장식 중 1개' },
+              { from: 'R', to: 'SSR', label: 'R → 전설 확정', desc: '전설 전기날개 · 고양이 머리카락' },
+              { from: 'SSR', to: 'CELESTIAL', label: '전설 → 천상 확정', desc: '천상 냥냥젤리 · 인광의 쌍검!' },
+            ];
+
+        synthContents.innerHTML = recipes.map((r) => {
+          const info = getSparesInTier(currentSynthTab, r.from);
+          const ready = info.total >= 3;
+          const detail = info.list.length ? info.list.map((x) => `${x.name}×${x.count}`).join(', ') : '여분 카드 없음';
+          return `<div class="synth-card${ready ? ' ready' : ''}">
+            <div style="min-width:0; flex:1;">
+              <div style="font-size:13px; font-weight:900; color:#4f2f21;">
+                <span class="rarity-tag r-${r.from}">${r.from}</span> 3장 → <span class="rarity-tag r-${r.to}">${r.to === 'CELESTIAL' ? '천상' : r.to}</span>
+              </div>
+              <div style="font-size:11px; font-weight:700; color:#7a533b; margin-top:3px;">${r.desc}</div>
+              <div style="font-size:10.5px; color:#6d28d9; margin-top:2px;">보유 여분: <strong>${info.total} / 3</strong> (${detail})</div>
+            </div>
+            <button class="synth-go-btn" data-sfrom="${r.from}" data-sto="${r.to}" type="button" ${ready ? '' : 'disabled'}>⚗️ 합성</button>
+          </div>`;
+        }).join('');
+
+        synthContents.querySelectorAll('[data-sfrom]').forEach((b) => {
+          b.addEventListener('click', () => doSynthesize(currentSynthTab, b.dataset.sfrom, b.dataset.sto));
         });
       }
 
@@ -2236,13 +2649,14 @@
 
       // Stage & Boss Battle System!
       const BOSS_STAGES = [
-        { name: '대왕 당근 슬라임',   hp: 750,   timeLimit: 42, reward: 70,  type: 'slime',  color: '#ff8a3d' },
-        { name: '솜사탕 구름 괴물',   hp: 1350,  timeLimit: 40, reward: 110, type: 'cloud',  color: '#ff7eb6' },
-        { name: '선글라스 태양 보스', hp: 2250,  timeLimit: 38, reward: 160, type: 'sun',    color: '#ffb703' },
-        { name: '졸린 초승달 박쥐',   hp: 3500,  timeLimit: 36, reward: 220, type: 'bat',    color: '#a78bfa' },
-        { name: '오로라 해파리 킹',   hp: 5200,  timeLimit: 34, reward: 300, type: 'jelly',  color: '#34d399' },
-        { name: '왕눈이 외계 문어',   hp: 7600,  timeLimit: 32, reward: 400, type: 'ufo',    color: '#60a5fa' },
-        { name: '무지개 별님 드래곤', hp: 11000, timeLimit: 30, reward: 600, type: 'dragon', color: '#f472b6' },
+        { name: '대왕 당근 슬라임',   hp: 5500,   timeLimit: 95,  reward: 120,  type: 'slime',          color: '#ff8a3d' },
+        { name: '솜사탕 구름 괴물',   hp: 10500,  timeLimit: 95,  reward: 180,  type: 'cloud',          color: '#ff7eb6' },
+        { name: '선글라스 태양 보스', hp: 17500,  timeLimit: 95,  reward: 260,  type: 'sun',            color: '#ffb703' },
+        { name: '졸린 초승달 박쥐',   hp: 27000,  timeLimit: 95,  reward: 360,  type: 'bat',            color: '#a78bfa' },
+        { name: '오로라 해파리 킹',   hp: 40000,  timeLimit: 95,  reward: 480,  type: 'jelly',          color: '#34d399' },
+        { name: '왕눈이 외계 문어',   hp: 58000,  timeLimit: 95,  reward: 650,  type: 'ufo',            color: '#60a5fa' },
+        { name: '무지개 별님 드래곤', hp: 82000,  timeLimit: 100, reward: 900,  type: 'dragon',         color: '#f472b6' },
+        { name: '⚡ 번개용',          hp: 115000, timeLimit: 105, reward: 1500, type: 'thunder_dragon', color: '#fde047' },
       ];
       let currentStage = 1;
       let boss = {
@@ -2480,7 +2894,7 @@
         const def = BOSS_STAGES[idx];
         const scale = Math.pow(1.65, loop);
         const maxHp = Math.round(def.hp * scale);
-        const baseTime = Math.max(25, def.timeLimit - loop * 2);
+        const baseTime = Math.max(70, def.timeLimit - loop * 4);
         const timeMax = Math.round(baseTime * (1 + getActiveTimerSlow()));
         boss = {
           name: loop > 0 ? `${def.name} Lv.${loop + 1}` : def.name,
@@ -2616,8 +3030,9 @@
         timer = pct;
         timerFill.style.transform = `scaleX(${pct / 100})`;
         timerFill.classList.toggle('low', pct < 25 && state === 'playing' && startedMoving);
+        if (timerText) timerText.textContent = `⏱ ${Math.ceil(boss.timeLeft)}초`;
         const z = getZone();
-        zoneBadge.textContent = z.label;
+        zoneBadge.textContent = `STAGE ${currentStage} · ${z.label}`;
         const wallMode = isWallClimber(selectedChar);
         reviveBadge.style.display = (getActiveMaxRevives() > 0 || jioRevives > 0) ? 'inline-block' : 'none';
         reviveBadge.textContent = `💖 부활 ×${jioRevives}`;
@@ -2768,6 +3183,9 @@
           spawnSmashDebris(player.x, player.y - 20, true);
           jumpForwardStairs(100, `💥 초거대 스매시! +100층!`, '#ff9f43');
           fireBossAttack(1, false, 6.2, '💥 초거대 스매시');
+        } else if (selectedChar === 'superjio') {
+          jumpForwardStairs(100, `🌟 슈퍼지오 은하 필살기! +100층!`, '#ffe047');
+          fireBossAttack(1, false, 10.5, '🌟 슈퍼 은하빔');
         } else if (selectedChar === 'jio') {
           jumpForwardStairs(100, `⭐ 지오 초필살기! +100층!`, '#ffe047');
           fireBossAttack(1, false, 8.0, '⭐ 지오 필살빔');
@@ -2788,9 +3206,9 @@
         if (jioRevives > 0) {
           jioRevives -= 1;
           if (cause === 'timeout') {
-            boss.timeLeft = Math.min(boss.timeMax, boss.timeLeft + 10);
+            boss.timeLeft = Math.min(boss.timeMax, boss.timeLeft + 25);
             playMilestoneSound();
-            spawnFloatText(player.x, player.y - 84, `💖 부활! 보스시간 +10초! (남은 ${jioRevives})`, '#ff7eb6');
+            spawnFloatText(player.x, player.y - 84, `💖 부활! 보스시간 +25초! (남은 ${jioRevives})`, '#ff7eb6');
             updateHud();
             return;
           }
@@ -2940,7 +3358,10 @@
         // Attack the Stage Boss on every climb!
         let extraMult = 1;
         let forcedLabel = '';
-        if (selectedChar === 'bigdad' && climbedSteps % 4 === 0) {
+        if (selectedChar === 'superjio' && climbedSteps % 5 === 0) {
+          extraMult = 1.80;
+          forcedLabel = '🌟 슈퍼 별빛폭격';
+        } else if (selectedChar === 'bigdad' && climbedSteps % 4 === 0) {
           extraMult = 1.65;
           forcedLabel = '🍖 먹방 스매시';
         }
@@ -3079,13 +3500,41 @@
         renderBag();
       }
       function switchShopTab(tab) {
-        shopTabs.forEach((t) => t.classList.toggle('active', t.dataset.tab === tab));
-        tabChar.classList.toggle('hidden', tab !== 'char');
-        tabSkin.classList.toggle('hidden', tab !== 'skin');
-        tabItem.classList.toggle('hidden', tab !== 'item');
-        tabBag.classList.toggle('hidden', tab !== 'bag');
-        if (tab === 'bag') renderBag();
+        const valid = (tab === 'char' || tab === 'item' || tab === 'skin') ? tab : 'char';
+        shopTabs.forEach((t) => t.classList.toggle('active', t.dataset.tab === valid));
+        tabChar.classList.toggle('hidden', valid !== 'char');
+        tabSkin.classList.toggle('hidden', valid !== 'skin');
+        tabItem.classList.toggle('hidden', valid !== 'item');
       }
+      openCharBtn.addEventListener('click', () => {
+        renderCharModal();
+        charOverlay.classList.remove('hidden');
+      });
+      closeCharBtn.addEventListener('click', () => charOverlay.classList.add('hidden'));
+      openBagBtn.addEventListener('click', () => {
+        renderBag();
+        bagOverlay.classList.remove('hidden');
+      });
+      closeBagBtn.addEventListener('click', () => bagOverlay.classList.add('hidden'));
+      bagFilterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentBagCat = btn.dataset.bcat;
+          bagFilterBtns.forEach((b) => b.classList.toggle('active', b === btn));
+          renderBag();
+        });
+      });
+      openSynthBtn.addEventListener('click', () => {
+        renderSynthModal();
+        synthOverlay.classList.remove('hidden');
+      });
+      closeSynthBtn.addEventListener('click', () => synthOverlay.classList.add('hidden'));
+      synthTabs.forEach((t) => {
+        t.addEventListener('click', () => {
+          currentSynthTab = t.dataset.stab;
+          synthTabs.forEach((x) => x.classList.toggle('active', x === t));
+          renderSynthModal();
+        });
+      });
       shopTabs.forEach((t) => t.addEventListener('click', () => switchShopTab(t.dataset.tab)));
       openShopBtn.addEventListener('click', () => openShopModal('char'));
       goShopBtn.addEventListener('click', () => openShopModal('char'));
@@ -3218,7 +3667,7 @@
             bColor = '#ffd166';
           }
           jumpForwardStairs(ibStart.startFloor, banner, bColor);
-          const openRatio = eqId === 'nyang_jelly' ? 0.20 : (eqId === 'luminous_blades' ? 0.14 : 0.08);
+          const openRatio = eqId === 'nyang_jelly' ? 0.12 : (eqId === 'luminous_blades' ? 0.08 : 0.05);
           dealDamageToBoss(Math.round(boss.maxHp * openRatio), true, '✨ 선제공격', bColor);
           startedMoving = false; // don't start draining boss timer until player's first tap!
         }
@@ -3374,6 +3823,7 @@
         { min: 800, label: '🌌 오로라 하늘', top: '#091a2e', mid: '#114257', bot: '#2b245c', cloud: '#49a89d', cloudAlpha: 0.14, heartAlpha: 0.0, starAlpha: 0.95 },
         { min: 1000, label: '🚀 깊은 우주', top: '#05060f', mid: '#0c1026', bot: '#1b1640', cloud: '#ffffff', cloudAlpha: 0.0, heartAlpha: 0.0, starAlpha: 1.0 },
         { min: 1200, label: '✨ 무지개 은하', top: '#150629', mid: '#3b115c', bot: '#122c5c', cloud: '#ffffff', cloudAlpha: 0.0, heartAlpha: 0.0, starAlpha: 1.0 },
+        { min: 1400, label: '⚡ 번개 폭풍',   top: '#090b1f', mid: '#1d2459', bot: '#3b2b63', cloud: '#475569', cloudAlpha: 0.55, heartAlpha: 0.0, starAlpha: 0.85 },
       ];
 
       function getZone() {
@@ -3873,6 +4323,82 @@
         ctx.beginPath();
         ctx.arc(12, -21.5, 2.5, 0, Math.PI * 2);
         ctx.fill();
+
+        ctx.restore();
+      }
+
+      function drawSuperJioCharacter(nowSec) {
+        const hopOffset = player.hopT < 1 ? Math.sin(player.hopT * Math.PI) * 20 : 0;
+        const pulse = 0.9 + Math.sin(nowSec * 7.5) * 0.12;
+
+        // 1) Radiant golden-rainbow Super Aura & fluttering cape behind 1.5x Jio
+        ctx.save();
+        ctx.translate(player.x, player.y);
+        ctx.scale(1.5, 1.5);
+        ctx.translate(-player.x, -player.y);
+
+        // Glowing celestial aura ring
+        const aura = ctx.createRadialGradient(player.x, player.y - hopOffset - 36, 4, player.x, player.y - hopOffset - 36, 46 * pulse);
+        aura.addColorStop(0, 'rgba(255, 232, 102, 0.65)');
+        aura.addColorStop(0.55, 'rgba(94, 252, 232, 0.28)');
+        aura.addColorStop(1, 'rgba(255, 133, 208, 0)');
+        ctx.fillStyle = aura;
+        ctx.beginPath();
+        ctx.arc(player.x, player.y - hopOffset - 36, 46 * pulse, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Fluttering Royal Red & Gold Super Cape!
+        ctx.save();
+        ctx.translate(player.x, player.y - hopOffset - 42);
+        ctx.scale(player.dir, 1);
+        const wave = Math.sin(nowSec * 10) * 5;
+        ctx.fillStyle = '#e63946';
+        ctx.strokeStyle = '#ffd166';
+        ctx.lineWidth = 2.0;
+        ctx.beginPath();
+        ctx.moveTo(-4, 0);
+        ctx.quadraticCurveTo(-22, 12 + wave, -32, 34 + wave * 0.6);
+        ctx.lineTo(-10, 36 + wave * 0.3);
+        ctx.quadraticCurveTo(-4, 18, 2, 4);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+
+        // 2) Draw classic Jio at 1.5x giant heroic scale!
+        drawJioCharacter(nowSec);
+
+        // 3) Glowing Golden Super Crown + orbiting celestial stars on top!
+        ctx.save();
+        ctx.translate(player.x, player.y - hopOffset - 73);
+        ctx.rotate(Math.sin(nowSec * 5) * 0.06);
+        ctx.fillStyle = '#ffd700';
+        ctx.strokeStyle = '#9e5d00';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(-10, 4);
+        ctx.lineTo(-12, -7);
+        ctx.lineTo(-5, -2);
+        ctx.lineTo(0, -10);
+        ctx.lineTo(5, -2);
+        ctx.lineTo(12, -7);
+        ctx.lineTo(10, 4);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        // Crown gem
+        ctx.fillStyle = '#4df3ff';
+        ctx.beginPath(); ctx.arc(0, -1, 2.3, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+
+        // Orbiting golden spark stars
+        for (let s = 0; s < 2; s++) {
+          const ang = nowSec * 4.2 + s * Math.PI;
+          const ox = player.x + Math.cos(ang) * 28;
+          const oy = player.y - hopOffset - 40 + Math.sin(ang) * 14;
+          ctx.fillStyle = s === 0 ? '#ffe047' : '#5efce8';
+          ctx.beginPath(); ctx.arc(ox, oy, 3.2, 0, Math.PI * 2); ctx.fill();
+        }
 
         ctx.restore();
       }
@@ -6598,6 +7124,47 @@
             ctx.beginPath(); ctx.ellipse(0, 8, 30, 11, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
             ctx.fillStyle = '#93c5fd';
             ctx.beginPath(); ctx.arc(0, 2, 20, Math.PI, 0); ctx.fill(); ctx.stroke();
+          } else if (boss.type === 'thunder_dragon') {
+            // Stage 8: ⚡ 번개용 (Crackling Thunder Dragon!)
+            const wf = Math.sin(nowSec * 10) * 6;
+            // Crackling electric aura ring
+            ctx.strokeStyle = (Math.floor(nowSec * 12) % 2 === 0) ? '#fde047' : '#38bdf8';
+            ctx.lineWidth = 2.4;
+            ctx.beginPath();
+            for (let k = 0; k < 8; k++) {
+              const a = (k / 8) * Math.PI * 2 + nowSec * 1.5;
+              const r = (k % 2 === 0) ? 38 : 27;
+              if (k === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+              else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+            }
+            ctx.closePath();
+            ctx.stroke();
+
+            // Jagged electric dragon wings!
+            ctx.fillStyle = '#0ea5e9'; ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2.4;
+            ctx.beginPath();
+            ctx.moveTo(-18, -6); ctx.lineTo(-44, -24 + wf); ctx.lineTo(-34, -4 + wf); ctx.lineTo(-40, 10 + wf); ctx.lineTo(-20, 8);
+            ctx.closePath(); ctx.fill(); ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(18, -6); ctx.lineTo(44, -24 + wf); ctx.lineTo(34, -4 + wf); ctx.lineTo(40, 10 + wf); ctx.lineTo(20, 8);
+            ctx.closePath(); ctx.fill(); ctx.stroke();
+
+            // Lightning horns!
+            ctx.fillStyle = '#fde047'; ctx.strokeStyle = '#a16207'; ctx.lineWidth = 1.8;
+            ctx.beginPath(); ctx.moveTo(-12, -18); ctx.lineTo(-20, -34); ctx.lineTo(-6, -24); ctx.closePath(); ctx.fill(); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(12, -18); ctx.lineTo(20, -34); ctx.lineTo(6, -24); ctx.closePath(); ctx.fill(); ctx.stroke();
+
+            // Dragon head/body
+            const tg = ctx.createLinearGradient(-24, -24, 24, 24);
+            tg.addColorStop(0, '#1e3a8a'); tg.addColorStop(0.5, '#0284c7'); tg.addColorStop(1, '#38bdf8');
+            ctx.fillStyle = tg; ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2.6;
+            ctx.beginPath(); ctx.arc(0, 0, 25, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+            // Lightning bolt crest on forehead
+            ctx.fillStyle = '#fde047';
+            ctx.beginPath();
+            ctx.moveTo(2, -18); ctx.lineTo(-4, -10); ctx.lineTo(1, -10); ctx.lineTo(-2, -3); ctx.lineTo(6, -12); ctx.lineTo(1, -12);
+            ctx.closePath(); ctx.fill();
           } else {
             // Stage 7: 무지개 별님 드래곤
             const rg = ctx.createLinearGradient(-26, -24, 26, 24);
@@ -6646,12 +7213,9 @@
         ctx.fill();
 
         ctx.font = '800 11.5px "Apple SD Gothic Neo", sans-serif';
-        ctx.textAlign = 'left';
+        ctx.textAlign = 'center';
         ctx.fillStyle = '#ffffff';
-        ctx.fillText(`👹 ${boss.name}`, barX, barY - 6);
-        ctx.textAlign = 'right';
-        ctx.fillStyle = boss.timeLeft <= 10 ? '#ff6b6b' : '#ffe066';
-        ctx.fillText(`⏱ ${Math.ceil(boss.timeLeft)}초`, barX + barW, barY - 6);
+        ctx.fillText(`👹 ${boss.name}`, bp.x, barY - 6);
 
         // HP bar track
         ctx.fillStyle = 'rgba(255,255,255,0.22)';
@@ -6783,6 +7347,7 @@
           if (selectedChar === 'mom') drawMomCharacter(nowSec);
           else if (selectedChar === 'dad') drawDadCharacter(nowSec);
           else if (selectedChar === 'bigdad') drawBigDadCharacter(nowSec);
+          else if (selectedChar === 'superjio') drawSuperJioCharacter(nowSec);
           else if (selectedChar === 'hyojae') drawHyojaeCharacter(nowSec);
           else if (selectedChar === 'dogyun') drawDogyunCharacter(nowSec);
           else if (selectedChar === 'junwoo') drawJunwooCharacter(nowSec);
